@@ -1,0 +1,7 @@
+<library path="robot_arm_can">
+  <class name="robot_arm_can/CanArmSystem"
+         type="robot_arm_can::CanArmSystem"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>Robot qolunun oynaqları: motor_driver_sim CAN protokolu (STREAM/STATUS) üzərindən</description>
+  </class>
+</library>

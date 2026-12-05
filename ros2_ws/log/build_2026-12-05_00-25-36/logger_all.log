@@ -1,0 +1,328 @@
+[0.082s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build', '--packages-select', 'robot_arm_description', 'robot_arm_can', 'robot_arm_bringup', 'robot_arm_manipulation']
+[0.082s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=False, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=16, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=['robot_arm_description', 'robot_arm_can', 'robot_arm_bringup', 'robot_arm_manipulation'], packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, mixin_files=None, mixin=None, verb_parser=<colcon_mixin.mixin.mixin_argument.MixinArgumentDecorator object at 0x7834c7417f20>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x7834c75add90>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x7834c75add90>>, mixin_verb=('build',))
+[0.109s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.109s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.109s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.109s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.109s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[0.109s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.109s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/tural/motor_driver_sim/ros2_ws'
+[0.109s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.109s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[0.109s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[0.109s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[0.109s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[0.109s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[0.109s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[0.109s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[0.109s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[0.127s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[0.127s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[0.127s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[0.128s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[0.128s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[0.128s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[0.128s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[0.128s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[0.128s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[0.128s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[0.128s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[0.128s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[0.128s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[0.128s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[0.128s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ignore', 'ignore_ament_install']
+[0.128s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore'
+[0.128s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore_ament_install'
+[0.128s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_pkg']
+[0.128s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_pkg'
+[0.128s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_meta']
+[0.128s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_meta'
+[0.128s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ros']
+[0.128s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ros'
+[0.128s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['cmake', 'python']
+[0.128s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'cmake'
+[0.128s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python'
+[0.128s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['python_setup_py']
+[0.128s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python_setup_py'
+[0.128s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_bringup) by extensions ['ignore', 'ignore_ament_install']
+[0.128s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_bringup) by extension 'ignore'
+[0.128s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_bringup) by extension 'ignore_ament_install'
+[0.129s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_bringup) by extensions ['colcon_pkg']
+[0.129s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_bringup) by extension 'colcon_pkg'
+[0.129s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_bringup) by extensions ['colcon_meta']
+[0.129s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_bringup) by extension 'colcon_meta'
+[0.129s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_bringup) by extensions ['ros']
+[0.129s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_bringup) by extension 'ros'
+[0.130s] DEBUG:colcon.colcon_core.package_identification:Package 'src/robot_arm_bringup' with type 'ros.ament_cmake' and name 'robot_arm_bringup'
+[0.130s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_can) by extensions ['ignore', 'ignore_ament_install']
+[0.130s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_can) by extension 'ignore'
+[0.130s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_can) by extension 'ignore_ament_install'
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_can) by extensions ['colcon_pkg']
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_can) by extension 'colcon_pkg'
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_can) by extensions ['colcon_meta']
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_can) by extension 'colcon_meta'
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_can) by extensions ['ros']
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_can) by extension 'ros'
+[0.131s] DEBUG:colcon.colcon_core.package_identification:Package 'src/robot_arm_can' with type 'ros.ament_cmake' and name 'robot_arm_can'
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_description) by extensions ['ignore', 'ignore_ament_install']
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_description) by extension 'ignore'
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_description) by extension 'ignore_ament_install'
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_description) by extensions ['colcon_pkg']
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_description) by extension 'colcon_pkg'
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_description) by extensions ['colcon_meta']
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_description) by extension 'colcon_meta'
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_description) by extensions ['ros']
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_description) by extension 'ros'
+[0.132s] DEBUG:colcon.colcon_core.package_identification:Package 'src/robot_arm_description' with type 'ros.ament_cmake' and name 'robot_arm_description'
+[0.132s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_manipulation) by extensions ['ignore', 'ignore_ament_install']
+[0.132s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_manipulation) by extension 'ignore'
+[0.132s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_manipulation) by extension 'ignore_ament_install'
+[0.132s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_manipulation) by extensions ['colcon_pkg']
+[0.132s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_manipulation) by extension 'colcon_pkg'
+[0.132s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_manipulation) by extensions ['colcon_meta']
+[0.132s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_manipulation) by extension 'colcon_meta'
+[0.132s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_manipulation) by extensions ['ros']
+[0.132s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_arm_manipulation) by extension 'ros'
+[0.132s] DEBUG:colcon.colcon_core.package_identification:Package 'src/robot_arm_manipulation' with type 'ros.ament_python' and name 'robot_arm_manipulation'
+[0.132s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.132s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[0.132s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[0.133s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.133s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.145s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.145s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.147s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 9 installed packages in /home/tural/ROS2/install
+[0.148s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 598 installed packages in /opt/ros/jazzy
+[0.149s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.204s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_can' build argument 'cmake_args' from command line to 'None'
+[0.204s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_can' build argument 'cmake_target' from command line to 'None'
+[0.204s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_can' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.204s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_can' build argument 'cmake_clean_cache' from command line to 'False'
+[0.204s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_can' build argument 'cmake_clean_first' from command line to 'False'
+[0.204s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_can' build argument 'cmake_force_configure' from command line to 'False'
+[0.204s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_can' build argument 'ament_cmake_args' from command line to 'None'
+[0.204s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_can' build argument 'catkin_cmake_args' from command line to 'None'
+[0.204s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_can' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.204s] DEBUG:colcon.colcon_core.verb:Building package 'robot_arm_can' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can', 'merge_install': False, 'path': '/home/tural/motor_driver_sim/ros2_ws/src/robot_arm_can', 'symlink_install': False, 'test_result_base': None}
+[0.204s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_description' build argument 'cmake_args' from command line to 'None'
+[0.204s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_description' build argument 'cmake_target' from command line to 'None'
+[0.204s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_description' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.204s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_description' build argument 'cmake_clean_cache' from command line to 'False'
+[0.204s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_description' build argument 'cmake_clean_first' from command line to 'False'
+[0.204s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_description' build argument 'cmake_force_configure' from command line to 'False'
+[0.204s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_description' build argument 'ament_cmake_args' from command line to 'None'
+[0.204s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_description' build argument 'catkin_cmake_args' from command line to 'None'
+[0.204s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_description' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.204s] DEBUG:colcon.colcon_core.verb:Building package 'robot_arm_description' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_description', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description', 'merge_install': False, 'path': '/home/tural/motor_driver_sim/ros2_ws/src/robot_arm_description', 'symlink_install': False, 'test_result_base': None}
+[0.204s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_bringup' build argument 'cmake_args' from command line to 'None'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_bringup' build argument 'cmake_target' from command line to 'None'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_bringup' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_bringup' build argument 'cmake_clean_cache' from command line to 'False'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_bringup' build argument 'cmake_clean_first' from command line to 'False'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_bringup' build argument 'cmake_force_configure' from command line to 'False'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_bringup' build argument 'ament_cmake_args' from command line to 'None'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_bringup' build argument 'catkin_cmake_args' from command line to 'None'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_bringup' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.205s] DEBUG:colcon.colcon_core.verb:Building package 'robot_arm_bringup' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_bringup', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup', 'merge_install': False, 'path': '/home/tural/motor_driver_sim/ros2_ws/src/robot_arm_bringup', 'symlink_install': False, 'test_result_base': None}
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_manipulation' build argument 'cmake_args' from command line to 'None'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_manipulation' build argument 'cmake_target' from command line to 'None'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_manipulation' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_manipulation' build argument 'cmake_clean_cache' from command line to 'False'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_manipulation' build argument 'cmake_clean_first' from command line to 'False'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_manipulation' build argument 'cmake_force_configure' from command line to 'False'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_manipulation' build argument 'ament_cmake_args' from command line to 'None'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_manipulation' build argument 'catkin_cmake_args' from command line to 'None'
+[0.205s] Level 5:colcon.colcon_core.verb:set package 'robot_arm_manipulation' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.205s] DEBUG:colcon.colcon_core.verb:Building package 'robot_arm_manipulation' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_manipulation', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation', 'merge_install': False, 'path': '/home/tural/motor_driver_sim/ros2_ws/src/robot_arm_manipulation', 'symlink_install': False, 'test_result_base': None}
+[0.205s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.206s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.206s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/tural/motor_driver_sim/ros2_ws/src/robot_arm_can' with build type 'ament_cmake'
+[0.206s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/tural/motor_driver_sim/ros2_ws/src/robot_arm_can'
+[0.207s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.207s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.207s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.211s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/tural/motor_driver_sim/ros2_ws/src/robot_arm_description' with build type 'ament_cmake'
+[0.211s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/tural/motor_driver_sim/ros2_ws/src/robot_arm_description'
+[0.211s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.211s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.217s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can -- -j16 -l16
+[0.218s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_description -- -j16 -l16
+[0.249s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_description -- -j16 -l16
+[0.256s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_description
+[0.265s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(robot_arm_description)
+[0.265s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_description
+[0.267s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description' for CMake module files
+[0.268s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description' for CMake config files
+[0.268s] Level 1:colcon.colcon_core.shell:create_environment_hook('robot_arm_description', 'cmake_prefix_path')
+[0.268s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/share/robot_arm_description/hook/cmake_prefix_path.ps1'
+[0.269s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/share/robot_arm_description/hook/cmake_prefix_path.dsv'
+[0.269s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/share/robot_arm_description/hook/cmake_prefix_path.sh'
+[0.270s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/bin'
+[0.270s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/lib/pkgconfig/robot_arm_description.pc'
+[0.270s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/lib/python3.12/site-packages'
+[0.271s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/bin'
+[0.271s] INFO:colcon.colcon_core.shell:Creating package script '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/share/robot_arm_description/package.ps1'
+[0.272s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/share/robot_arm_description/package.dsv'
+[0.272s] INFO:colcon.colcon_core.shell:Creating package script '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/share/robot_arm_description/package.sh'
+[0.273s] INFO:colcon.colcon_core.shell:Creating package script '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/share/robot_arm_description/package.bash'
+[0.274s] INFO:colcon.colcon_core.shell:Creating package script '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/share/robot_arm_description/package.zsh'
+[0.274s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/share/colcon-core/packages/robot_arm_description)
+[0.275s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(robot_arm_description)
+[0.275s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description' for CMake module files
+[0.275s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description' for CMake config files
+[0.276s] Level 1:colcon.colcon_core.shell:create_environment_hook('robot_arm_description', 'cmake_prefix_path')
+[0.276s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/share/robot_arm_description/hook/cmake_prefix_path.ps1'
+[0.276s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/share/robot_arm_description/hook/cmake_prefix_path.dsv'
+[0.276s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/share/robot_arm_description/hook/cmake_prefix_path.sh'
+[0.277s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/bin'
+[0.277s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/lib/pkgconfig/robot_arm_description.pc'
+[0.277s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/lib/python3.12/site-packages'
+[0.277s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/bin'
+[0.277s] INFO:colcon.colcon_core.shell:Creating package script '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/share/robot_arm_description/package.ps1'
+[0.278s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/share/robot_arm_description/package.dsv'
+[0.278s] INFO:colcon.colcon_core.shell:Creating package script '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/share/robot_arm_description/package.sh'
+[0.278s] INFO:colcon.colcon_core.shell:Creating package script '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/share/robot_arm_description/package.bash'
+[0.279s] INFO:colcon.colcon_core.shell:Creating package script '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/share/robot_arm_description/package.zsh'
+[0.279s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/share/colcon-core/packages/robot_arm_description)
+[0.280s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can -- -j16 -l16
+[0.280s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can
+[0.291s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(robot_arm_can)
+[0.291s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can' for CMake module files
+[0.291s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can
+[0.292s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can' for CMake config files
+[0.292s] Level 1:colcon.colcon_core.shell:create_environment_hook('robot_arm_can', 'cmake_prefix_path')
+[0.292s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/hook/cmake_prefix_path.ps1'
+[0.292s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/hook/cmake_prefix_path.dsv'
+[0.293s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/hook/cmake_prefix_path.sh'
+[0.293s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib'
+[0.293s] Level 1:colcon.colcon_core.shell:create_environment_hook('robot_arm_can', 'ld_library_path_lib')
+[0.293s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/hook/ld_library_path_lib.ps1'
+[0.294s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/hook/ld_library_path_lib.dsv'
+[0.294s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/hook/ld_library_path_lib.sh'
+[0.295s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/bin'
+[0.295s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib/pkgconfig/robot_arm_can.pc'
+[0.295s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib/python3.12/site-packages'
+[0.295s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/bin'
+[0.295s] INFO:colcon.colcon_core.shell:Creating package script '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/package.ps1'
+[0.296s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/package.dsv'
+[0.296s] INFO:colcon.colcon_core.shell:Creating package script '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/package.sh'
+[0.296s] INFO:colcon.colcon_core.shell:Creating package script '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/package.bash'
+[0.297s] INFO:colcon.colcon_core.shell:Creating package script '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/package.zsh'
+[0.297s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/colcon-core/packages/robot_arm_can)
+[0.297s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(robot_arm_can)
+[0.297s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can' for CMake module files
+[0.298s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can' for CMake config files
+[0.298s] Level 1:colcon.colcon_core.shell:create_environment_hook('robot_arm_can', 'cmake_prefix_path')
+[0.298s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/hook/cmake_prefix_path.ps1'
+[0.298s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/hook/cmake_prefix_path.dsv'
+[0.299s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/hook/cmake_prefix_path.sh'
+[0.299s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib'
+[0.299s] Level 1:colcon.colcon_core.shell:create_environment_hook('robot_arm_can', 'ld_library_path_lib')
+[0.299s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/hook/ld_library_path_lib.ps1'
+[0.300s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/hook/ld_library_path_lib.dsv'
+[0.300s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/hook/ld_library_path_lib.sh'
+[0.300s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/bin'
+[0.300s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib/pkgconfig/robot_arm_can.pc'
+[0.300s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib/python3.12/site-packages'
+[0.301s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/bin'
+[0.301s] INFO:colcon.colcon_core.shell:Creating package script '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/package.ps1'
+[0.301s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/package.dsv'
+[0.301s] INFO:colcon.colcon_core.shell:Creating package script '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/package.sh'
+[0.302s] INFO:colcon.colcon_core.shell:Creating package script '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/package.bash'
+[0.302s] INFO:colcon.colcon_core.shell:Creating package script '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/package.zsh'
+[0.302s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/colcon-core/packages/robot_arm_can)
+[0.302s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/tural/motor_driver_sim/ros2_ws/src/robot_arm_bringup' with build type 'ament_cmake'
+[0.302s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/tural/motor_driver_sim/ros2_ws/src/robot_arm_bringup'
+[0.302s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.302s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.313s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_bringup': AMENT_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:/home/tural/ROS2/install/rover_warehouse:/home/tural/ROS2/install/warehouse_manager:/home/tural/ROS2/install/warehouse_sim:/home/tural/ROS2/install/warehouse_interfaces:/home/tural/ROS2/install/ldlidar_stl_ros2:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib:${LD_LIBRARY_PATH} /usr/bin/cmake /home/tural/motor_driver_sim/ros2_ws/src/robot_arm_bringup -DCMAKE_INSTALL_PREFIX=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup
+[0.586s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_bringup' returned '0': AMENT_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:/home/tural/ROS2/install/rover_warehouse:/home/tural/ROS2/install/warehouse_manager:/home/tural/ROS2/install/warehouse_sim:/home/tural/ROS2/install/warehouse_interfaces:/home/tural/ROS2/install/ldlidar_stl_ros2:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib:${LD_LIBRARY_PATH} /usr/bin/cmake /home/tural/motor_driver_sim/ros2_ws/src/robot_arm_bringup -DCMAKE_INSTALL_PREFIX=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup
+[0.587s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_bringup': AMENT_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:/home/tural/ROS2/install/rover_warehouse:/home/tural/ROS2/install/warehouse_manager:/home/tural/ROS2/install/warehouse_sim:/home/tural/ROS2/install/warehouse_interfaces:/home/tural/ROS2/install/ldlidar_stl_ros2:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib:${LD_LIBRARY_PATH} /usr/bin/cmake --build /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_bringup -- -j16 -l16
+[0.623s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_bringup' returned '0': AMENT_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:/home/tural/ROS2/install/rover_warehouse:/home/tural/ROS2/install/warehouse_manager:/home/tural/ROS2/install/warehouse_sim:/home/tural/ROS2/install/warehouse_interfaces:/home/tural/ROS2/install/ldlidar_stl_ros2:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib:${LD_LIBRARY_PATH} /usr/bin/cmake --build /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_bringup -- -j16 -l16
+[0.623s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_bringup': AMENT_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:/home/tural/ROS2/install/rover_warehouse:/home/tural/ROS2/install/warehouse_manager:/home/tural/ROS2/install/warehouse_sim:/home/tural/ROS2/install/warehouse_interfaces:/home/tural/ROS2/install/ldlidar_stl_ros2:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib:${LD_LIBRARY_PATH} /usr/bin/cmake --install /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_bringup
+[0.633s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(robot_arm_bringup)
+[0.634s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup' for CMake module files
+[0.634s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_bringup' returned '0': AMENT_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:/home/tural/ROS2/install/rover_warehouse:/home/tural/ROS2/install/warehouse_manager:/home/tural/ROS2/install/warehouse_sim:/home/tural/ROS2/install/warehouse_interfaces:/home/tural/ROS2/install/ldlidar_stl_ros2:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib:${LD_LIBRARY_PATH} /usr/bin/cmake --install /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_bringup
+[0.634s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup' for CMake config files
+[0.634s] Level 1:colcon.colcon_core.shell:create_environment_hook('robot_arm_bringup', 'cmake_prefix_path')
+[0.635s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup/share/robot_arm_bringup/hook/cmake_prefix_path.ps1'
+[0.635s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup/share/robot_arm_bringup/hook/cmake_prefix_path.dsv'
+[0.635s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup/share/robot_arm_bringup/hook/cmake_prefix_path.sh'
+[0.636s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup/lib'
+[0.636s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup/bin'
+[0.636s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup/lib/pkgconfig/robot_arm_bringup.pc'
+[0.636s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup/lib/python3.12/site-packages'
+[0.636s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup/bin'
+[0.637s] INFO:colcon.colcon_core.shell:Creating package script '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup/share/robot_arm_bringup/package.ps1'
+[0.637s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup/share/robot_arm_bringup/package.dsv'
+[0.637s] INFO:colcon.colcon_core.shell:Creating package script '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup/share/robot_arm_bringup/package.sh'
+[0.638s] INFO:colcon.colcon_core.shell:Creating package script '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup/share/robot_arm_bringup/package.bash'
+[0.638s] INFO:colcon.colcon_core.shell:Creating package script '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup/share/robot_arm_bringup/package.zsh'
+[0.638s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup/share/colcon-core/packages/robot_arm_bringup)
+[0.638s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(robot_arm_bringup)
+[0.638s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup' for CMake module files
+[0.639s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup' for CMake config files
+[0.639s] Level 1:colcon.colcon_core.shell:create_environment_hook('robot_arm_bringup', 'cmake_prefix_path')
+[0.639s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup/share/robot_arm_bringup/hook/cmake_prefix_path.ps1'
+[0.639s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup/share/robot_arm_bringup/hook/cmake_prefix_path.dsv'
+[0.640s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup/share/robot_arm_bringup/hook/cmake_prefix_path.sh'
+[0.640s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup/lib'
+[0.640s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup/bin'
+[0.640s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup/lib/pkgconfig/robot_arm_bringup.pc'
+[0.640s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup/lib/python3.12/site-packages'
+[0.641s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup/bin'
+[0.641s] INFO:colcon.colcon_core.shell:Creating package script '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup/share/robot_arm_bringup/package.ps1'
+[0.641s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup/share/robot_arm_bringup/package.dsv'
+[0.642s] INFO:colcon.colcon_core.shell:Creating package script '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup/share/robot_arm_bringup/package.sh'
+[0.642s] INFO:colcon.colcon_core.shell:Creating package script '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup/share/robot_arm_bringup/package.bash'
+[0.642s] INFO:colcon.colcon_core.shell:Creating package script '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup/share/robot_arm_bringup/package.zsh'
+[0.643s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup/share/colcon-core/packages/robot_arm_bringup)
+[0.643s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/tural/motor_driver_sim/ros2_ws/src/robot_arm_manipulation' with build type 'ament_python'
+[0.643s] Level 1:colcon.colcon_core.shell:create_environment_hook('robot_arm_manipulation', 'ament_prefix_path')
+[0.643s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/share/robot_arm_manipulation/hook/ament_prefix_path.ps1'
+[0.644s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/share/robot_arm_manipulation/hook/ament_prefix_path.dsv'
+[0.644s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/share/robot_arm_manipulation/hook/ament_prefix_path.sh'
+[0.645s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.645s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.847s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/tural/motor_driver_sim/ros2_ws/src/robot_arm_manipulation'
+[0.847s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.847s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.291s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools commands: develop, bdist_wheel, setopt, update_catalog, alias, bdist_dumb, build_scripts, editable_wheel, init_catalog, easy_install, egg_info, sdist, install_headers, check, install_egg_info, build_ext, clean, build_clib, bdist_rpm, install_lib, bdist, install_scripts, extract_messages, compile_catalog, build, symlink_data, saveopts, install, dist_info, build_py, install_data, rotate, bdist_egg
+[1.292s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/tural/motor_driver_sim/ros2_ws/src/robot_arm_manipulation': AMENT_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:${CMAKE_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_manipulation/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/robot_arm_manipulation build --build-base /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_manipulation/build install --record /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_manipulation/install.log --install-scripts $base/lib/robot_arm_manipulation --single-version-externally-managed install_data
+[1.725s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation' for CMake module files
+[1.726s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/tural/motor_driver_sim/ros2_ws/src/robot_arm_manipulation' returned '0': AMENT_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:${CMAKE_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_manipulation/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/robot_arm_manipulation build --build-base /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_manipulation/build install --record /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_manipulation/install.log --install-scripts $base/lib/robot_arm_manipulation --single-version-externally-managed install_data
+[1.726s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation' for CMake config files
+[1.727s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/lib'
+[1.727s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/bin'
+[1.727s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/lib/pkgconfig/robot_arm_manipulation.pc'
+[1.727s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/lib/python3.12/site-packages'
+[1.727s] Level 1:colcon.colcon_core.shell:create_environment_hook('robot_arm_manipulation', 'pythonpath')
+[1.728s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/share/robot_arm_manipulation/hook/pythonpath.ps1'
+[1.728s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/share/robot_arm_manipulation/hook/pythonpath.dsv'
+[1.728s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/share/robot_arm_manipulation/hook/pythonpath.sh'
+[1.729s] Level 1:colcon.colcon_core.environment:checking '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/bin'
+[1.729s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(robot_arm_manipulation)
+[1.729s] INFO:colcon.colcon_core.shell:Creating package script '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/share/robot_arm_manipulation/package.ps1'
+[1.730s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/share/robot_arm_manipulation/package.dsv'
+[1.730s] INFO:colcon.colcon_core.shell:Creating package script '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/share/robot_arm_manipulation/package.sh'
+[1.731s] INFO:colcon.colcon_core.shell:Creating package script '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/share/robot_arm_manipulation/package.bash'
+[1.731s] INFO:colcon.colcon_core.shell:Creating package script '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/share/robot_arm_manipulation/package.zsh'
+[1.731s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/share/colcon-core/packages/robot_arm_manipulation)
+[1.731s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[1.731s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[1.732s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[1.732s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[1.735s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[1.735s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[1.735s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[1.744s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[1.745s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/tural/motor_driver_sim/ros2_ws/install/local_setup.ps1'
+[1.745s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/tural/motor_driver_sim/ros2_ws/install/_local_setup_util_ps1.py'
+[1.746s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/tural/motor_driver_sim/ros2_ws/install/setup.ps1'
+[1.747s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/tural/motor_driver_sim/ros2_ws/install/local_setup.sh'
+[1.747s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/tural/motor_driver_sim/ros2_ws/install/_local_setup_util_sh.py'
+[1.748s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/tural/motor_driver_sim/ros2_ws/install/setup.sh'
+[1.748s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/tural/motor_driver_sim/ros2_ws/install/local_setup.bash'
+[1.749s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/tural/motor_driver_sim/ros2_ws/install/setup.bash'
+[1.750s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/tural/motor_driver_sim/ros2_ws/install/local_setup.zsh'
+[1.750s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/tural/motor_driver_sim/ros2_ws/install/setup.zsh'

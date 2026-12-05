@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: robot_arm_manipulation
+Version: 0.1.0
+Summary: Lie qrupları ilə kinematika, dərinlik kamerası, pick-and-place
+License: MIT
+Requires-Dist: setuptools
+Dynamic: license
+Dynamic: requires-dist
+Dynamic: summary

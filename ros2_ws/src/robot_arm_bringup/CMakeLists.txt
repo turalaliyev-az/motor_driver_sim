@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(robot_arm_bringup)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY config launch rviz DESTINATION share/${PROJECT_NAME})
+install(FILES .setup_assistant DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/demo_moves.py DESTINATION lib/${PROJECT_NAME})
+ament_package()

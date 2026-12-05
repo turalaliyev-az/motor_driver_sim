@@ -1,0 +1,1 @@
+/usr/bin/cc -O3 -DNDEBUG CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/host/master_demo.c.o CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/host/canif.c.o CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.o CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/can/can_master.c.o -o master_demo  -lm 

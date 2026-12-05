@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<robot name="robot_arm" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="can_interface" default="udp"/>
+  <xacro:arg name="use_mock" default="false"/>
+  <!-- tutucu = CAN node 7 (node_emu -g) -->
+  <xacro:arg name="gripper" default="true"/>
+  <xacro:arg name="camera" default="true"/>
+
+  <xacro:include filename="$(find robot_arm_description)/urdf/robot_arm.xacro"/>
+  <xacro:include filename="$(find robot_arm_description)/urdf/robot_arm.ros2_control.xacro"/>
+  <xacro:include filename="$(find robot_arm_description)/urdf/depth_camera.xacro"/>
+
+  <xacro:robot_arm/>
+  <xacro:if value="$(arg camera)">
+    <xacro:depth_camera cx="1.12" cy="-0.52" cz="0.90" tx="0.60" ty="0.06" tz="0.0"/>
+  </xacro:if>
+  <xacro:robot_arm_ros2_control can_interface="$(arg can_interface)" use_mock="$(arg use_mock)"
+                                gripper="$(arg gripper)"/>
+</robot>

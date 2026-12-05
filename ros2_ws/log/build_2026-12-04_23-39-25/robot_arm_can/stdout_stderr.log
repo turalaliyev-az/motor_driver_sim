@@ -1,0 +1,49 @@
+-- Found ament_cmake: 2.5.7 (/opt/ros/jazzy/share/ament_cmake/cmake)
+-- Found hardware_interface: 4.50.0 (/opt/ros/jazzy/share/hardware_interface/cmake)
+-- Found rosidl_generator_c: 4.6.10 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+-- Found rosidl_generator_cpp: 4.6.10 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 7.3.4 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 8.4.5 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can
+[  4%] Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/node_emu.c.o
+[ 13%] Building CXX object CMakeFiles/robot_arm_can.dir/src/can_arm_system.cpp.o
+[ 31%] Built target master_demo
+[ 36%] Linking C executable node_emu
+[ 81%] Built target node_emu
+[ 86%] Linking CXX shared library librobot_arm_can.so
+[100%] Built target robot_arm_can
+-- Install configuration: "Release"
+-- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/robot_arm_can.xml
+-- Installing: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib/librobot_arm_can.so
+-- Set non-toolchain portion of runtime path of "/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib/librobot_arm_can.so" to ""
+-- Installing: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib/robot_arm_can/node_emu
+-- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib/robot_arm_can/master_demo
+-- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/include
+-- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/include/robot_arm_can
+-- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/include/robot_arm_can/can_arm_system.hpp
+-- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/environment/library_path.sh
+-- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/environment/library_path.dsv
+-- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/ament_index/resource_index/package_run_dependencies/robot_arm_can
+-- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/ament_index/resource_index/parent_prefix_path/robot_arm_can
+-- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/environment/ament_prefix_path.sh
+-- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/environment/ament_prefix_path.dsv
+-- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/environment/path.sh
+-- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/environment/path.dsv
+-- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/local_setup.bash
+-- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/local_setup.sh
+-- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/local_setup.zsh
+-- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/local_setup.dsv
+-- Installing: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/package.dsv
+-- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/ament_index/resource_index/packages/robot_arm_can
+-- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/ament_index/resource_index/hardware_interface__pluginlib__plugin/robot_arm_can
+-- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/cmake/ament_cmake_export_include_directories-extras.cmake
+-- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/cmake/ament_cmake_export_libraries-extras.cmake
+-- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/cmake/robot_arm_canConfig.cmake
+-- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/cmake/robot_arm_canConfig-version.cmake
+-- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/package.xml

@@ -1,0 +1,15 @@
+{
+ "stream_hz": 500, "stream_stop_s": 3.600, "p_drop": 0.010, "p_dup": 0.005,
+ "all_ready_ms": 15.50, "status_div": 2,
+ "load": 27.95, "load_naive": 71.25, "load_div": [44.48, 28.04, 22.55],
+ "lat_avg_us": 181, "lat_max_us": 260, "frames_per_s": 2491,
+ "drops": 532, "dups": 277, "node_dup": 57, "node_lost": 105, "retries": 1, "unanswered": 0, "false_timeouts": 0, "rejects": 0, "faults": 0,
+ "joints": [
+  {"name": "J1 DC", "kind": "dc", "hold": [0.0059, 0.0052], "waypoints": [0.00, 60.00, -30.00, 40.00], "exact": true, "timeout_ms": 7.0},
+  {"name": "J2 DC", "kind": "dc", "hold": [0.0062, 0.0024], "waypoints": [0.00, -45.00, 20.00, -60.00], "exact": true, "timeout_ms": 7.0},
+  {"name": "J3 DC", "kind": "dc", "hold": [0.0032, 0.0042], "waypoints": [10.00, 90.00, 0.00, 80.00], "exact": true, "timeout_ms": 7.0},
+  {"name": "J4 DC (0.5° geri)", "kind": "dc", "hold": [0.0054, 0.0023], "waypoints": [0.00, 30.00, 29.50, 0.00], "exact": true, "timeout_ms": 7.0},
+  {"name": "J5 step, açıq döngü", "kind": "stepper", "hold": [0.2638, 0.2359], "waypoints": [0.00, 180.00, -90.00, 90.00], "exact": true, "timeout_ms": 7.0},
+  {"name": "J6 step + çıxış enc.", "kind": "stepper", "hold": [0.0196, 0.0014], "waypoints": [0.00, 400.00, 250.00, 600.00], "exact": true, "timeout_ms": 7.0}
+ ]
+}

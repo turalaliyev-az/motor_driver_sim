@@ -1,0 +1,3 @@
+[console_scripts]
+pick_place = robot_arm_manipulation.pick_place:main
+world_sim = robot_arm_manipulation.world_sim:main

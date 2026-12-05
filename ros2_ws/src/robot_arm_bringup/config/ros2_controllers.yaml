@@ -1,0 +1,42 @@
+# 500 Hz: hər dövr bir STREAM nöqtəsi (stream_period_ms = 2 ilə eyni olmalıdır)
+controller_manager:
+  ros__parameters:
+    update_rate: 500
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    gripper_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+# /joint_states 100 Hz kifayətdir (RViz, MoveIt, Python node-lar); 500 Hz Python abunəçilərini boğur.
+# Aparat (CAN stream) və arm_controller yenə 500 Hz-də işləyir.
+joint_state_broadcaster:
+  ros__parameters:
+    update_rate: 100
+
+arm_controller:
+  ros__parameters:
+    joints: [joint_1, joint_2, joint_3, joint_4, joint_5, joint_6]
+    command_interfaces: [position]
+    state_interfaces: [position, velocity]
+    allow_partial_joints_goal: false
+    action_monitor_rate: 50.0
+    constraints:
+      stopped_velocity_tolerance: 0.02
+      goal_time: 0.5
+
+# Tutucu: barmağın yarım açılışı, metr (CAN node 7)
+gripper_controller:
+  ros__parameters:
+    joints: [gripper_finger]
+    command_interfaces: [position]
+    state_interfaces: [position, velocity]
+    allow_partial_joints_goal: false
+    action_monitor_rate: 50.0
+    constraints:
+      stopped_velocity_tolerance: 0.002
+      goal_time: 0.5

@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<!--
+  ros2_control: hər oynaq bir CAN node-udur (node_id). Komanda: mövqe (stream),
+  vəziyyət: mövqe və sürət (STATUS-dan).
+    use_mock=true  -> mock_components/GenericSystem (CAN-sız, yalnız proqramı yoxlamaq üçün)
+    use_mock=false -> robot_arm_can/CanArmSystem (bizim protokol: node_emu və ya real sürücülər)
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="robot_arm_ros2_control" params="can_interface use_mock gripper:=true">
+    <ros2_control name="RobotArmCan" type="system">
+      <hardware>
+        <xacro:if value="${use_mock}">
+          <plugin>mock_components/GenericSystem</plugin>
+        </xacro:if>
+        <xacro:unless value="${use_mock}">
+          <plugin>robot_arm_can/CanArmSystem</plugin>
+          <!-- udp (test), vcan0 (virtual CAN) və ya can0 (USB-CAN adapter) -->
+          <param name="can_interface">${can_interface}</param>
+          <!-- controller_manager update_rate ilə eyni olmalıdır: 500 Hz = 2 ms -->
+          <param name="stream_period_ms">2</param>
+          <param name="status_div">2</param>
+          <param name="activate_timeout_ms">3000</param>
+          <param name="status_timeout_ms">100</param>
+          <!-- PC real vaxt deyil: node stream itəndə 5 period ekstrapolyasiya edir (watchdog 12 ms) -->
+          <param name="extrap_periods">5</param>
+        </xacro:unless>
+      </hardware>
+      <xacro:macro name="arm_joint" params="n">
+        <joint name="joint_${n}">
+          <param name="node_id">${n}</param>
+          <command_interface name="position"/>
+          <state_interface name="position">
+            <param name="initial_value">0.0</param>
+          </state_interface>
+          <state_interface name="velocity">
+            <param name="initial_value">0.0</param>
+          </state_interface>
+        </joint>
+      </xacro:macro>
+      <xacro:arm_joint n="1"/>
+      <xacro:arm_joint n="2"/>
+      <xacro:arm_joint n="3"/>
+      <xacro:arm_joint n="4"/>
+      <xacro:arm_joint n="5"/>
+      <xacro:arm_joint n="6"/>
+      <!-- Tutucu: node 7, step motor birbaşa T8 vintə (8 mm/dövr).
+           ROS vahidi metrdir (yarım açılış): 1 m = 125 dövr = 4 500 000 cdeg motor valı. -->
+      <xacro:if value="${gripper}">
+        <joint name="gripper_finger">
+          <param name="node_id">7</param>
+          <param name="cdeg_per_unit">4500000.0</param>
+          <command_interface name="position"/>
+          <state_interface name="position">
+            <param name="initial_value">0.0</param>
+          </state_interface>
+          <state_interface name="velocity">
+            <param name="initial_value">0.0</param>
+          </state_interface>
+        </joint>
+      </xacro:if>
+    </ros2_control>
+  </xacro:macro>
+</robot>

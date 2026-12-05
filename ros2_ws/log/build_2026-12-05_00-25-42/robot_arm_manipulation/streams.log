@@ -1,0 +1,38 @@
+[0.587s] Invoking command in '/home/tural/motor_driver_sim/ros2_ws/src/robot_arm_manipulation': AMENT_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:${CMAKE_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_manipulation/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/robot_arm_manipulation build --build-base /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_manipulation/build install --record /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_manipulation/install.log --install-scripts $base/lib/robot_arm_manipulation --single-version-externally-managed install_data
+[0.718s] /home/tural/.local/lib/python3.12/site-packages/setuptools/_distutils/dist.py:288: UserWarning: Unknown distribution option: 'tests_require'
+[0.718s]   warnings.warn(msg)
+[0.836s] running egg_info
+[0.856s] writing ../../build/robot_arm_manipulation/robot_arm_manipulation.egg-info/PKG-INFO
+[0.856s] writing dependency_links to ../../build/robot_arm_manipulation/robot_arm_manipulation.egg-info/dependency_links.txt
+[0.856s] writing entry points to ../../build/robot_arm_manipulation/robot_arm_manipulation.egg-info/entry_points.txt
+[0.856s] writing requirements to ../../build/robot_arm_manipulation/robot_arm_manipulation.egg-info/requires.txt
+[0.856s] writing top-level names to ../../build/robot_arm_manipulation/robot_arm_manipulation.egg-info/top_level.txt
+[0.898s] reading manifest file '../../build/robot_arm_manipulation/robot_arm_manipulation.egg-info/SOURCES.txt'
+[0.899s] writing manifest file '../../build/robot_arm_manipulation/robot_arm_manipulation.egg-info/SOURCES.txt'
+[0.899s] running build
+[0.899s] running build_py
+[0.899s] copying robot_arm_manipulation/lie.py -> /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_manipulation/build/lib/robot_arm_manipulation
+[0.899s] copying robot_arm_manipulation/kinematics.py -> /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_manipulation/build/lib/robot_arm_manipulation
+[0.899s] copying robot_arm_manipulation/scene.py -> /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_manipulation/build/lib/robot_arm_manipulation
+[0.900s] copying robot_arm_manipulation/motion.py -> /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_manipulation/build/lib/robot_arm_manipulation
+[0.900s] copying robot_arm_manipulation/world_sim.py -> /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_manipulation/build/lib/robot_arm_manipulation
+[0.900s] copying robot_arm_manipulation/raycast.py -> /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_manipulation/build/lib/robot_arm_manipulation
+[0.900s] copying robot_arm_manipulation/__init__.py -> /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_manipulation/build/lib/robot_arm_manipulation
+[0.900s] copying robot_arm_manipulation/perception.py -> /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_manipulation/build/lib/robot_arm_manipulation
+[0.900s] copying robot_arm_manipulation/pick_place.py -> /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_manipulation/build/lib/robot_arm_manipulation
+[0.900s] running install
+[0.904s] running install_lib
+[0.924s] running install_data
+[0.924s] copying resource/robot_arm_manipulation -> /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/share/ament_index/resource_index/packages
+[0.924s] copying package.xml -> /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/share/robot_arm_manipulation
+[0.925s] copying config/scene.yaml -> /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/share/robot_arm_manipulation/config
+[0.925s] copying launch/pick_place.launch.py -> /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/share/robot_arm_manipulation/launch
+[0.925s] copying rviz/pick_place.rviz -> /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/share/robot_arm_manipulation/rviz
+[0.925s] running install_egg_info
+[0.945s] removing '/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/lib/python3.12/site-packages/robot_arm_manipulation-0.1.0-py3.12.egg-info' (and everything under it)
+[0.945s] Copying ../../build/robot_arm_manipulation/robot_arm_manipulation.egg-info to /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/lib/python3.12/site-packages/robot_arm_manipulation-0.1.0-py3.12.egg-info
+[0.946s] running install_scripts
+[0.987s] Installing pick_place script to /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/lib/robot_arm_manipulation
+[0.988s] Installing world_sim script to /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/lib/robot_arm_manipulation
+[0.988s] writing list of installed files to '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_manipulation/install.log'
+[1.004s] Invoked command in '/home/tural/motor_driver_sim/ros2_ws/src/robot_arm_manipulation' returned '0': AMENT_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:${CMAKE_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_manipulation/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/robot_arm_manipulation build --build-base /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_manipulation/build install --record /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_manipulation/install.log --install-scripts $base/lib/robot_arm_manipulation --single-version-externally-managed install_data

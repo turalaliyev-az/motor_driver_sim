@@ -1,0 +1,6 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: robot_arm_description
+    relative_path: urdf/robot_arm.urdf.xacro
+  srdf:
+    relative_path: config/robot_arm.srdf

@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oynaq CAN simulyasiyası</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an engineering bench tool, dense and exact
+   IDEA the robot on the bench, driven by the simulated firmware; under it a metro diagram of the CAN bus with frames riding the line
+   PICTURE a 3D six-axis arm (rotate, zoom, magnify the error), tool-tip error beside it; station dials and bus analyzer below
+   COLOUR white / night #0e1116, black line; blue DC + STREAM, amber steppers + commands, green STATUS, red faults, drops and the tool tip
+   TYPE Figtree 800 + Figtree
+   LAYOUT title and key figures; arm (2/3) with tool-tip panel (1/3); controls; station line; joint chart left, bus right; phone: everything stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#e8ecf1);--mute:light-dark(#5b6470,#9aa4b1);--rule:light-dark(#e3e6ea,#272d36);--panel:light-dark(#f4f5f7,#151a21);--line:light-dark(#111418,#e8ecf1);--blue:#0a5cff;--green:#00a05a;--amber:#ffb400;--red:#e6261f;--grey:light-dark(#8a939e,#6f7986)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-weight:800;font-size:20px;line-height:1.25;margin:0}
+h3{font-size:16px;font-weight:800;margin:24px 0 8px}
+.top .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.lede{margin:0;color:var(--mute);max-width:62ch}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}
+.kpi{border-top:3px solid var(--line);padding-top:8px}
+.kpi b{display:block;font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpi span{display:block;font-size:13px;color:var(--mute);line-height:1.35}
+.stage{background:var(--panel)}
+.arm{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px 32px;margin-bottom:8px}
+.tools{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;margin-bottom:10px}
+.seg{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.seg>span{font-size:14px;color:var(--mute);margin-right:2px}
+.btn.sm{min-height:40px;padding:0 12px;border-width:1px}
+.cv{position:relative;height:clamp(340px,54vh,560px);border-radius:18px;background:var(--bg);overflow:hidden}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;display:block}
+.cv canvas:active{cursor:grabbing}
+.lb{position:absolute;left:0;top:0;font-size:13px;font-weight:800;line-height:20px;padding:0 6px;border-radius:6px;background:color-mix(in srgb,var(--bg) 88%,transparent);color:var(--ink);pointer-events:none;white-space:nowrap}
+.lb.on{background:var(--blue);color:#fff}
+.msg[hidden]{display:none}
+.msg{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:20px;text-align:center;color:var(--mute)}
+.side{display:flex;flex-direction:column;gap:6px}
+.big b{display:block;font-size:clamp(30px,3.6vw,42px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big span{font-size:13px;color:var(--mute)}
+.xyz{display:flex;flex-wrap:wrap;gap:4px 16px;font-variant-numeric:tabular-nums;font-size:15px}
+.xyz b{color:var(--mute);font-weight:600;margin-right:4px}
+.fig.tcp{min-height:170px}
+.wrap{position:relative;margin-top:18px}
+.rail{position:absolute;background:var(--line);border-radius:6px}
+.stations{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.st{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 2px 10px;border-radius:14px;min-height:44px}
+.st:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.st:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.st[aria-pressed=true]{background:color-mix(in srgb,var(--blue) 12%,transparent)}
+.master{cursor:default}
+.master:hover{background:none}
+.dial{width:min(100%,104px);aspect-ratio:1;display:block;overflow:visible}
+.ring{fill:var(--bg);stroke:var(--line);stroke-width:6}
+.tick{stroke:var(--mute);stroke-width:2}
+.nd{stroke:var(--blue);stroke-width:5;stroke-linecap:round}
+.step .nd{stroke:var(--amber)}
+.tg{stroke:var(--mute);stroke-width:2;stroke-dasharray:3 3}
+.hub{fill:var(--line)}
+.mtx{fill:var(--ink);font-weight:800;font-size:34px;text-anchor:middle}
+.txt{display:grid;justify-items:center;gap:1px;margin-top:6px}
+.nm{font-weight:800;font-size:17px;line-height:1.2}
+.nm small{font-weight:600;font-size:13px;color:var(--mute)}
+.ang{font-weight:800;font-size:clamp(15px,1.6vw,19px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.er{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.er.bad{color:var(--red)}
+.chip{font-size:13px;font-weight:600;line-height:20px;padding:0 9px;border-radius:10px;background:var(--blue);color:#fff;white-space:nowrap;margin-top:3px}
+.chip.to{background:var(--red)}
+.chip.off{background:var(--rule);color:var(--ink)}
+.chip.mv{background:var(--amber);color:#111}
+.token{position:absolute;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:3px solid var(--bg);z-index:3;pointer-events:none}
+.token span{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:800;white-space:nowrap;background:var(--bg);color:var(--ink);padding:0 6px;border-radius:6px}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:10px}
+.btn{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn.primary{background:var(--line);color:var(--bg);min-width:7.5em}
+.btn[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.speeds{display:flex;flex-wrap:wrap;gap:6px}
+.speeds .btn{padding:0 12px}
+.scrub{flex:1 1 260px;position:relative;padding-top:14px}
+.marks{position:absolute;left:9px;right:9px;top:0;height:14px}
+.marks i{position:absolute;top:2px;width:3px;height:10px;margin-left:-1px;background:var(--ink);border-radius:2px}
+.marks i.r{background:var(--red)}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--blue);cursor:pointer}
+.clock{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:6.5em}
+.phase{margin:10px 0 0;font-weight:600}
+.two .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.tabs .btn{min-height:40px;padding:0 12px;border-width:1px}
+.fig{position:relative;min-height:250px}
+.fig.small{min-height:160px;margin-top:6px}
+.fig.an{min-height:130px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Figtree,system-ui,sans-serif}
+.ax{fill:var(--mute);font-size:13px}
+.gr{stroke:var(--rule);stroke-width:1}
+.phl{stroke:var(--red);stroke-width:2}
+.fl{font-size:13px;font-weight:800;stroke:none}
+.note{color:var(--mute);margin:10px 0 0;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px}
+.bar{height:14px;background:var(--rule);border-radius:7px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--grey);border-radius:7px}
+.row.hi .bar>i{background:var(--blue)}
+.row.hi{font-weight:800}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px 18px;margin:0}
+dl div{border-top:1px solid var(--rule);padding-top:6px}
+dt{font-size:13px;color:var(--mute);line-height:1.35}
+dd{margin:0;font-weight:800;font-size:22px;font-variant-numeric:tabular-nums}
+.low .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:36px}
+.events{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:2px}
+.events button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;width:100%;min-height:40px;padding:8px 10px;border-radius:10px;cursor:pointer}
+.events button:hover{background:var(--panel)}
+.events button:focus-visible{outline:3px solid var(--blue)}
+.events b{font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th{font-size:13px;color:var(--mute);font-weight:600}
+th:first-child,td:first-child{text-align:left}
+.ok{color:var(--green);font-weight:800}
+.no{color:var(--red);font-weight:800}
+.src{color:var(--mute);font-size:13px;margin-top:18px}
+@media(max-width:900px){.two .in,.low .in,.top .in,.arm{grid-template-columns:minmax(0,1fr)}.cv{height:clamp(300px,70vw,460px)}}
+@media(max-width:720px){
+.stations{grid-template-columns:minmax(0,1fr);gap:2px}
+.st{flex-direction:row;align-items:center;text-align:left;gap:14px;padding:6px 8px}
+.dial{width:62px;flex:none}
+.txt{grid-template-columns:auto auto;justify-items:start;align-items:center;gap:0 12px;margin:0}
+.ctrl{position:sticky;bottom:0;background:var(--panel);padding:8px 0;z-index:4}
+.row{grid-template-columns:minmax(0,1fr) 3.6em}.row .bar{grid-column:1/-1;grid-row:2}
+table{font-size:13px}th,td{padding:6px 5px}
+}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+  <div>
+    <h1>Robot qolu CAN bus üzərində: canlı simulyasiya</h1>
+    <p class="lede">Simulyasiyadakı 6 oynağın bucaqları 6 oxlu qol modelinə tətbiq olunub: J1 baza, J2 çiyin, J3 dirsək, J4–J6 bilək. Master oynaqları 500 Hz ilə idarə edir: 4 DC motor, 2 step motor. Stress testi üçün bus-da çərçivələrin 1%-i bilərəkdən atılır. 3.6-cı saniyədə master "donur".</p>
+  </div>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+
+<section class="band stage"><div class="in">
+  <div class="arm">
+    <div>
+      <div class="tools">
+        <div class="seg" id="views" role="group" aria-label="Kamera"><span>Kamera</span><button type="button" class="btn sm" data-v="all" aria-pressed="true">Ümumi</button><button type="button" class="btn sm" data-v="top" aria-pressed="false">Yuxarıdan</button><button type="button" class="btn sm" data-v="tool" aria-pressed="false">Alət ucu</button></div>
+        <div class="seg" id="mags" role="group" aria-label="Xətanı böyüt"><span>Xətanı böyüt</span><button type="button" class="btn sm" data-m="1" aria-pressed="true">1×</button><button type="button" class="btn sm" data-m="10" aria-pressed="false">10×</button><button type="button" class="btn sm" data-m="50" aria-pressed="false">50×</button></div>
+      </div>
+      <div class="cv" id="cv"><canvas id="gl" aria-label="Robot qolunun 3D görünüşü"></canvas><div id="lbls"></div><p class="msg" id="glmsg">3D qol yüklənir…</p></div>
+      <div class="legend"><span><i style="background:var(--blue)"></i>DC motor halqası</span><span><i style="background:var(--amber)"></i>step motor halqası</span><span><i style="background:var(--red);border-radius:50%"></i>alət ucu</span><span><i style="background:var(--grey)"></i>alət ucunun hədəf yolu</span><span id="magnote">Sürüşdürərək fırladın, təkərlə yaxınlaşdırın.</span></div>
+    </div>
+    <aside class="side">
+      <h2>Alət ucu</h2>
+      <div class="big"><b id="tcpe">0.000 mm</b><span>hədəf nöqtədən məsafə (real, böyüdülməmiş)</span></div>
+      <div class="xyz" id="xyz"></div>
+      <div class="fig tcp"><svg id="tsvg" role="img" aria-label="Alət ucunun xətası, mm, loqarifmik şkala"></svg></div>
+      <p class="note" id="tcpnote" style="margin-top:0"></p>
+    </aside>
+  </div>
+  <div class="ctrl">
+    <button class="btn primary" id="play" type="button">Oynat</button>
+    <div class="scrub"><div class="marks" id="marks"></div><input type="range" id="time" min="0" max="4.2" step="0.0001" value="0.7" aria-label="Simulyasiya vaxtı"></div>
+    <span class="clock" id="clock">0.7000 s</span>
+    <div class="speeds" id="speeds" role="group" aria-label="Sürət"></div>
+  </div>
+  <p class="phase" id="phase">Data yüklənir…</p>
+  <div class="wrap" id="wrap">
+    <div class="rail" id="rail"></div>
+    <div class="stations" id="stations"></div>
+    <div class="token" id="token" hidden><span></span></div>
+  </div>
+</div></section>
+
+<section class="band two"><div class="in">
+  <div>
+    <div class="ph"><h2 id="jtitle">Oynaq</h2><div class="tabs" id="tabs"></div></div>
+    <div class="legend"><span><i style="background:var(--mute)"></i>kəsik xətt: master hədəfi</span><span><i style="background:var(--blue)"></i>qalın xətt: real çıxış valı (step: narıncı)</span></div>
+    <div class="fig" id="pfig"><svg id="psvg" role="img" aria-label="Mövqe: hədəf və real"></svg></div>
+    <div class="legend"><span><i style="background:var(--red)"></i>izləmə xətası</span><span><i style="background:var(--green);opacity:.4"></i>±0.1° zolağı</span><span><i style="background:var(--rule)"></i>ölçmə pəncərələri</span><span><i style="background:var(--red);opacity:.15"></i>master donub</span></div>
+    <div class="fig small" id="efig"><svg id="esvg" role="img" aria-label="İzləmə xətası"></svg></div>
+    <p class="note" id="jnote"></p>
+  </div>
+  <div>
+    <div class="ph"><h2>CAN bus: oynatma nöqtəsindən əvvəlki 5 ms</h2></div>
+    <div class="fig an" id="afig"><svg id="asvg" role="img" aria-label="CAN çərçivələri"></svg></div>
+    <div class="legend"><span><i style="background:var(--blue)"></i>STREAM (3 oynaq)</span><span><i style="background:var(--green)"></i>STATUS</span><span><i style="background:var(--amber)"></i>CMD / ACK / PARAM</span><span><i style="background:var(--grey)"></i>INFO</span><span style="color:var(--red)">× itdi</span></div>
+    <div class="rows" style="margin-top:12px"><div class="row hi"><span>Bus yükü, son 20 ms</span><div class="bar"><i id="meter"></i></div><span class="num" id="meterv">0%</span></div></div>
+    <h3>Orta bus yükü, 6 oynaq, 500 Hz</h3>
+    <div class="rows" id="bars"></div>
+    <h3>Stress testinin nəticəsi</h3>
+    <dl id="stress"></dl>
+  </div>
+</div></section>
+
+<section class="band low"><div class="in">
+  <div><h2>Hadisələr</h2><ol class="events" id="events"></ol></div>
+  <div>
+    <h2>Oynaqlar: dayanma xətası və watchdog</h2>
+    <div class="scroll"><table><thead><tr><th>Oynaq</th><th>Ölçmə 1</th><th>Ölçmə 2</th><th>Hədəf node-da</th><th>Watchdog</th></tr></thead><tbody id="jt"></tbody></table></div>
+    <p class="src">Bu, simulyasiyadır: firmware C kodu (motor_ctrl, stepper_ctrl, can_node, can_master) PC-də motor fizikası modeli ilə işləyir. Qolun ölçüləri nümunədir: çiyin 0.34 m hündürlükdə, qol 0.42 m, ön qol 0.36 m, bilək və alət 0.29 m; öz ölçülərinizi sim/viewer/index.html faylındakı ARM sabitlərində dəyişin. Step motor modelində sürücü ideal cərəyan mənbəyidir, yüksək sürətdə moment düşməsi nəzərə alınmayıb. Yenidən yaratmaq üçün: <code>make viewer</code>.</p>
+  </div>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="data.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const S = window.SIM;
+if (!S) {
+  $('phase').textContent = 'data.js yüklənmədi. Layihə qovluğunda "make viewer" işə salın.';
+} else {
+const J = S.joints, F = S.frames, DT = S.dt, NJ = J.length, SUM = S.summary, N = J[0].act.length;
+const TEND = (N - 1) * DT;
+const STOP = SUM.stream_stop_s;
+const HOLDS = [[1.5, 1.8], [3.0, 3.3]];
+/* qolun ölçüləri, m: çiyin hündürlüyü, qol, ön qol, bilək, alət flansı, alət ucu */
+const ARM = {hs: 0.34, l2: 0.42, l3: 0.36, lw: 0.10, lt1: 0.09, lt2: 0.10};
+const NOTES = [
+  'Baza (J1). Reduktor boşluğu 1°. Hər hərəkətin əvvəlində qısa pik: motor boşluğu keçir, sonra ikili döngü xətanı sıfıra endirir.',
+  'Çiyin (J2). J1 kimi DC + ikili döngü. Dayanmalarda xəta 0.01°-dən kiçikdir.',
+  'Dirsək (J3). 10°-dən başlayır: master ilk mövqeyi INFO mesajından götürür, stream sıçrayışsız başlayır.',
+  'Bilək əyilməsi (J4). İkinci hərəkət cəmi 0.5° geriyədir: motor 1°-lik boşluğu keçənə qədər çıxış valı yerində durur.',
+  'Bilək fırlanması (J5), açıq döngü step motor: addımları dəqiq atır, amma 0.5°-lik reduktor boşluğunu görmür. Dayanma xətası 0.25° qalır və alət ucunda ən böyük xətanı bu verir.',
+  'Flans (J6). J5 ilə eyni motor, amma çıxış encoderi ilə: ikili döngü boşluğu düzəldir. 400°-lik hərəkət 16-bit sarılmanı (±327°) yoxlayır.'
+];
+const FN = ['ESTOP', 'STREAM', 'STATUS', 'CMD', 'ACK', 'PARAM', 'PARAM', 'INFO'];
+const FC = ['var(--red)', 'var(--blue)', 'var(--green)', 'var(--amber)', 'var(--amber)', 'var(--amber)', 'var(--amber)', 'var(--grey)'];
+const FT = ['#fff', '#fff', '#fff', '#111', '#111', '#111', '#111', '#fff'];
+const SPEEDS = [[0.001, '1/1000×'], [0.02, '1/50×'], [0.25, '1/4×'], [1, '1×']];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t = 0.7, playing = !reduce, speed = 0.25, sel = 0, mag = 1, last = performance.now(), dirty = true;
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const fmt = (v, d) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(d);
+const at = (a, tt) => { const x = Math.min(Math.max(tt / DT, 0), a.length - 1), i = Math.floor(x), f = x - i; return i + 1 < a.length ? a[i] + (a[i + 1] - a[i]) * f : a[i]; };
+const stAt = (j, tt) => J[j].st[Math.min(J[j].st.length - 1, Math.max(0, Math.round(tt / DT)))];
+const nF = F.t.length;
+const fIdx = us => { let lo = 0, hi = nF - 1, r = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (F.t[m] <= us) { r = m; lo = m + 1; } else hi = m - 1; } return r; };
+const flabel = (i, short) => { const id = F.id[i], fn = id >> 7, n = id & 127; if (fn === 1) return (short ? 'S ' : 'STREAM J') + (n * 3 + 1) + '–' + (n * 3 + 3); if (fn === 0) return 'ESTOP'; return short ? 'J' + n : FN[fn] + ' J' + n; };
+const pop = m => { let c = 0; while (m) { c += m & 1; m >>= 1; } return c; };
+const streamT = []; for (let i = 0; i < nF; i++) if (F.id[i] === 128) streamT.push(F.t[i]);
+const countStreams = us => { let lo = 0, hi = streamT.length; while (lo < hi) { const m = (lo + hi) >> 1; if (streamT[m] <= us) lo = m + 1; else hi = m; } return lo; };
+
+/* ---- kinematics (Y yuxarı; J1 Y, J2/J3/J4 Z, J5 bilək oxu, J6 alət oxu ətrafında) ---- */
+const D2R = Math.PI / 180;
+const mm3 = (A, B) => A.map(r => [0, 1, 2].map(c => r[0] * B[0][c] + r[1] * B[1][c] + r[2] * B[2][c]));
+const mv3 = (A, v) => A.map(r => r[0] * v[0] + r[1] * v[1] + r[2] * v[2]);
+const rx = a => { const c = Math.cos(a), s = Math.sin(a); return [[1, 0, 0], [0, c, -s], [0, s, c]]; };
+const ry = a => { const c = Math.cos(a), s = Math.sin(a); return [[c, 0, s], [0, 1, 0], [-s, 0, c]]; };
+const rz = a => { const c = Math.cos(a), s = Math.sin(a); return [[c, -s, 0], [s, c, 0], [0, 0, 1]]; };
+const JROT = q => [ry(q[0] * D2R), rz(q[1] * D2R), rz(-(90 - q[2]) * D2R), rz(-q[3] * D2R), ry(q[4] * D2R), rx(q[5] * D2R)];
+const fk = q => {
+  const Rs = JROT(q), off = [[0, ARM.hs, 0], [0, ARM.l2, 0], [0, ARM.l3, 0], [0, ARM.lw, 0], [ARM.lt1, 0, 0], [ARM.lt2, 0, 0]];
+  let R = Rs[0], p = [0, 0, 0];
+  for (let k = 0; k < 6; k++) { const d = mv3(R, off[k]); p = [p[0] + d[0], p[1] + d[1], p[2] + d[2]]; if (k < 5) R = mm3(R, Rs[k + 1]); }
+  return p;
+};
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const qAt = (tt, k) => J.map(j => { const a = at(j.act, tt); return a + (k - 1) * at(j.err, tt); });
+const tcpE = new Float32Array(N), tcpE5 = new Float32Array(N), refPath = [];
+for (let i = 0; i < N; i++) {
+  const qa = J.map(j => j.act[i]), qr = J.map(j => j.act[i] - j.err[i]), pr = fk(qr);
+  tcpE[i] = dist(fk(qa), pr) * 1000;
+  qa[4] = qr[4]; tcpE5[i] = dist(fk(qa), pr) * 1000;
+  if (i % 2 === 0) refPath.push(pr);
+}
+const winMax = (arr, a, b) => { let m = 0; for (let i = Math.ceil(a / DT); i < Math.min(N, b / DT); i++) m = Math.max(m, arr[i]); return m; };
+const holdT = HOLDS.map(([a, b]) => winMax(tcpE, a, b)), holdT5 = HOLDS.map(([a, b]) => winMax(tcpE5, a, b));
+const movE = []; for (let i = Math.ceil(0.3 / DT); i < STOP / DT; i++) movE.push(tcpE[i]);
+movE.sort((a, b) => a - b);
+const stopTcp = winMax(tcpE, STOP, TEND + DT);
+const stopDeg = J.map(j => { let m = 0; for (let i = Math.ceil(STOP / DT); i < N; i++) m = Math.max(m, Math.abs(j.err[i])); return m; });
+const stopJ = stopDeg.indexOf(Math.max(...stopDeg));
+$('tcpnote').textContent = `Ölçmə pəncərələrində alət ucu ${holdT.map(v => v.toFixed(2)).join(' / ')} mm-dir. Bunun çoxu J5-dəndir: J5-də encoder olsaydı, ${holdT5.map(v => v.toFixed(2)).join(' / ')} mm olardı. Hərəkət zamanı median ${movE[movE.length >> 1].toFixed(2)} mm, boşluq keçiləndə ${movE[movE.length - 1].toFixed(1)} mm-ə qədər. Master donanda qol acc_stop təcili ilə tormozlanır və son hədəfi keçir: J${stopJ + 1} ${stopDeg[stopJ].toFixed(0)}°, alət ucu ${stopTcp.toFixed(0)} mm.`;
+
+/* ---- top figures ---- */
+const dcMax = Math.max(...SUM.joints.filter(j => j.kind === 'dc').flatMap(j => j.hold));
+const toMax = Math.max(...SUM.joints.map(j => j.timeout_ms));
+$('kpis').innerHTML = [
+  [SUM.load.toFixed(0) + '%', 'bus yükü; sadə üsulla ' + SUM.load_naive.toFixed(0) + '%'],
+  ['≤ ' + dcMax.toFixed(3) + '°', 'DC oynaqların dayanma xətası (hədəf 0.1°)'],
+  [Math.max(...holdT).toFixed(2) + ' mm', 'alət ucunun dayanma xətası; J5-ə encoder qoyulsa ' + Math.max(...holdT5).toFixed(2) + ' mm'],
+  [toMax.toFixed(0) + ' ms', 'master donandan sonra hamı özü dayanır; ' + SUM.false_timeouts + ' saxta timeout']
+].map(([b, s]) => `<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+
+/* ---- stations ---- */
+const ticks = Array.from({length: 12}, (_, k) => `<line class="tick" x1="0" y1="-44" x2="0" y2="${k % 3 ? -39 : -34}" transform="rotate(${k * 30})"/>`).join('');
+$('stations').innerHTML = `<div class="st master"><svg class="dial" viewBox="-50 -50 100 100" aria-hidden="true"><rect class="ring" x="-42" y="-42" width="84" height="84" rx="16"/><text class="mtx" y="12">M</text></svg><div class="txt"><span class="nm">Master <small>ESP32</small></span><span class="ang" id="mseq">0</span><span class="er">STREAM göndərilib</span><span class="chip" id="mchip">stream</span></div></div>` +
+  J.map((j, i) => `<button type="button" class="st ${j.kind === 'stepper' ? 'step' : ''}" data-j="${i}" aria-pressed="${i === sel}"><svg class="dial" viewBox="-50 -50 100 100" aria-hidden="true"><circle class="ring" r="44"/>${ticks}<line class="tg" x2="0" y2="-36"/><line class="nd" x2="0" y2="-37"/><circle class="hub" r="6"/></svg><div class="txt"><span class="nm">J${i + 1} <small>${j.kind === 'dc' ? 'DC' : 'step'}</small></span><span class="ang">0°</span><span class="er">xəta 0</span><span class="chip">—</span></div></button>`).join('');
+const stEls = [...document.querySelectorAll('.st[data-j]')];
+const R = stEls.map(e => ({nd: e.querySelector('.nd'), tg: e.querySelector('.tg'), ang: e.querySelector('.ang'), er: e.querySelector('.er'), chip: e.querySelector('.chip')}));
+stEls.forEach(e => e.addEventListener('click', () => select(+e.dataset.j)));
+
+/* ---- controls ---- */
+const pressGroup = (box, b) => { for (const x of box.querySelectorAll('button')) x.setAttribute('aria-pressed', x === b); };
+$('speeds').innerHTML = SPEEDS.map(([v, l]) => `<button type="button" class="btn" data-v="${v}" aria-pressed="${v === speed}">${l}</button>`).join('');
+$('speeds').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; speed = +b.dataset.v; pressGroup($('speeds'), b); dirty = true; });
+$('mags').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mag = +b.dataset.m; pressGroup($('mags'), b); $('magnote').textContent = mag > 1 ? `Xəta ${mag}× böyüdülüb: şəffaf qol hədəfdir. Rəqəmlər realdır.` : 'Sürüşdürərək fırladın, təkərlə yaxınlaşdırın.'; dirty = true; });
+$('tabs').innerHTML = J.map((j, i) => `<button type="button" class="btn" data-j="${i}" aria-pressed="${i === sel}">J${i + 1}</button>`).join('');
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) select(+b.dataset.j); });
+const time = $('time'); time.max = TEND;
+time.addEventListener('input', () => { t = +time.value; playing = false; dirty = true; });
+$('play').addEventListener('click', () => { if (t >= TEND) t = 0; playing = !playing; dirty = true; });
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,button') && e.key === ' ') return;
+  const step = (speed <= 0.02 ? 0.0001 : 0.001) * (e.shiftKey ? 10 : 1);
+  if (e.key === ' ') { e.preventDefault(); playing = !playing; }
+  else if (e.key === 'ArrowRight') { t = Math.min(TEND, t + step); playing = false; }
+  else if (e.key === 'ArrowLeft') { t = Math.max(0, t - step); playing = false; }
+  else return;
+  dirty = true;
+});
+
+/* ---- events, phases ---- */
+$('events').innerHTML = S.events.map((ev, i) => `<li><button type="button" data-i="${i}"><b>${ev.t.toFixed(3)} s</b><span>${esc(ev.txt)}</span></button></li>`).join('');
+$('events').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; t = S.events[+b.dataset.i].t; playing = false; dirty = true; });
+$('marks').innerHTML = S.events.map(ev => `<i class="${ev.t >= STOP ? 'r' : ''}" style="left:${(ev.t / TEND * 100).toFixed(2)}%" title="${esc(ev.txt)}"></i>`).join('');
+const phaseAt = tt => { for (const p of S.phases) if (tt >= p.a && tt < p.b) return p.txt; return S.phases[S.phases.length - 1].txt; };
+
+/* ---- stats ---- */
+const bars = [['Sadə: hər oynağa 8+8 bayt', SUM.load_naive, 0], ['Bu protokol, status hər period', SUM.load_div[0], 0], ['Bu protokol, status hər 2 period', SUM.load_div[1], 1], ['Bu protokol, status hər 3 period', SUM.load_div[2], 0]];
+$('bars').innerHTML = bars.map(([l, v, h]) => `<div class="row ${h ? 'hi' : ''}"><span>${esc(l)}${h ? ' (bu sınaq)' : ''}</span><div class="bar"><i style="width:${v.toFixed(1)}%"></i></div><span class="num">${v.toFixed(0)}%</span></div>`).join('');
+$('stress').innerHTML = [['Atılan çərçivə', SUM.drops], ['Təkrarlanan çərçivə', SUM.dups], ['Node-ların tanıyıb atdığı təkrar', SUM.node_dup], ['Ekstrapolyasiya ilə keçilən itki', SUM.node_lost], ['Master-in təkrar göndərməsi', SUM.retries], ['Saxta timeout', SUM.false_timeouts]]
+  .map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+$('jt').innerHTML = SUM.joints.map(j => `<tr><td>${esc(j.name)}</td>${j.hold.map(h => `<td class="${h <= 0.1 ? 'ok' : 'no'}">${h.toFixed(3)}°</td>`).join('')}<td class="${j.exact ? 'ok' : 'no'}">${j.exact ? 'bit-dəqiq' : 'fərqli'}</td><td>${j.timeout_ms.toFixed(0)} ms</td></tr>`).join('');
+
+/* ---- 3D arm ---- */
+const arm = (() => {
+  const T = window.THREE, cv = $('cv'), canvas = $('gl'), msg = $('glmsg');
+  if (!T) { msg.textContent = '3D kitabxana (three.js) yüklənmədi: internet bağlantısını yoxlayın. Qalan hissələr işləyir.'; return null; }
+  let rd;
+  try { rd = new T.WebGLRenderer({canvas, antialias: true, alpha: true}); } catch (e) { msg.textContent = 'Bu brauzerdə WebGL yoxdur: 3D qol göstərilə bilmir.'; return null; }
+  msg.hidden = true;
+  rd.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  rd.shadowMap.enabled = true; rd.shadowMap.type = T.PCFSoftShadowMap;
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(35, 1, 0.01, 30);
+  scene.add(new T.HemisphereLight(0xffffff, 0x9aa4b1, 0.8));
+  const sun = new T.DirectionalLight(0xffffff, 0.7);
+  sun.position.set(1.4, 3, 1.8); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
+  Object.assign(sun.shadow.camera, {left: -1.4, right: 1.4, top: 1.4, bottom: -1.4, near: 0.5, far: 8});
+  scene.add(sun);
+  const floor = new T.Mesh(new T.PlaneGeometry(6, 6), new T.ShadowMaterial({opacity: 0.18}));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  let grid = null;
+  const probe = document.createElement('span'); probe.hidden = true; document.body.append(probe);
+  const cssCol = v => { probe.style.color = `var(${v})`; return new T.Color(getComputedStyle(probe).color); };
+  const theme = () => { if (grid) scene.remove(grid); grid = new T.GridHelper(2.4, 24, cssCol('--mute'), cssCol('--rule')); grid.position.y = 0.001; scene.add(grid); dirty = true; };
+  theme();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', theme);
+  const themeObs = new MutationObserver(theme); themeObs.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+
+  const LINK = new T.MeshStandardMaterial({color: 0xe3e6ea, roughness: 0.45, metalness: 0.1});
+  const DARK = new T.MeshStandardMaterial({color: 0x2b3138, roughness: 0.55, metalness: 0.25});
+  const GHOST = new T.MeshBasicMaterial({color: 0x8a939e, transparent: true, opacity: 0.3, depthWrite: false});
+  const ringMat = J.map(j => { const c = j.kind === 'dc' ? 0x0a5cff : 0xffb400; return new T.MeshStandardMaterial({color: c, emissive: c, emissiveIntensity: 0, roughness: 0.4}); });
+  const build = ghost => {
+    const M = m => ghost ? GHOST : m;
+    const cyl = (par, r, h, m, ax, x = 0, y = 0, z = 0) => {
+      const o = new T.Mesh(new T.CylinderGeometry(r, r, h, 48), M(m));
+      if (ax === 'z') o.rotation.x = Math.PI / 2; else if (ax === 'x') o.rotation.z = Math.PI / 2;
+      o.position.set(x, y, z); o.castShadow = !ghost; par.add(o); return o;
+    };
+    const box = (par, sx, sy, sz, m, x, y, z) => { const o = new T.Mesh(new T.BoxGeometry(sx, sy, sz), M(m)); o.position.set(x, y, z); o.castShadow = !ghost; par.add(o); };
+    const grp = (par, x, y) => { const g = new T.Group(); g.position.set(x, y, 0); par.add(g); return g; };
+    const caps = (g, j, r, z) => { cyl(g, r, 0.012, ringMat[j], 'z', 0, 0, z); cyl(g, r, 0.012, ringMat[j], 'z', 0, 0, -z); };
+    const root = new T.Group(); scene.add(root);
+    if (!ghost) { cyl(root, 0.16, 0.03, DARK, 'y', 0, 0.015); cyl(root, 0.11, 0.12, DARK, 'y', 0, 0.09); }
+    const g = [], anc = [];
+    g[0] = grp(root, 0, 0);
+    cyl(g[0], 0.112, 0.025, ringMat[0], 'y', 0, 0.162);
+    cyl(g[0], 0.09, ARM.hs - 0.175, LINK, 'y', 0, (ARM.hs + 0.175) / 2);
+    g[1] = grp(g[0], 0, ARM.hs);
+    cyl(g[1], 0.085, 0.2, DARK, 'z'); caps(g[1], 1, 0.07, 0.106); cyl(g[1], 0.055, ARM.l2, LINK, 'y', 0, ARM.l2 / 2);
+    g[2] = grp(g[1], 0, ARM.l2);
+    cyl(g[2], 0.068, 0.17, DARK, 'z'); caps(g[2], 2, 0.056, 0.091); cyl(g[2], 0.045, ARM.l3, LINK, 'y', 0, ARM.l3 / 2);
+    g[3] = grp(g[2], 0, ARM.l3);
+    cyl(g[3], 0.052, 0.13, DARK, 'z'); caps(g[3], 3, 0.043, 0.071); cyl(g[3], 0.038, ARM.lw, LINK, 'y', 0, ARM.lw / 2);
+    g[4] = grp(g[3], 0, ARM.lw);
+    cyl(g[4], 0.05, 0.075, DARK, 'y'); cyl(g[4], 0.053, 0.02, ringMat[4], 'y'); cyl(g[4], 0.034, ARM.lt1, LINK, 'x', ARM.lt1 / 2);
+    g[5] = grp(g[4], ARM.lt1, 0);
+    cyl(g[5], 0.046, 0.03, DARK, 'x', 0.015); cyl(g[5], 0.049, 0.012, ringMat[5], 'x', 0.004);
+    box(g[5], 0.03, 0.1, 0.035, DARK, 0.045, 0, 0);
+    box(g[5], 0.055, 0.014, 0.028, LINK, 0.0875, 0.028, 0); box(g[5], 0.055, 0.014, 0.028, DARK, 0.0875, -0.028, 0);
+    if (!ghost) {
+      const tip = new T.Mesh(new T.SphereGeometry(0.009, 20, 14), new T.MeshBasicMaterial({color: 0xe6261f})); tip.position.x = ARM.lt2; g[5].add(tip);
+      [[g[0], 0, 0.18, 0], [g[1], 0, 0, 0], [g[2], 0, 0, 0], [g[3], 0, 0, 0], [g[4], 0, 0, 0], [g[5], 0.03, 0, 0]].forEach(([p, x, y, z]) => { const a = new T.Object3D(); a.position.set(x, y, z); p.add(a); anc.push(a); });
+    }
+    return {root, g, anc};
+  };
+  const real = build(false), ghost = build(true);
+  const pose = (b, q) => { b.g[0].rotation.y = q[0] * D2R; b.g[1].rotation.z = q[1] * D2R; b.g[2].rotation.z = -(90 - q[2]) * D2R; b.g[3].rotation.z = -q[3] * D2R; b.g[4].rotation.y = q[4] * D2R; b.g[5].rotation.x = q[5] * D2R; };
+
+  const line = (pts, color, opacity) => {
+    const geo = new T.BufferGeometry(), arr = new Float32Array(pts * 3);
+    geo.setAttribute('position', new T.BufferAttribute(arr, 3));
+    const l = new T.Line(geo, new T.LineBasicMaterial({color, transparent: true, opacity})); l.frustumCulled = false; scene.add(l); return {l, arr, geo};
+  };
+  const path = line(refPath.length, 0x8a939e, 0.7);
+  refPath.forEach((p, i) => path.arr.set(p, i * 3)); path.geo.attributes.position.needsUpdate = true;
+  const TRN = 150, trail = line(TRN, 0x0a5cff, 1);
+
+  const lbls = J.map((_, j) => { const s = document.createElement('span'); s.className = 'lb'; s.textContent = 'J' + (j + 1); $('lbls').append(s); return s; });
+  const VIEWS = {all: {az: 0.75, el: 0.28, d: 2.15, tg: [0.12, 0.5, 0]}, top: {az: 0.0, el: 1.5, d: 2.6, tg: [0.1, 0, 0]}, tool: {az: 0.75, el: 0.35, d: 0.55, follow: true}};
+  let V = {...VIEWS.all};
+  $('views').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; V = {...VIEWS[b.dataset.v]}; pressGroup($('views'), b); dirty = true; });
+  let drag = null;
+  canvas.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e => { if (!drag) return; V.az -= (e.clientX - drag[0]) * 0.008; V.el = Math.max(0.03, Math.min(1.5, V.el + (e.clientY - drag[1]) * 0.006)); drag = [e.clientX, e.clientY]; dirty = true; });
+  for (const ev of ['pointerup', 'pointercancel']) canvas.addEventListener(ev, () => { drag = null; });
+  canvas.addEventListener('wheel', e => { e.preventDefault(); V.d = Math.max(0.2, Math.min(6, V.d * Math.exp(e.deltaY * 0.001))); dirty = true; }, {passive: false});
+  let W = 1, H = 1;
+  const roCv = new ResizeObserver(() => { W = cv.clientWidth; H = cv.clientHeight; rd.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); dirty = true; });
+  roCv.observe(cv);
+  const v3 = new T.Vector3(), LOFF = [[14, -12], [-44, -12], [-40, -30], [-42, -26], [12, 6], [14, -30]];
+  return {
+    update(tt) {
+      const q = qAt(tt, mag), qr = J.map(j => at(j.act, tt) - at(j.err, tt));
+      pose(real, q); pose(ghost, qr); ghost.root.visible = mag > 1;
+      ringMat.forEach((m, j) => { m.emissiveIntensity = j === sel ? 0.55 : 0; });
+      for (let i = 0; i < TRN; i++) trail.arr.set(fk(qAt(Math.max(0, tt - (TRN - 1 - i) * 0.004), mag)), i * 3);
+      trail.geo.attributes.position.needsUpdate = true;
+      const tg = V.follow ? fk(q) : V.tg;
+      cam.position.set(tg[0] + V.d * Math.cos(V.el) * Math.sin(V.az), tg[1] + V.d * Math.sin(V.el), tg[2] + V.d * Math.cos(V.el) * Math.cos(V.az));
+      cam.lookAt(tg[0], tg[1], tg[2]);
+      scene.updateMatrixWorld(); rd.render(scene, cam);
+      real.anc.forEach((a, j) => {
+        a.getWorldPosition(v3).project(cam);
+        const s = lbls[j], vis = v3.z < 1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.05;
+        s.hidden = !vis; s.classList.toggle('on', j === sel);
+        if (vis) s.style.transform = `translate(${((v3.x + 1) / 2 * W + LOFF[j][0]).toFixed(0)}px,${((1 - v3.y) / 2 * H + LOFF[j][1]).toFixed(0)}px)`;
+      });
+    }
+  };
+})();
+
+/* ---- tool-tip chart (log) ---- */
+const tsvg = $('tsvg'), TM = {l: 48, r: 10, t: 8, b: 26};
+let tph = null;
+const tx = tt => TM.l + tt / TEND * (tsvg.clientWidth - TM.l - TM.r);
+const drawTcp = () => {
+  const W = tsvg.clientWidth, H = tsvg.clientHeight;
+  if (!W || !H) return;
+  const lo = -2, hi = 2.3, sy = v => TM.t + (hi - Math.log10(Math.max(v, 0.01))) / (hi - lo) * (H - TM.t - TM.b);
+  let s = HOLDS.map(([a, b]) => `<rect x="${tx(a)}" y="${TM.t}" width="${tx(b) - tx(a)}" height="${H - TM.t - TM.b}" fill="var(--rule)" opacity=".7"/>`).join('');
+  s += `<rect x="${tx(STOP)}" y="${TM.t}" width="${tx(TEND) - tx(STOP)}" height="${H - TM.t - TM.b}" fill="var(--red)" opacity=".08"/>`;
+  for (const [v, l] of [[0.01, '0.01'], [0.1, '0.1'], [1, '1'], [10, '10'], [100, '100']]) s += `<line class="gr" x1="${TM.l}" x2="${W - TM.r}" y1="${sy(v)}" y2="${sy(v)}"/><text class="ax" x="${TM.l - 6}" y="${sy(v) + 4}" text-anchor="end">${l}</text>`;
+  for (let x = 0; x <= TEND + 1e-9; x += 1) s += `<text class="ax" x="${tx(x)}" y="${H - 6}" text-anchor="middle">${x.toFixed(0)} s</text>`;
+  let d = ''; for (let i = 0; i < N; i += 2) d += (i ? 'L' : 'M') + tx(i * DT).toFixed(1) + ',' + sy(tcpE[i]).toFixed(1);
+  s += `<path d="${d}" fill="none" stroke="var(--red)" stroke-width="1.5"/><text class="ax" x="${TM.l + 4}" y="${TM.t + 14}">mm</text>`;
+  s += `<line id="tph" class="phl" y1="${TM.t}" y2="${H - TM.b}" style="stroke:var(--ink)"/>`;
+  tsvg.innerHTML = s; tph = $('tph'); dirty = true;
+};
+
+/* ---- layout: rail through dial centres, token positions ---- */
+const wrap = $('wrap'), tok = $('token');
+let pts = [];
+const layout = () => {
+  const wr = wrap.getBoundingClientRect();
+  pts = [...wrap.querySelectorAll('.dial')].map(d => { const r = d.getBoundingClientRect(); return [r.left - wr.left + r.width / 2, r.top - wr.top + r.height / 2]; });
+  const a = pts[0], b = pts[pts.length - 1], th = 10, rail = $('rail');
+  rail.style.cssText = Math.abs(b[0] - a[0]) > Math.abs(b[1] - a[1])
+    ? `left:${a[0]}px;top:${a[1] - th / 2}px;width:${b[0] - a[0]}px;height:${th}px`
+    : `left:${a[0] - th / 2}px;top:${a[1]}px;width:${th}px;height:${b[1] - a[1]}px`;
+  dirty = true;
+};
+
+/* ---- joint charts ---- */
+const psvg = $('psvg'), esvg = $('esvg'), M = {l: 54, r: 14, t: 12, b: 28};
+let pph = null, eph = null;
+const niceStep = span => { const r = span / 4, p = 10 ** Math.floor(Math.log10(r)); return [1, 2, 5, 10].map(k => k * p).find(s => s >= r); };
+const xs = W => tt => M.l + tt / TEND * (W - M.l - M.r);
+const path = (arr, sx, sy) => arr.map((v, i) => (i ? 'L' : 'M') + sx(i * DT).toFixed(1) + ',' + sy(v).toFixed(1)).join('');
+const frame = (W, H, sx) => {
+  let s = HOLDS.map(([a, b]) => `<rect x="${sx(a)}" y="${M.t}" width="${sx(b) - sx(a)}" height="${H - M.t - M.b}" fill="var(--rule)" opacity=".7"/>`).join('');
+  s += `<rect x="${sx(STOP)}" y="${M.t}" width="${sx(TEND) - sx(STOP)}" height="${H - M.t - M.b}" fill="var(--red)" opacity=".08"/>`;
+  const st = W < 520 ? 1 : 0.5;
+  for (let x = 0; x <= TEND + 1e-9; x += st) s += `<text class="ax" x="${sx(x)}" y="${H - 8}" text-anchor="middle">${x.toFixed(1)} s</text>`;
+  return s;
+};
+const drawJoint = () => {
+  const j = J[sel];
+  $('jtitle').textContent = SUM.joints[sel].name;
+  $('jnote').textContent = NOTES[sel] + ' Sabit gecikmə ' + j.delay_ms.toFixed(1) + ' ms (interpolyasiyanın 1 periodu, bütün oynaqlarda eyni) xətadan çıxılıb.';
+  let W = psvg.clientWidth, H = psvg.clientHeight;
+  if (W && H) {
+    const sx = xs(W), lo = Math.min(...j.tgt, ...j.act), hi = Math.max(...j.tgt, ...j.act), pad = (hi - lo) * 0.08 + 1;
+    const y0 = lo - pad, y1 = hi + pad, sy = v => M.t + (y1 - v) / (y1 - y0) * (H - M.t - M.b), stp = niceStep(y1 - y0);
+    let s = frame(W, H, sx);
+    for (let v = Math.ceil(y0 / stp) * stp; v <= y1; v += stp) s += `<line class="gr" x1="${M.l}" x2="${W - M.r}" y1="${sy(v)}" y2="${sy(v)}"/><text class="ax" x="${M.l - 6}" y="${sy(v) + 4}" text-anchor="end">${fmt(v, 0)}°</text>`;
+    s += `<path d="${path(j.tgt, sx, sy)}" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+    s += `<path d="${path(j.act, sx, sy)}" fill="none" stroke="${j.kind === 'dc' ? 'var(--blue)' : 'var(--amber)'}" stroke-width="2.5"/>`;
+    s += `<line id="pph" class="phl" y1="${M.t}" y2="${H - M.b}"/>`;
+    psvg.innerHTML = s; pph = $('pph');
+  }
+  W = esvg.clientWidth; H = esvg.clientHeight;
+  if (W && H) {
+    const sx = xs(W), L = 0.6, sy = v => M.t + (L - Math.max(-L, Math.min(L, v))) / (2 * L) * (H - M.t - M.b);
+    let s = frame(W, H, sx);
+    s += `<rect x="${M.l}" y="${sy(0.1)}" width="${W - M.l - M.r}" height="${sy(-0.1) - sy(0.1)}" fill="var(--green)" opacity=".16"/>`;
+    for (const v of [-0.5, 0, 0.5]) s += `<line class="gr" x1="${M.l}" x2="${W - M.r}" y1="${sy(v)}" y2="${sy(v)}"/><text class="ax" x="${M.l - 6}" y="${sy(v) + 4}" text-anchor="end">${fmt(v, 1)}°</text>`;
+    s += `<path d="${path(j.err.slice(0, Math.round(STOP / DT) + 1), sx, sy)}" fill="none" stroke="var(--red)" stroke-width="1.5"/>`;
+    s += `<line id="eph" class="phl" y1="${M.t}" y2="${H - M.b}"/>`;
+    esvg.innerHTML = s; eph = $('eph');
+  }
+  dirty = true;
+};
+const select = i => { sel = i; for (const b of $('tabs').children) b.setAttribute('aria-pressed', +b.dataset.j === i); stEls.forEach((e, k) => e.setAttribute('aria-pressed', k === i)); drawJoint(); };
+for (const svg of [psvg, esvg, tsvg]) {
+  const seek = e => { const r = svg.getBoundingClientRect(), m = svg === tsvg ? TM : M; t = Math.max(0, Math.min(TEND, (e.clientX - r.left - m.l) / (r.width - m.l - m.r) * TEND)); playing = false; dirty = true; };
+  svg.addEventListener('pointerdown', e => { svg.setPointerCapture(e.pointerId); seek(e); });
+  svg.addEventListener('pointermove', e => { if (e.buttons) seek(e); });
+}
+
+/* ---- CAN analyzer ---- */
+const asvg = $('asvg');
+const drawAn = us => {
+  const W = asvg.clientWidth, H = asvg.clientHeight;
+  if (!W || !H) return;
+  const w0 = us - 5000, w1 = us + 1000, sx = v => (v - w0) / (w1 - w0) * W, y0 = 30, bh = H - y0 - 30;
+  let s = '';
+  for (let k = -5; k <= 1; k++) {
+    const x = sx(us + k * 1000);
+    s += `<line class="gr" x1="${x}" x2="${x}" y1="${y0 - 6}" y2="${y0 + bh + 6}"/>`;
+    if (W >= 420 || k % 2 === 0 || k === 1) s += `<text class="ax" x="${Math.min(W - 18, Math.max(18, x))}" y="${H - 8}" text-anchor="middle">${k === 0 ? 'indi' : (k > 0 ? '+' : '−') + Math.abs(k) + ' ms'}</text>`;
+  }
+  for (let i = Math.max(0, fIdx(w0 - 200)); i < nF && F.t[i] < w1; i++) {
+    const x = sx(F.t[i]), w = Math.max(1.5, F.b[i] / (w1 - w0) * W), fn = F.id[i] >> 7, fut = F.t[i] > us;
+    s += `<rect x="${x.toFixed(1)}" y="${y0}" width="${w.toFixed(1)}" height="${bh}" rx="3" fill="${FC[fn]}" opacity="${fut ? 0.25 : 1}"/>`;
+    const lb = w > 74 ? flabel(i, false) : w > 30 ? flabel(i, true) : '';
+    if (lb && !fut) s += `<text class="fl" x="${(x + w / 2).toFixed(1)}" y="${y0 + bh / 2 + 5}" text-anchor="middle" fill="${FT[fn]}">${esc(lb)}</text>`;
+    if (F.drop[i] && !fut) s += `<text class="fl" x="${Math.min(W - 14, Math.max(14, x + w / 2)).toFixed(1)}" y="${y0 - 10}" text-anchor="middle" fill="var(--red)">× ${pop(F.drop[i])}</text>`;
+  }
+  s += `<line class="phl" x1="${sx(us)}" x2="${sx(us)}" y1="8" y2="${y0 + bh + 8}"/>`;
+  asvg.innerHTML = s;
+};
+const busLoad = us => { let bits = 0; const a = us - 20000; for (let i = Math.max(0, fIdx(a - 200)); i < nF && F.t[i] <= us; i++) bits += Math.max(0, Math.min(us, F.t[i] + F.b[i]) - Math.max(a, F.t[i])); return bits / 20000 * 100; };
+
+/* ---- render loop ---- */
+const render = () => {
+  const us = t * 1e6;
+  time.value = t;
+  $('clock').textContent = t.toFixed(4) + ' s';
+  $('play').textContent = playing ? 'Dayandır' : (t >= TEND ? 'Yenidən' : 'Oynat');
+  $('phase').textContent = phaseAt(t);
+  for (let j = 0; j < NJ; j++) {
+    const a = at(J[j].act, t), g = at(J[j].tgt, t), e = at(J[j].err, t), st = stAt(j, t), r = R[j];
+    r.nd.setAttribute('transform', `rotate(${a.toFixed(2)})`);
+    r.tg.setAttribute('transform', `rotate(${g.toFixed(2)})`);
+    r.ang.textContent = fmt(a, 2) + '°';
+    r.er.textContent = (t < STOP ? 'xəta ' : 'son hədəfdən ') + fmt(e, 3) + '°';
+    r.er.classList.toggle('bad', t < STOP && Math.abs(e) > 0.1);
+    const [txt, cls] = st & 8 ? ['TIMEOUT: dayandı', 'to'] : st & 2 ? ['FAULT', 'to'] : st & 4 ? ['STREAM', ''] : st & 32 ? ['dayanır', 'mv'] : st & 1 ? ['aktiv', ''] : ['söndürülü', 'off'];
+    r.chip.textContent = txt; r.chip.className = 'chip ' + cls;
+  }
+  $('mseq').textContent = countStreams(us);
+  const frozen = t >= STOP;
+  $('mchip').textContent = frozen ? 'dondu' : 'stream'; $('mchip').className = 'chip ' + (frozen ? 'to' : '');
+  const pa = fk(qAt(t, 1)), pr = fk(J.map(j => at(j.act, t) - at(j.err, t))), te = dist(pa, pr) * 1000;
+  $('tcpe').textContent = (te < 10 ? te.toFixed(3) : te.toFixed(1)) + ' mm';
+  $('xyz').innerHTML = [['X', pa[0]], ['Y', -pa[2]], ['Z', pa[1]]].map(([k, v]) => `<span><b>${k}</b>${fmt(v * 1000, 1)} mm</span>`).join('');
+  if (tph) { const x = tx(t); tph.setAttribute('x1', x); tph.setAttribute('x2', x); }
+  const i = fIdx(us);
+  if ((speed <= 0.02 || !playing) && i >= 0 && us < F.t[i] + F.b[i] && pts.length) {
+    const fn = F.id[i] >> 7, n = F.id[i] & 127, src = F.src[i];
+    const a = src < 0 ? pts[0] : pts[src + 1], b = src < 0 ? (fn <= 1 ? pts[pts.length - 1] : pts[n]) : pts[0], p = (us - F.t[i]) / F.b[i];
+    tok.hidden = false; tok.style.background = FC[fn];
+    tok.style.transform = `translate(${(a[0] + (b[0] - a[0]) * p).toFixed(1)}px,${(a[1] + (b[1] - a[1]) * p).toFixed(1)}px)`;
+    tok.firstChild.textContent = flabel(i, false);
+  } else tok.hidden = true;
+  drawAn(us);
+  const ld = busLoad(us);
+  $('meter').style.width = ld.toFixed(1) + '%'; $('meterv').textContent = ld.toFixed(0) + '%';
+  const W = psvg.clientWidth;
+  for (const l of [pph, eph]) if (l) { const x = xs(W)(t); l.setAttribute('x1', x); l.setAttribute('x2', x); }
+  if (arm) arm.update(t);
+};
+const loop = now => {
+  if (playing) { t += Math.min(0.1, (now - last) / 1000) * speed; if (t >= TEND) { t = TEND; playing = false; } dirty = true; }
+  last = now;
+  if (dirty) { dirty = false; render(); }
+  requestAnimationFrame(loop);
+};
+const ro = new ResizeObserver(() => { layout(); drawJoint(); drawTcp(); });
+ro.observe(wrap); ro.observe(psvg.parentElement); ro.observe(asvg.parentElement); ro.observe(tsvg.parentElement);
+layout(); select(0); drawTcp();
+requestAnimationFrame(loop);
+}
+}
+</script>
+</body>
+</html>
