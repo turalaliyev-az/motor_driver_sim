@@ -73,6 +73,147 @@ CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.o
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
 
+CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/arm_model.c.o: /home/tural/motor_driver_sim/firmware/kin/arm_model.c \
+  /home/tural/motor_driver_sim/firmware/kin/arm_model.h \
+  /home/tural/motor_driver_sim/firmware/kin/kin.h \
+  /home/tural/motor_driver_sim/firmware/kin/lie.h \
+  /usr/include/features-time64.h \
+  /usr/include/features.h \
+  /usr/include/stdc-predef.h \
+  /usr/include/stdint.h \
+  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
+  /usr/include/x86_64-linux-gnu/bits/long-double.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/time64.h \
+  /usr/include/x86_64-linux-gnu/bits/timesize.h \
+  /usr/include/x86_64-linux-gnu/bits/types.h \
+  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
+  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
+
+CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/cart.c.o: /home/tural/motor_driver_sim/firmware/kin/cart.c \
+  /home/tural/motor_driver_sim/firmware/kin/cart.h \
+  /home/tural/motor_driver_sim/firmware/kin/kin.h \
+  /home/tural/motor_driver_sim/firmware/kin/lie.h \
+  /usr/include/features-time64.h \
+  /usr/include/features.h \
+  /usr/include/math.h \
+  /usr/include/stdc-predef.h \
+  /usr/include/stdint.h \
+  /usr/include/string.h \
+  /usr/include/strings.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn.h \
+  /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h \
+  /usr/include/x86_64-linux-gnu/bits/fp-fast.h \
+  /usr/include/x86_64-linux-gnu/bits/fp-logb.h \
+  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
+  /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \
+  /usr/include/x86_64-linux-gnu/bits/long-double.h \
+  /usr/include/x86_64-linux-gnu/bits/math-vector.h \
+  /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h \
+  /usr/include/x86_64-linux-gnu/bits/mathcalls.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/time64.h \
+  /usr/include/x86_64-linux-gnu/bits/timesize.h \
+  /usr/include/x86_64-linux-gnu/bits/types.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
+  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
+
+CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/kin.c.o: /home/tural/motor_driver_sim/firmware/kin/kin.c \
+  /home/tural/motor_driver_sim/firmware/kin/kin.h \
+  /home/tural/motor_driver_sim/firmware/kin/lie.h \
+  /usr/include/features-time64.h \
+  /usr/include/features.h \
+  /usr/include/math.h \
+  /usr/include/stdc-predef.h \
+  /usr/include/stdint.h \
+  /usr/include/string.h \
+  /usr/include/strings.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn.h \
+  /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h \
+  /usr/include/x86_64-linux-gnu/bits/fp-fast.h \
+  /usr/include/x86_64-linux-gnu/bits/fp-logb.h \
+  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
+  /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \
+  /usr/include/x86_64-linux-gnu/bits/long-double.h \
+  /usr/include/x86_64-linux-gnu/bits/math-vector.h \
+  /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h \
+  /usr/include/x86_64-linux-gnu/bits/mathcalls.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/time64.h \
+  /usr/include/x86_64-linux-gnu/bits/timesize.h \
+  /usr/include/x86_64-linux-gnu/bits/types.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
+  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
+
+CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/lie.c.o: /home/tural/motor_driver_sim/firmware/kin/lie.c \
+  /home/tural/motor_driver_sim/firmware/kin/lie.h \
+  /usr/include/features-time64.h \
+  /usr/include/features.h \
+  /usr/include/math.h \
+  /usr/include/stdc-predef.h \
+  /usr/include/string.h \
+  /usr/include/strings.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn.h \
+  /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h \
+  /usr/include/x86_64-linux-gnu/bits/fp-fast.h \
+  /usr/include/x86_64-linux-gnu/bits/fp-logb.h \
+  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
+  /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \
+  /usr/include/x86_64-linux-gnu/bits/long-double.h \
+  /usr/include/x86_64-linux-gnu/bits/math-vector.h \
+  /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h \
+  /usr/include/x86_64-linux-gnu/bits/mathcalls.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/time64.h \
+  /usr/include/x86_64-linux-gnu/bits/timesize.h \
+  /usr/include/x86_64-linux-gnu/bits/types.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
+  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
+  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h
+
 CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/host/canif.c.o: /home/tural/motor_driver_sim/host/canif.c \
   /home/tural/motor_driver_sim/firmware/can/canproto.h \
   /home/tural/motor_driver_sim/host/canif.h \
@@ -218,7 +359,12 @@ CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/host/master_demo.c.o: /ho
   /home/tural/motor_driver_sim/firmware/can/can_master.h \
   /home/tural/motor_driver_sim/firmware/can/can_node.h \
   /home/tural/motor_driver_sim/firmware/can/canproto.h \
+  /home/tural/motor_driver_sim/firmware/kin/arm_model.h \
+  /home/tural/motor_driver_sim/firmware/kin/cart.h \
+  /home/tural/motor_driver_sim/firmware/kin/kin.h \
+  /home/tural/motor_driver_sim/firmware/kin/lie.h \
   /home/tural/motor_driver_sim/host/canif.h \
+  /home/tural/motor_driver_sim/host/cart_program.h \
   /usr/include/alloca.h \
   /usr/include/asm-generic/errno-base.h \
   /usr/include/asm-generic/errno.h \
@@ -330,8 +476,6 @@ CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/host/master_demo.c.o: /ho
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h:
 
-/usr/include/x86_64-linux-gnu/sys/types.h:
-
 /usr/include/x86_64-linux-gnu/sys/socket.h:
 
 /usr/include/x86_64-linux-gnu/sys/ioctl.h:
@@ -360,9 +504,15 @@ CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/host/master_demo.c.o: /ho
 
 /usr/include/x86_64-linux-gnu/bits/types/sigset_t.h:
 
-/usr/include/errno.h:
+/usr/include/x86_64-linux-gnu/bits/types/clockid_t.h:
 
-/usr/include/asm-generic/sockios.h:
+/usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/__FILE.h:
 
 /usr/include/asm-generic/int-ll64.h:
 
@@ -370,7 +520,23 @@ CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/host/master_demo.c.o: /ho
 
 /usr/include/asm-generic/bitsperlong.h:
 
+/usr/include/x86_64-linux-gnu/sys/types.h:
+
+/home/tural/motor_driver_sim/firmware/kin/arm_model.h:
+
 /usr/include/x86_64-linux-gnu/asm/posix_types.h:
+
+/home/tural/motor_driver_sim/firmware/kin/lie.c:
+
+/home/tural/motor_driver_sim/firmware/kin/cart.c:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h:
+
+/home/tural/motor_driver_sim/firmware/kin/kin.c:
+
+/home/tural/motor_driver_sim/firmware/kin/lie.h:
+
+/usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/error_t.h:
 
@@ -381,8 +547,6 @@ CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/host/master_demo.c.o: /ho
 /usr/include/asm-generic/errno.h:
 
 /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/clockid_t.h:
 
 /usr/include/x86_64-linux-gnu/bits/fp-fast.h:
 
@@ -408,17 +572,19 @@ CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/host/master_demo.c.o: /ho
 
 /usr/include/x86_64-linux-gnu/asm/errno.h:
 
+/usr/include/x86_64-linux-gnu/bits/types/FILE.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdio_lim.h:
+
 /home/tural/motor_driver_sim/firmware/can/canproto.c:
 
 /usr/include/asm-generic/ioctls.h:
 
 /usr/include/x86_64-linux-gnu/bits/socket_type.h:
 
-/usr/include/x86_64-linux-gnu/sys/ttydefaults.h:
+/usr/include/x86_64-linux-gnu/bits/types.h:
 
-/usr/include/x86_64-linux-gnu/bits/socket2.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h:
+/usr/include/x86_64-linux-gnu/bits/stdint-intn.h:
 
 /usr/include/arpa/inet.h:
 
@@ -426,11 +592,21 @@ CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/host/master_demo.c.o: /ho
 
 /usr/include/x86_64-linux-gnu/bits/byteswap.h:
 
-/usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h:
-
 /usr/include/x86_64-linux-gnu/bits/floatn-common.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h:
+
+/usr/include/x86_64-linux-gnu/bits/struct_rwlock.h:
+
+/usr/include/strings.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h:
+
+/usr/include/asm-generic/socket.h:
+
+/usr/include/x86_64-linux-gnu/sys/ttydefaults.h:
+
+/usr/include/x86_64-linux-gnu/bits/socket2.h:
 
 /home/tural/motor_driver_sim/firmware/can/can_node.h:
 
@@ -440,13 +616,11 @@ CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/host/master_demo.c.o: /ho
 
 /usr/include/x86_64-linux-gnu/bits/getopt_core.h:
 
-/usr/include/x86_64-linux-gnu/asm/types.h:
-
-/usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h:
-
 /usr/include/x86_64-linux-gnu/bits/uintn-identity.h:
 
 /usr/include/x86_64-linux-gnu/bits/stdlib-float.h:
+
+/home/tural/motor_driver_sim/firmware/kin/kin.h:
 
 /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:
 
@@ -456,11 +630,13 @@ CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/host/master_demo.c.o: /ho
 
 /usr/include/x86_64-linux-gnu/bits/stdio2.h:
 
+/home/tural/motor_driver_sim/host/cart_program.h:
+
 /home/tural/motor_driver_sim/firmware/can/canproto.h:
 
 /usr/include/x86_64-linux-gnu/bits/endianness.h:
 
-/usr/include/endian.h:
+/home/tural/motor_driver_sim/firmware/kin/cart.h:
 
 /usr/include/math.h:
 
@@ -514,6 +690,8 @@ CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/host/master_demo.c.o: /ho
 
 /usr/include/x86_64-linux-gnu/bits/time64.h:
 
+/home/tural/motor_driver_sim/firmware/kin/arm_model.c:
+
 /usr/include/x86_64-linux-gnu/sys/cdefs.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h:
@@ -522,11 +700,21 @@ CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/host/master_demo.c.o: /ho
 
 /usr/include/x86_64-linux-gnu/bits/getopt_posix.h:
 
-/usr/include/x86_64-linux-gnu/bits/stdint-intn.h:
+/usr/include/x86_64-linux-gnu/bits/types/clock_t.h:
 
-/usr/include/x86_64-linux-gnu/bits/types.h:
+/usr/include/netinet/in.h:
 
-/usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h:
+/usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h:
+
+/usr/include/asm-generic/sockios.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h:
+
+/usr/include/x86_64-linux-gnu/asm/types.h:
+
+/usr/include/endian.h:
+
+/usr/include/errno.h:
 
 /usr/include/linux/can/raw.h:
 
@@ -545,10 +733,6 @@ CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/host/master_demo.c.o: /ho
 /usr/include/string.h:
 
 /usr/include/x86_64-linux-gnu/bits/stdio.h:
-
-/usr/include/x86_64-linux-gnu/bits/stdio_lim.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/FILE.h:
 
 /usr/include/x86_64-linux-gnu/asm/socket.h:
 
@@ -608,10 +792,6 @@ CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/host/master_demo.c.o: /ho
 
 /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h:
 
-/usr/include/strings.h:
-
-/usr/include/x86_64-linux-gnu/bits/struct_rwlock.h:
-
 /usr/include/x86_64-linux-gnu/sys/poll.h:
 
 /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h:
@@ -619,19 +799,3 @@ CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/host/master_demo.c.o: /ho
 /usr/include/x86_64-linux-gnu/bits/time.h:
 
 /usr/include/x86_64-linux-gnu/bits/timex.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/__FILE.h:
-
-/usr/include/netinet/in.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/clock_t.h:
-
-/usr/include/asm-generic/socket.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h:

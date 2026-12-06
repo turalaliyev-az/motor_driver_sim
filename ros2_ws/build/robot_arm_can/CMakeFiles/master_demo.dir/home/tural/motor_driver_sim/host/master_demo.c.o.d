@@ -87,13 +87,19 @@ CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/host/master_demo.c.o: \
  /usr/include/x86_64-linux-gnu/bits/unistd-decl.h \
  /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
  /usr/include/linux/close_range.h \
- /home/tural/motor_driver_sim/firmware/can/can_master.h \
- /home/tural/motor_driver_sim/firmware/can/can_node.h \
- /home/tural/motor_driver_sim/firmware/can/canproto.h \
+ /home/tural/motor_driver_sim/firmware/kin/arm_model.h \
+ /home/tural/motor_driver_sim/firmware/kin/kin.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/wchar.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
+ /home/tural/motor_driver_sim/firmware/kin/lie.h \
+ /home/tural/motor_driver_sim/firmware/can/can_master.h \
+ /home/tural/motor_driver_sim/firmware/can/can_node.h \
+ /home/tural/motor_driver_sim/firmware/can/canproto.h \
  /home/tural/motor_driver_sim/host/canif.h \
- /home/tural/motor_driver_sim/firmware/can/canproto.h
+ /home/tural/motor_driver_sim/firmware/can/canproto.h \
+ /home/tural/motor_driver_sim/firmware/kin/cart.h \
+ /home/tural/motor_driver_sim/host/cart_program.h \
+ /home/tural/motor_driver_sim/firmware/kin/lie.h

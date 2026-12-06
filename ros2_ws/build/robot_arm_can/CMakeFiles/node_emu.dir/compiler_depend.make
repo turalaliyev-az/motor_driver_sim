@@ -3,6 +3,7 @@
 
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_dc.c.o: /home/tural/motor_driver_sim/firmware/axis_dc.c \
   /home/tural/motor_driver_sim/firmware/axis_dc.h \
+  /home/tural/motor_driver_sim/firmware/backlash.h \
   /home/tural/motor_driver_sim/firmware/can/can_node.h \
   /home/tural/motor_driver_sim/firmware/can/canproto.h \
   /home/tural/motor_driver_sim/firmware/motor_ctrl.h \
@@ -39,6 +40,7 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_dc.c.o: /home/
 
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_stepper.c.o: /home/tural/motor_driver_sim/firmware/axis_stepper.c \
   /home/tural/motor_driver_sim/firmware/axis_stepper.h \
+  /home/tural/motor_driver_sim/firmware/backlash.h \
   /home/tural/motor_driver_sim/firmware/can/can_node.h \
   /home/tural/motor_driver_sim/firmware/can/canproto.h \
   /home/tural/motor_driver_sim/firmware/stepper_ctrl.h \
@@ -71,6 +73,46 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_stepper.c.o: /
   /usr/include/x86_64-linux-gnu/gnu/stubs.h \
   /usr/include/x86_64-linux-gnu/sys/cdefs.h \
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
+
+CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/backlash.c.o: /home/tural/motor_driver_sim/firmware/backlash.c \
+  /home/tural/motor_driver_sim/firmware/backlash.h \
+  /usr/include/features-time64.h \
+  /usr/include/features.h \
+  /usr/include/math.h \
+  /usr/include/stdc-predef.h \
+  /usr/include/stdint.h \
+  /usr/include/string.h \
+  /usr/include/strings.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn.h \
+  /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h \
+  /usr/include/x86_64-linux-gnu/bits/fp-fast.h \
+  /usr/include/x86_64-linux-gnu/bits/fp-logb.h \
+  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
+  /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \
+  /usr/include/x86_64-linux-gnu/bits/long-double.h \
+  /usr/include/x86_64-linux-gnu/bits/math-vector.h \
+  /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h \
+  /usr/include/x86_64-linux-gnu/bits/mathcalls.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/time64.h \
+  /usr/include/x86_64-linux-gnu/bits/timesize.h \
+  /usr/include/x86_64-linux-gnu/bits/types.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
+  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
 
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_master.c.o: /home/tural/motor_driver_sim/firmware/can/can_master.c \
@@ -187,6 +229,7 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.o: /
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
 
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/motor_ctrl.c.o: /home/tural/motor_driver_sim/firmware/motor_ctrl.c \
+  /home/tural/motor_driver_sim/firmware/backlash.h \
   /home/tural/motor_driver_sim/firmware/motor_ctrl.h \
   /home/tural/motor_driver_sim/firmware/traj.h \
   /usr/include/features-time64.h \
@@ -228,6 +271,7 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/motor_ctrl.c.o: /ho
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
 
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/stepper_ctrl.c.o: /home/tural/motor_driver_sim/firmware/stepper_ctrl.c \
+  /home/tural/motor_driver_sim/firmware/backlash.h \
   /home/tural/motor_driver_sim/firmware/stepper_ctrl.h \
   /home/tural/motor_driver_sim/firmware/traj.h \
   /usr/include/features-time64.h \
@@ -410,13 +454,13 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/canif.c.o: /home/tural/
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
 
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/node_emu.c.o: /home/tural/motor_driver_sim/host/node_emu.c \
-  /home/tural/motor_driver_sim/firmware/axis_dc.h \
-  /home/tural/motor_driver_sim/firmware/axis_stepper.h \
+  /home/tural/motor_driver_sim/firmware/backlash.h \
   /home/tural/motor_driver_sim/firmware/can/can_node.h \
   /home/tural/motor_driver_sim/firmware/can/canproto.h \
   /home/tural/motor_driver_sim/firmware/motor_ctrl.h \
   /home/tural/motor_driver_sim/firmware/stepper_ctrl.h \
   /home/tural/motor_driver_sim/host/canif.h \
+  /home/tural/motor_driver_sim/host/node_hw.h \
   /home/tural/motor_driver_sim/sim/plant.h \
   /home/tural/motor_driver_sim/sim/stepper_plant.h \
   /usr/include/alloca.h \
@@ -547,6 +591,55 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/node_emu.c.o: /home/tur
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
 
+CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/node_hw.c.o: /home/tural/motor_driver_sim/host/node_hw.c \
+  /home/tural/motor_driver_sim/firmware/axis_dc.h \
+  /home/tural/motor_driver_sim/firmware/axis_stepper.h \
+  /home/tural/motor_driver_sim/firmware/backlash.h \
+  /home/tural/motor_driver_sim/firmware/can/can_node.h \
+  /home/tural/motor_driver_sim/firmware/can/canproto.h \
+  /home/tural/motor_driver_sim/firmware/motor_ctrl.h \
+  /home/tural/motor_driver_sim/firmware/stepper_ctrl.h \
+  /home/tural/motor_driver_sim/host/node_hw.h \
+  /home/tural/motor_driver_sim/sim/plant.h \
+  /home/tural/motor_driver_sim/sim/stepper_plant.h \
+  /usr/include/features-time64.h \
+  /usr/include/features.h \
+  /usr/include/math.h \
+  /usr/include/stdc-predef.h \
+  /usr/include/stdint.h \
+  /usr/include/string.h \
+  /usr/include/strings.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn.h \
+  /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h \
+  /usr/include/x86_64-linux-gnu/bits/fp-fast.h \
+  /usr/include/x86_64-linux-gnu/bits/fp-logb.h \
+  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
+  /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \
+  /usr/include/x86_64-linux-gnu/bits/long-double.h \
+  /usr/include/x86_64-linux-gnu/bits/math-vector.h \
+  /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h \
+  /usr/include/x86_64-linux-gnu/bits/mathcalls.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/time64.h \
+  /usr/include/x86_64-linux-gnu/bits/timesize.h \
+  /usr/include/x86_64-linux-gnu/bits/types.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
+  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
+
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/plant.c.o: /home/tural/motor_driver_sim/sim/plant.c \
   /home/tural/motor_driver_sim/sim/plant.h \
   /usr/include/features-time64.h \
@@ -628,6 +721,8 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/stepper_plant.c.o: /home
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
 
 
+/home/tural/motor_driver_sim/host/node_hw.c:
+
 /usr/include/x86_64-linux-gnu/sys/ucontext.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_sigstack.h:
@@ -651,6 +746,8 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/stepper_plant.c.o: /home
 /usr/include/x86_64-linux-gnu/bits/sigaction.h:
 
 /usr/include/x86_64-linux-gnu/bits/iscanonical.h:
+
+/home/tural/motor_driver_sim/host/node_hw.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h:
 
@@ -700,6 +797,12 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/stepper_plant.c.o: /home
 
 /usr/include/x86_64-linux-gnu/bits/time.h:
 
+/usr/include/x86_64-linux-gnu/bits/sigcontext.h:
+
+/usr/include/x86_64-linux-gnu/sys/poll.h:
+
+/usr/include/x86_64-linux-gnu/bits/thread-shared-types.h:
+
 /usr/include/asm-generic/bitsperlong.h:
 
 /usr/include/x86_64-linux-gnu/asm/posix_types.h:
@@ -712,13 +815,15 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/stepper_plant.c.o: /home
 
 /usr/include/netinet/in.h:
 
+/home/tural/motor_driver_sim/firmware/can/can_master.h:
+
 /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h:
 
 /usr/include/stdio.h:
 
 /usr/include/x86_64-linux-gnu/bits/getopt_posix.h:
 
-/home/tural/motor_driver_sim/firmware/can/can_master.h:
+/home/tural/motor_driver_sim/firmware/backlash.c:
 
 /home/tural/motor_driver_sim/firmware/stepper_ctrl.h:
 
@@ -744,8 +849,6 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/stepper_plant.c.o: /home
 
 /usr/include/x86_64-linux-gnu/bits/wordsize.h:
 
-/usr/include/time.h:
-
 /home/tural/motor_driver_sim/firmware/can/can_master.c:
 
 /usr/include/x86_64-linux-gnu/bits/waitflags.h:
@@ -754,17 +857,13 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/stepper_plant.c.o: /home
 
 /usr/include/x86_64-linux-gnu/bits/poll.h:
 
-/usr/include/stdint.h:
-
-/usr/include/x86_64-linux-gnu/bits/fp-fast.h:
-
-/usr/include/x86_64-linux-gnu/bits/timesize.h:
-
-/usr/include/x86_64-linux-gnu/bits/getopt_core.h:
-
 /usr/include/x86_64-linux-gnu/bits/types/siginfo_t.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h:
+
+/usr/include/x86_64-linux-gnu/bits/struct_rwlock.h:
+
+/usr/include/strings.h:
 
 /usr/include/x86_64-linux-gnu/bits/floatn-common.h:
 
@@ -775,10 +874,6 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/stepper_plant.c.o: /home
 /usr/include/x86_64-linux-gnu/bits/types/FILE.h:
 
 /usr/include/x86_64-linux-gnu/bits/stdio_lim.h:
-
-/usr/include/x86_64-linux-gnu/bits/fp-logb.h:
-
-/home/tural/motor_driver_sim/firmware/can/can_node.h:
 
 /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h:
 
@@ -806,10 +901,6 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/stepper_plant.c.o: /home
 
 /usr/include/x86_64-linux-gnu/bits/stdint-least.h:
 
-/usr/include/x86_64-linux-gnu/bits/flt-eval-method.h:
-
-/usr/include/linux/posix_types.h:
-
 /home/tural/motor_driver_sim/sim/plant.h:
 
 /usr/include/x86_64-linux-gnu/asm/sockios.h:
@@ -828,8 +919,6 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/stepper_plant.c.o: /home
 
 /usr/include/x86_64-linux-gnu/bits/endianness.h:
 
-/usr/include/asm-generic/errno.h:
-
 /home/tural/motor_driver_sim/sim/stepper_plant.h:
 
 /usr/include/math.h:
@@ -840,6 +929,12 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/stepper_plant.c.o: /home
 
 /usr/include/asm-generic/posix_types.h:
 
+/home/tural/motor_driver_sim/firmware/backlash.h:
+
+/usr/include/x86_64-linux-gnu/bits/siginfo-arch.h:
+
+/usr/include/x86_64-linux-gnu/bits/confname.h:
+
 /home/tural/motor_driver_sim/firmware/axis_stepper.c:
 
 /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:
@@ -847,6 +942,24 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/stepper_plant.c.o: /home
 /usr/include/x86_64-linux-gnu/bits/timex.h:
 
 /home/tural/motor_driver_sim/firmware/axis_dc.c:
+
+/usr/include/linux/posix_types.h:
+
+/usr/include/x86_64-linux-gnu/bits/flt-eval-method.h:
+
+/usr/include/time.h:
+
+/usr/include/stdint.h:
+
+/usr/include/x86_64-linux-gnu/bits/fp-fast.h:
+
+/usr/include/x86_64-linux-gnu/bits/timesize.h:
+
+/usr/include/x86_64-linux-gnu/bits/getopt_core.h:
+
+/home/tural/motor_driver_sim/firmware/can/can_node.h:
+
+/usr/include/x86_64-linux-gnu/bits/fp-logb.h:
 
 /home/tural/motor_driver_sim/firmware/can/can_node.c:
 
@@ -905,6 +1018,8 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/stepper_plant.c.o: /home
 /usr/include/x86_64-linux-gnu/bits/ioctl-types.h:
 
 /usr/include/x86_64-linux-gnu/bits/time64.h:
+
+/usr/include/asm-generic/errno.h:
 
 /usr/include/x86_64-linux-gnu/bits/socket_type.h:
 
@@ -966,10 +1081,6 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/stepper_plant.c.o: /home
 
 /usr/include/x86_64-linux-gnu/asm/posix_types_64.h:
 
-/usr/include/x86_64-linux-gnu/bits/siginfo-arch.h:
-
-/usr/include/x86_64-linux-gnu/bits/confname.h:
-
 /usr/include/x86_64-linux-gnu/bits/environments.h:
 
 /usr/include/x86_64-linux-gnu/bits/in.h:
@@ -999,13 +1110,3 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/stepper_plant.c.o: /home
 /usr/include/x86_64-linux-gnu/bits/socket.h:
 
 /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h:
-
-/usr/include/strings.h:
-
-/usr/include/x86_64-linux-gnu/bits/struct_rwlock.h:
-
-/usr/include/x86_64-linux-gnu/bits/sigcontext.h:
-
-/usr/include/x86_64-linux-gnu/sys/poll.h:
-
-/usr/include/x86_64-linux-gnu/bits/thread-shared-types.h:

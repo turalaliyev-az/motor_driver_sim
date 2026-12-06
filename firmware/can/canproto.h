@@ -100,6 +100,9 @@ enum {
     CP_PAR_I_MAX      = 0x12, /* mA                                             */
     CP_PAR_POS_MIN    = 0x13, /* cdeg                                           */
     CP_PAR_POS_MAX    = 0x14, /* cdeg                                           */
+    CP_PAR_BACKLASH   = 0x15, /* cdeg: reduktor boşluğu (0 = kompensasiya yoxdur);
+                                 yazmaq yalnız söndürülmüş oynaqda, oxumaq öyrənilən b̂-ni verir */
+    CP_PAR_BL_LEARN   = 0x16, /* ‰: öyrənmə əmsalı 0..1000 (çıxış encoderi lazımdır) */
 };
 
 /* ---- Mesajlar ---- */

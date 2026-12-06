@@ -2,6 +2,7 @@
 /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib/librobot_arm_can.so
 /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib/robot_arm_can/node_emu
 /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib/robot_arm_can/master_demo
+/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib/robot_arm_can/can_monitor
 /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/include/robot_arm_can/can_arm_system.hpp
 /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/environment/library_path.sh
 /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/environment/library_path.dsv

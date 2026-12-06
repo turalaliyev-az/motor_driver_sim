@@ -33,5 +33,7 @@ typedef struct {
 
 void stepper_plant_default(stepper_plant_t *p);
 void stepper_plant_step(stepper_plant_t *p, double dt);
+/* Yük xaricdədir (Gazebo): plant_step_motor() kimi. Qaytarır: yükə ötürülən moment, Nm. */
+double stepper_plant_step_motor(stepper_plant_t *p, double th_L, double w_L, double dt);
 
 #endif

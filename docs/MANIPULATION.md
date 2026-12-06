@@ -25,6 +25,9 @@ Alətin pozası SE(3) qrupunun elementidir: fırlanma R ∈ SO(3) və mövqe p. 
 | Twist (burulma) | ξ = (ω, v) ∈ se(3) | `lie.hat6`, `lie.vee6` |
 | Eksponensial / loqarifm | exp: se(3) → SE(3) (Rodriges), log onun tərsi | `lie.exp_se3`, `lie.log_se3` |
 | Adjoint | Ad_T ξ: twist-i bir çərçivədən digərinə keçirir | `lie.adjoint` |
+| Kommutator (Lie mötərizəsi) | [ξ₁, ξ₂] = ad(ξ₁)ξ₂ = (ω₁×ω₂, ω₁×v₂ + v₁×ω₂) | `lie.ad`, `lie.bracket` |
+| Sol / sağ Yakobian | exp(ξ+δ) ≈ exp(Jl δ)·exp(ξ) ≈ exp(ξ)·exp(Jr δ); Jl = Σ adⁿ/(n+1)! = Ad(e^ξ)·Jr | `lie.jl_se3`, `lie.jr_se3`, `*_inv` |
+| BCH | log(e^a e^b) = a + b + ½[a,b] + 1/12([a,[a,b]] − [b,[a,b]]) − 1/24[b,[a,[a,b]]] + … | `lie.bch` |
 | İrəli kinematika (PoE) | T(q) = e^[S₁]q₁ ⋯ e^[S₆]q₆ · M | `PoeChain.fk` |
 | Fəza Yakobianı | Jsᵢ = Ad(e^[S₁]q₁ ⋯ e^[Sᵢ₋₁]qᵢ₋₁) Sᵢ | `PoeChain.fk_and_jacobian_space` |
 | Gövdə Yakobianı | Jb = Ad(T⁻¹) Js | `PoeChain.fk_and_jacobian_body` |
@@ -40,15 +43,117 @@ Alətin pozası SE(3) qrupunun elementidir: fırlanma R ∈ SO(3) və mövqe p. 
 - **Zaman miqyası**: 5-ci dərəcə polinom (sürət və təcil uclarda 0). Müddət Kartezian sürətdən və URDF oynaq
   limitlərindən (40%) hesablanır.
 
-Testlər (`test/test_kinematics.py`, 11 test):
+- **Kommutatorların sırası.** Qrup kommutativ deyil: exp(a)·exp(b) ≠ exp(a + b), fərqi ½[a, b] və daha yüksək
+  kommutatorlar verir. `bch(b, a)` (səhv sıra) `log(e^a e^b)`-dən [a, b] qədər fərqlənir.
+- **IK-da Yakobian düzəlişi lazım deyil.** Dəqiq Nyuton addımı Jl⁻¹(e)·Jb·Δq = e-dir, amma [e, e] = 0 olduğuna görə
+  Jl(e)·e = e. Kvadrat Jb üçün bu, `Δq = Jb⁻¹ e` ilə eynidir.
+
+Testlər (`test/test_kinematics.py`, 16 test):
 - exp/log roundtrip, o cümlədən θ → 0 və θ → π;
-- Adjoint eyniliyi;
+- Adjoint eyniliyi, Ad(exp ξ) = exp(ad ξ);
+- kommutator = matris kommutatoru, antisimmetriya, Yakobi eyniliyi;
+- Jl = Σ adⁿ/(n+1)!, Jl·Jl⁻¹ = I, Jl = Ad·Jr, Yakobianlar sonlu fərqlərlə (Teylor sərhədi θ = 0.25 ətrafında da);
+- BCH: xəta ε⁵ kimi azalır, səhv sıra ε² xətası verir;
 - geodezikin sabit twist-i;
 - PoE FK = URDF zəncir FK (300 təsadüfi poza, 1e-12);
 - hər iki Yakobian sonlu fərqlərlə yoxlanır;
 - tək başlanğıcdan IK ≥ 96%;
 - iş sahəsi üzrə yuxarıdan tutma;
 - eniş zamanı TCP-nin düz xətt üzrə getməsi.
+
+## Firmware tərəfi: `firmware/kin` (C, float32)
+
+Eyni riyaziyyat master üçün (ESP32-S3 və ya PC) portativ C-də, yalnız float ilədir (FPU double dəstəkləmir).
+
+| Fayl | Nə var |
+|---|---|
+| `lie.{h,c}` | so(3)/se(3): hat, exp, log, Ad, ad, kommutator, Jl/Jr və tərsləri, BCH, geodezik, normallaşdırma |
+| `kin.{h,c}` | PoE FK, fəza/gövdə Yakobianı, DLS, IK, Kartezian servo |
+| `cart.{h,c}` | Master üçün Kartezian hərəkət: SE(3) geodezik + min-jerk vaxt profili, servo, dayanma, qorumalar |
+| `arm_model.{h,c}` | Robotun vint oxları və limitləri. `tools/gen_kin_ref.py` URDF-dən yaradır (`make kin-ref`) |
+
+Kartezian servo: hədəf T_d(t) gövdə twist-i V_d ilə hərəkət edir, e = log(T⁻¹T_d):
+
+    V_b = Ad_E·V_d + Jl(e)·K·e   =>   ė = −K·e      (E = T⁻¹T_d, K = diag(k_rot, k_lin))
+    q̇  = Jb⁺·V_b
+
+`Jl(e)` və `Ad_E`-nin sırası düzgün olanda xəta hər komponentdə dəqiq eksponensial sönür.
+
+**Kartezian rejim (`cart.c`).** Master hər stream dövründə (2 ms) `cart_step()` çağırır və `q`-nu adi STREAM ilə
+göndərir: CAN protokolu və node-lar dəyişmir.
+- Seqment: T_d(τ) = T₀·exp(s(τ)·ξ), ξ = log(T₀⁻¹T₁), s(τ) — min-jerk. Müddət alətin xətti/bucaq sürəti və
+  təcili limitlərindən hesablanır.
+- Hədəf əvvəlcə IK ilə yoxlanır: çatılmazdırsa rədd edilir (`CART_F_UNREACHABLE`).
+- Oynaq sürəti `qd_max`-ı keçsə, istinad vaxtı yavaşıyır, yol isə eyni qalır (`CART_F_VEL_LIMIT`).
+- Oynaq limitinə dirənsə (`CART_F_JOINT_LIMIT`) və ya alət yoldan 5 mm / 0.05 rad-dan çox çıxsa
+  (`CART_F_TRACKING`, məsələn singulyarlıq), hərəkət dərhal dayanır.
+- `cart_stop()`: yol üzrə sabit yavaşıma, sürət kəsilmir.
+- `cart_move_rel()`: alət çərçivəsində nisbi hərəkət.
+
+Komanda edilən q inteqrallanır, amma xəta hər dövrdə FK(q)-dən mütləq hesablanır, ona görə float xətası yığılmır.
+
+```bash
+make host
+./build/node_emu -i udp &
+./build/master_demo -i udp -c     # Kartezian proqram: host/cart_program.h
+
+make cart-viewer                  # eyni proqram + qeyd (-o out) -> out/cart_viewer/index.html (brauzerdə açın)
+```
+
+`out/cart_viewer/index.html` — interaktiv oynadıcı: 3D qol ölçülən oynaq mövqeləri ilə hərəkət edir. Səhnədə ideal yol
+(istinad T_d) və alət ucunun real izi görünür, xətanı 5× / 10× böyütmək olar. Oynadıcıda seqmentlər cədvəli, hər
+oynağın komanda / ölçülən qrafiki və hər oynağın alət ucu xətasına payı da var. `sim/make_cart_viewer.py` əvvəlcə
+yoxlayır ki, oynadıcının kinematikası `firmware/kin` modeli ilə üst-üstə düşür (≤ 1 µm).
+
+Node-larda (STM32) Lie hesabı yoxdur: hər node bir oynağı idarə edir. Bu SO(2)-dir: qrup kommutativdir, kommutatorlar
+sıfırdır və bucaq tam ədədli encoder sayğacı ilə itkisiz izlənir. Orada float Lie hesabı dəqiqliyi yalnız azaldardı.
+
+`make test` (`sim/test_kin.c`) float32 C kodunu Python-un double nəticələri (`sim/kin_ref.h`) ilə müqayisə edir:
+
+| Yoxlama | Nəticə |
+|---|---|
+| exp / log / Jl / Jl⁻¹, θ = 1e-7 … π − 1e-3 | ≤ 3.2e-7 |
+| FK və gövdə Yakobianı (6 oynaq) | R 3.4e-7, p 0.29 µm, Jb 4.5e-7 |
+| IK, 400 poza, başlanğıc həqiqi həll + 0.3 rad küy | 97.2% yığılır, orta 4.7 iterasiya |
+| Servo, e(t)-nin e0·exp(−Kt)-dən maksimum fərqi: düzgün / Jl-siz / Ad_E⁻¹ ilə | 6.2e-7 / 2.3e-4 / 9.1e-4 |
+| BCH 4-cü tərtib, \|ξ\| = 0.05: düzgün sıra / səhv sıra | 3.4e-9 / 2.5e-3 |
+| `cart`: demo proqramı (9 seqment, 18.4 s), komanda edilən TCP-nin düz xətdən meyli | ≤ 3.4 µm (vint seqmentində istinaddan ≤ 15 µm) |
+| `cart`: dayanma, rədd, sürət limiti, oynaq limiti, yoldan çıxma, nisbi hərəkət | hamısı keçir |
+| Cortex-M4F | 9.4 KB flash, stek ≤ ~1.2 KB |
+
+Real vaxtda, CAN (UDP) üzərindən, `node_emu` ilə (`master_demo -c`). TCP node-ların STATUS mövqelərindən FK ilə
+hesablanır. Node-larda reduktor boşluğunun kompensasiyası ilə və onsuz (`node_emu -B`):
+
+| Ölçü | Kompensasiya | Kompensasiyasız |
+|---|---|---|
+| Master-in payı: komanda edilən TCP-nin istinaddan fərqi | ≤ 16 µm | ≤ 16 µm |
+| Ölçülən TCP, hərəkətdə (gecikmə çıxılıb) | rms 0.24–0.27 mm, maks 0.87–0.95 mm | rms 0.89 mm, maks 4.3 mm |
+| İdeal yoldan meyl, hərəkətdə (düz xətt, nöqtə, vint əyrisi) | ≤ 0.95 mm | ≤ 4.0 mm |
+| Dayanmada (seqment bitəndən 0.2–0.4 s sonra) | ≤ 0.48 mm, ≤ 0.07° | ≤ 0.43 mm, ≤ 0.07° |
+| 1% çərçivə itkisi ilə (`node_emu -d 0.01`) | eyni səviyyə, proqram təmiz bitir | — |
+
+Gazebo-da (kütlə, qravitasiya, elastiklik, açıq döngülü J5) **həqiqi** alət ucu ideal yoldan 1.6–1.8 mm meyl edir
+(kompensasiyasız 3.5 mm). Bunun yarıdan çoxu J5-dəndir: onun çıxış encoderi yoxdur. Ətraflı: [../README.md](../README.md).
+
+Ölçülən xətanın demək olar hamısı node-ların oynaq izləməsindəndir, riyaziyyatın payı mikrometrlərdir. Bütün
+oynaqlar komandanı eyni 6 ms gecikmə ilə izləyir, bu yoldan çıxarmır. Kompensasiyasız yoldan çıxaran DC oynaqlardakı
+0.5–0.6°-lik piklərdir: onların ~90%-i hərəkət istiqaməti dəyişəndən ~0.25 s sonra gəlir, motor 1°-lik reduktor
+boşluğunu keçəndə. Bunu node-larda (`firmware/backlash.c`) öyrənən kompensasiya həll edir: oynaq pikləri
+≤ 0.12°-yə enir. Alqoritm (yük nəzərə alınmaqla, çıxış encoderi ilə yoxlama, öyrənilən "saxla" həddi):
+[../README.md](../README.md#reduktor-boşluğunun-kompensasiyası).
+
+**Hesablama vaxtı** (`make bench`, valgrind ilə instruksiya sayı; MCU-da ölçülməyib, 1–2 dövr/instruksiya təxmini):
+
+| Funksiya | Instruksiya | Cortex-M4F 168 MHz | ESP32-S3 240 MHz |
+|---|---|---|---|
+| `cart_step` (hər 2 ms) | ~16 000 | 0.1–0.2 ms (dövrün ≤ 10%-i) | 0.07–0.14 ms |
+| `kin_ik` (`cart_move_to`-da bir dəfə) | ~48 000 | 0.3–0.6 ms | 0.2–0.4 ms |
+
+**Float32 xətasız deyil.** Bir əməliyyatın xətası ~1e-7-dir. Bu, encoderin ayırdetməsindən (14 bit = 3.8e-4 rad)
+min dəfələrlə kiçikdir. Amma fırlanmanı kiçik addımlarla toplayanda (R ← R·exp(ω·dt)) xəta yığılır:
+10⁶ addımdan sonra (1 kHz-də 17 dəqiqə) bucaq xətası ~2–4e-3 rad olur. `lie_so3_normalize` ortoqonallığı
+saxlayır, amma bu drifti aradan qaldırmır. Ona görə oriyentasiya hər dövrdə oynaq bucaqlarından FK ilə
+mütləq hesablanır, inteqrallanmır. `kin_servo` və `cart` belə işləyir.
 
 ## Qavrayış (yalnız həndəsə)
 

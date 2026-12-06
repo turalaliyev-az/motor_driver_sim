@@ -236,6 +236,19 @@ master_demo/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/master_demo.dir/build.make CMakeFiles/master_demo.dir/build
 .PHONY : master_demo/fast
 
+#=============================================================================
+# Target rules for targets named can_monitor
+
+# Build rule for target.
+can_monitor: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 can_monitor
+.PHONY : can_monitor
+
+# fast build rule for target.
+can_monitor/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/can_monitor.dir/build.make CMakeFiles/can_monitor.dir/build
+.PHONY : can_monitor/fast
+
 home/tural/motor_driver_sim/firmware/axis_dc.o: home/tural/motor_driver_sim/firmware/axis_dc.c.o
 .PHONY : home/tural/motor_driver_sim/firmware/axis_dc.o
 
@@ -283,6 +296,30 @@ home/tural/motor_driver_sim/firmware/axis_stepper.s: home/tural/motor_driver_sim
 home/tural/motor_driver_sim/firmware/axis_stepper.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/node_emu.dir/build.make CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_stepper.c.s
 .PHONY : home/tural/motor_driver_sim/firmware/axis_stepper.c.s
+
+home/tural/motor_driver_sim/firmware/backlash.o: home/tural/motor_driver_sim/firmware/backlash.c.o
+.PHONY : home/tural/motor_driver_sim/firmware/backlash.o
+
+# target to build an object file
+home/tural/motor_driver_sim/firmware/backlash.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/node_emu.dir/build.make CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/backlash.c.o
+.PHONY : home/tural/motor_driver_sim/firmware/backlash.c.o
+
+home/tural/motor_driver_sim/firmware/backlash.i: home/tural/motor_driver_sim/firmware/backlash.c.i
+.PHONY : home/tural/motor_driver_sim/firmware/backlash.i
+
+# target to preprocess a source file
+home/tural/motor_driver_sim/firmware/backlash.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/node_emu.dir/build.make CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/backlash.c.i
+.PHONY : home/tural/motor_driver_sim/firmware/backlash.c.i
+
+home/tural/motor_driver_sim/firmware/backlash.s: home/tural/motor_driver_sim/firmware/backlash.c.s
+.PHONY : home/tural/motor_driver_sim/firmware/backlash.s
+
+# target to generate assembly for a file
+home/tural/motor_driver_sim/firmware/backlash.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/node_emu.dir/build.make CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/backlash.c.s
+.PHONY : home/tural/motor_driver_sim/firmware/backlash.c.s
 
 home/tural/motor_driver_sim/firmware/can/can_master.o: home/tural/motor_driver_sim/firmware/can/can_master.c.o
 .PHONY : home/tural/motor_driver_sim/firmware/can/can_master.o
@@ -346,6 +383,7 @@ home/tural/motor_driver_sim/firmware/can/canproto.c.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_arm_can.dir/build.make CMakeFiles/robot_arm_can.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.o
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/node_emu.dir/build.make CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.o
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/master_demo.dir/build.make CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/can_monitor.dir/build.make CMakeFiles/can_monitor.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.o
 .PHONY : home/tural/motor_driver_sim/firmware/can/canproto.c.o
 
 home/tural/motor_driver_sim/firmware/can/canproto.i: home/tural/motor_driver_sim/firmware/can/canproto.c.i
@@ -356,6 +394,7 @@ home/tural/motor_driver_sim/firmware/can/canproto.c.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_arm_can.dir/build.make CMakeFiles/robot_arm_can.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/node_emu.dir/build.make CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/master_demo.dir/build.make CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/can_monitor.dir/build.make CMakeFiles/can_monitor.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.i
 .PHONY : home/tural/motor_driver_sim/firmware/can/canproto.c.i
 
 home/tural/motor_driver_sim/firmware/can/canproto.s: home/tural/motor_driver_sim/firmware/can/canproto.c.s
@@ -366,7 +405,116 @@ home/tural/motor_driver_sim/firmware/can/canproto.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_arm_can.dir/build.make CMakeFiles/robot_arm_can.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/node_emu.dir/build.make CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/master_demo.dir/build.make CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/can_monitor.dir/build.make CMakeFiles/can_monitor.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.s
 .PHONY : home/tural/motor_driver_sim/firmware/can/canproto.c.s
+
+home/tural/motor_driver_sim/firmware/kin/arm_model.o: home/tural/motor_driver_sim/firmware/kin/arm_model.c.o
+.PHONY : home/tural/motor_driver_sim/firmware/kin/arm_model.o
+
+# target to build an object file
+home/tural/motor_driver_sim/firmware/kin/arm_model.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/master_demo.dir/build.make CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/arm_model.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/can_monitor.dir/build.make CMakeFiles/can_monitor.dir/home/tural/motor_driver_sim/firmware/kin/arm_model.c.o
+.PHONY : home/tural/motor_driver_sim/firmware/kin/arm_model.c.o
+
+home/tural/motor_driver_sim/firmware/kin/arm_model.i: home/tural/motor_driver_sim/firmware/kin/arm_model.c.i
+.PHONY : home/tural/motor_driver_sim/firmware/kin/arm_model.i
+
+# target to preprocess a source file
+home/tural/motor_driver_sim/firmware/kin/arm_model.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/master_demo.dir/build.make CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/arm_model.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/can_monitor.dir/build.make CMakeFiles/can_monitor.dir/home/tural/motor_driver_sim/firmware/kin/arm_model.c.i
+.PHONY : home/tural/motor_driver_sim/firmware/kin/arm_model.c.i
+
+home/tural/motor_driver_sim/firmware/kin/arm_model.s: home/tural/motor_driver_sim/firmware/kin/arm_model.c.s
+.PHONY : home/tural/motor_driver_sim/firmware/kin/arm_model.s
+
+# target to generate assembly for a file
+home/tural/motor_driver_sim/firmware/kin/arm_model.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/master_demo.dir/build.make CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/arm_model.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/can_monitor.dir/build.make CMakeFiles/can_monitor.dir/home/tural/motor_driver_sim/firmware/kin/arm_model.c.s
+.PHONY : home/tural/motor_driver_sim/firmware/kin/arm_model.c.s
+
+home/tural/motor_driver_sim/firmware/kin/cart.o: home/tural/motor_driver_sim/firmware/kin/cart.c.o
+.PHONY : home/tural/motor_driver_sim/firmware/kin/cart.o
+
+# target to build an object file
+home/tural/motor_driver_sim/firmware/kin/cart.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/master_demo.dir/build.make CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/cart.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/can_monitor.dir/build.make CMakeFiles/can_monitor.dir/home/tural/motor_driver_sim/firmware/kin/cart.c.o
+.PHONY : home/tural/motor_driver_sim/firmware/kin/cart.c.o
+
+home/tural/motor_driver_sim/firmware/kin/cart.i: home/tural/motor_driver_sim/firmware/kin/cart.c.i
+.PHONY : home/tural/motor_driver_sim/firmware/kin/cart.i
+
+# target to preprocess a source file
+home/tural/motor_driver_sim/firmware/kin/cart.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/master_demo.dir/build.make CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/cart.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/can_monitor.dir/build.make CMakeFiles/can_monitor.dir/home/tural/motor_driver_sim/firmware/kin/cart.c.i
+.PHONY : home/tural/motor_driver_sim/firmware/kin/cart.c.i
+
+home/tural/motor_driver_sim/firmware/kin/cart.s: home/tural/motor_driver_sim/firmware/kin/cart.c.s
+.PHONY : home/tural/motor_driver_sim/firmware/kin/cart.s
+
+# target to generate assembly for a file
+home/tural/motor_driver_sim/firmware/kin/cart.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/master_demo.dir/build.make CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/cart.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/can_monitor.dir/build.make CMakeFiles/can_monitor.dir/home/tural/motor_driver_sim/firmware/kin/cart.c.s
+.PHONY : home/tural/motor_driver_sim/firmware/kin/cart.c.s
+
+home/tural/motor_driver_sim/firmware/kin/kin.o: home/tural/motor_driver_sim/firmware/kin/kin.c.o
+.PHONY : home/tural/motor_driver_sim/firmware/kin/kin.o
+
+# target to build an object file
+home/tural/motor_driver_sim/firmware/kin/kin.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/master_demo.dir/build.make CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/kin.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/can_monitor.dir/build.make CMakeFiles/can_monitor.dir/home/tural/motor_driver_sim/firmware/kin/kin.c.o
+.PHONY : home/tural/motor_driver_sim/firmware/kin/kin.c.o
+
+home/tural/motor_driver_sim/firmware/kin/kin.i: home/tural/motor_driver_sim/firmware/kin/kin.c.i
+.PHONY : home/tural/motor_driver_sim/firmware/kin/kin.i
+
+# target to preprocess a source file
+home/tural/motor_driver_sim/firmware/kin/kin.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/master_demo.dir/build.make CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/kin.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/can_monitor.dir/build.make CMakeFiles/can_monitor.dir/home/tural/motor_driver_sim/firmware/kin/kin.c.i
+.PHONY : home/tural/motor_driver_sim/firmware/kin/kin.c.i
+
+home/tural/motor_driver_sim/firmware/kin/kin.s: home/tural/motor_driver_sim/firmware/kin/kin.c.s
+.PHONY : home/tural/motor_driver_sim/firmware/kin/kin.s
+
+# target to generate assembly for a file
+home/tural/motor_driver_sim/firmware/kin/kin.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/master_demo.dir/build.make CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/kin.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/can_monitor.dir/build.make CMakeFiles/can_monitor.dir/home/tural/motor_driver_sim/firmware/kin/kin.c.s
+.PHONY : home/tural/motor_driver_sim/firmware/kin/kin.c.s
+
+home/tural/motor_driver_sim/firmware/kin/lie.o: home/tural/motor_driver_sim/firmware/kin/lie.c.o
+.PHONY : home/tural/motor_driver_sim/firmware/kin/lie.o
+
+# target to build an object file
+home/tural/motor_driver_sim/firmware/kin/lie.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/master_demo.dir/build.make CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/lie.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/can_monitor.dir/build.make CMakeFiles/can_monitor.dir/home/tural/motor_driver_sim/firmware/kin/lie.c.o
+.PHONY : home/tural/motor_driver_sim/firmware/kin/lie.c.o
+
+home/tural/motor_driver_sim/firmware/kin/lie.i: home/tural/motor_driver_sim/firmware/kin/lie.c.i
+.PHONY : home/tural/motor_driver_sim/firmware/kin/lie.i
+
+# target to preprocess a source file
+home/tural/motor_driver_sim/firmware/kin/lie.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/master_demo.dir/build.make CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/lie.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/can_monitor.dir/build.make CMakeFiles/can_monitor.dir/home/tural/motor_driver_sim/firmware/kin/lie.c.i
+.PHONY : home/tural/motor_driver_sim/firmware/kin/lie.c.i
+
+home/tural/motor_driver_sim/firmware/kin/lie.s: home/tural/motor_driver_sim/firmware/kin/lie.c.s
+.PHONY : home/tural/motor_driver_sim/firmware/kin/lie.s
+
+# target to generate assembly for a file
+home/tural/motor_driver_sim/firmware/kin/lie.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/master_demo.dir/build.make CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/lie.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/can_monitor.dir/build.make CMakeFiles/can_monitor.dir/home/tural/motor_driver_sim/firmware/kin/lie.c.s
+.PHONY : home/tural/motor_driver_sim/firmware/kin/lie.c.s
 
 home/tural/motor_driver_sim/firmware/motor_ctrl.o: home/tural/motor_driver_sim/firmware/motor_ctrl.c.o
 .PHONY : home/tural/motor_driver_sim/firmware/motor_ctrl.o
@@ -424,6 +572,7 @@ home/tural/motor_driver_sim/host/canif.c.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_arm_can.dir/build.make CMakeFiles/robot_arm_can.dir/home/tural/motor_driver_sim/host/canif.c.o
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/node_emu.dir/build.make CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/canif.c.o
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/master_demo.dir/build.make CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/host/canif.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/can_monitor.dir/build.make CMakeFiles/can_monitor.dir/home/tural/motor_driver_sim/host/canif.c.o
 .PHONY : home/tural/motor_driver_sim/host/canif.c.o
 
 home/tural/motor_driver_sim/host/canif.i: home/tural/motor_driver_sim/host/canif.c.i
@@ -434,6 +583,7 @@ home/tural/motor_driver_sim/host/canif.c.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_arm_can.dir/build.make CMakeFiles/robot_arm_can.dir/home/tural/motor_driver_sim/host/canif.c.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/node_emu.dir/build.make CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/canif.c.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/master_demo.dir/build.make CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/host/canif.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/can_monitor.dir/build.make CMakeFiles/can_monitor.dir/home/tural/motor_driver_sim/host/canif.c.i
 .PHONY : home/tural/motor_driver_sim/host/canif.c.i
 
 home/tural/motor_driver_sim/host/canif.s: home/tural/motor_driver_sim/host/canif.c.s
@@ -444,6 +594,7 @@ home/tural/motor_driver_sim/host/canif.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_arm_can.dir/build.make CMakeFiles/robot_arm_can.dir/home/tural/motor_driver_sim/host/canif.c.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/node_emu.dir/build.make CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/canif.c.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/master_demo.dir/build.make CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/host/canif.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/can_monitor.dir/build.make CMakeFiles/can_monitor.dir/home/tural/motor_driver_sim/host/canif.c.s
 .PHONY : home/tural/motor_driver_sim/host/canif.c.s
 
 home/tural/motor_driver_sim/host/master_demo.o: home/tural/motor_driver_sim/host/master_demo.c.o
@@ -493,6 +644,30 @@ home/tural/motor_driver_sim/host/node_emu.s: home/tural/motor_driver_sim/host/no
 home/tural/motor_driver_sim/host/node_emu.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/node_emu.dir/build.make CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/node_emu.c.s
 .PHONY : home/tural/motor_driver_sim/host/node_emu.c.s
+
+home/tural/motor_driver_sim/host/node_hw.o: home/tural/motor_driver_sim/host/node_hw.c.o
+.PHONY : home/tural/motor_driver_sim/host/node_hw.o
+
+# target to build an object file
+home/tural/motor_driver_sim/host/node_hw.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/node_emu.dir/build.make CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/node_hw.c.o
+.PHONY : home/tural/motor_driver_sim/host/node_hw.c.o
+
+home/tural/motor_driver_sim/host/node_hw.i: home/tural/motor_driver_sim/host/node_hw.c.i
+.PHONY : home/tural/motor_driver_sim/host/node_hw.i
+
+# target to preprocess a source file
+home/tural/motor_driver_sim/host/node_hw.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/node_emu.dir/build.make CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/node_hw.c.i
+.PHONY : home/tural/motor_driver_sim/host/node_hw.c.i
+
+home/tural/motor_driver_sim/host/node_hw.s: home/tural/motor_driver_sim/host/node_hw.c.s
+.PHONY : home/tural/motor_driver_sim/host/node_hw.s
+
+# target to generate assembly for a file
+home/tural/motor_driver_sim/host/node_hw.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/node_emu.dir/build.make CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/node_hw.c.s
+.PHONY : home/tural/motor_driver_sim/host/node_hw.c.s
 
 home/tural/motor_driver_sim/sim/plant.o: home/tural/motor_driver_sim/sim/plant.c.o
 .PHONY : home/tural/motor_driver_sim/sim/plant.o
@@ -566,6 +741,30 @@ src/can_arm_system.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_arm_can.dir/build.make CMakeFiles/robot_arm_can.dir/src/can_arm_system.cpp.s
 .PHONY : src/can_arm_system.cpp.s
 
+src/can_monitor.o: src/can_monitor.cpp.o
+.PHONY : src/can_monitor.o
+
+# target to build an object file
+src/can_monitor.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/can_monitor.dir/build.make CMakeFiles/can_monitor.dir/src/can_monitor.cpp.o
+.PHONY : src/can_monitor.cpp.o
+
+src/can_monitor.i: src/can_monitor.cpp.i
+.PHONY : src/can_monitor.i
+
+# target to preprocess a source file
+src/can_monitor.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/can_monitor.dir/build.make CMakeFiles/can_monitor.dir/src/can_monitor.cpp.i
+.PHONY : src/can_monitor.cpp.i
+
+src/can_monitor.s: src/can_monitor.cpp.s
+.PHONY : src/can_monitor.s
+
+# target to generate assembly for a file
+src/can_monitor.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/can_monitor.dir/build.make CMakeFiles/can_monitor.dir/src/can_monitor.cpp.s
+.PHONY : src/can_monitor.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -581,6 +780,7 @@ help:
 	@echo "... test"
 	@echo "... robot_arm_can_uninstall"
 	@echo "... uninstall"
+	@echo "... can_monitor"
 	@echo "... master_demo"
 	@echo "... node_emu"
 	@echo "... robot_arm_can"
@@ -590,6 +790,9 @@ help:
 	@echo "... home/tural/motor_driver_sim/firmware/axis_stepper.o"
 	@echo "... home/tural/motor_driver_sim/firmware/axis_stepper.i"
 	@echo "... home/tural/motor_driver_sim/firmware/axis_stepper.s"
+	@echo "... home/tural/motor_driver_sim/firmware/backlash.o"
+	@echo "... home/tural/motor_driver_sim/firmware/backlash.i"
+	@echo "... home/tural/motor_driver_sim/firmware/backlash.s"
 	@echo "... home/tural/motor_driver_sim/firmware/can/can_master.o"
 	@echo "... home/tural/motor_driver_sim/firmware/can/can_master.i"
 	@echo "... home/tural/motor_driver_sim/firmware/can/can_master.s"
@@ -599,6 +802,18 @@ help:
 	@echo "... home/tural/motor_driver_sim/firmware/can/canproto.o"
 	@echo "... home/tural/motor_driver_sim/firmware/can/canproto.i"
 	@echo "... home/tural/motor_driver_sim/firmware/can/canproto.s"
+	@echo "... home/tural/motor_driver_sim/firmware/kin/arm_model.o"
+	@echo "... home/tural/motor_driver_sim/firmware/kin/arm_model.i"
+	@echo "... home/tural/motor_driver_sim/firmware/kin/arm_model.s"
+	@echo "... home/tural/motor_driver_sim/firmware/kin/cart.o"
+	@echo "... home/tural/motor_driver_sim/firmware/kin/cart.i"
+	@echo "... home/tural/motor_driver_sim/firmware/kin/cart.s"
+	@echo "... home/tural/motor_driver_sim/firmware/kin/kin.o"
+	@echo "... home/tural/motor_driver_sim/firmware/kin/kin.i"
+	@echo "... home/tural/motor_driver_sim/firmware/kin/kin.s"
+	@echo "... home/tural/motor_driver_sim/firmware/kin/lie.o"
+	@echo "... home/tural/motor_driver_sim/firmware/kin/lie.i"
+	@echo "... home/tural/motor_driver_sim/firmware/kin/lie.s"
 	@echo "... home/tural/motor_driver_sim/firmware/motor_ctrl.o"
 	@echo "... home/tural/motor_driver_sim/firmware/motor_ctrl.i"
 	@echo "... home/tural/motor_driver_sim/firmware/motor_ctrl.s"
@@ -614,6 +829,9 @@ help:
 	@echo "... home/tural/motor_driver_sim/host/node_emu.o"
 	@echo "... home/tural/motor_driver_sim/host/node_emu.i"
 	@echo "... home/tural/motor_driver_sim/host/node_emu.s"
+	@echo "... home/tural/motor_driver_sim/host/node_hw.o"
+	@echo "... home/tural/motor_driver_sim/host/node_hw.i"
+	@echo "... home/tural/motor_driver_sim/host/node_hw.s"
 	@echo "... home/tural/motor_driver_sim/sim/plant.o"
 	@echo "... home/tural/motor_driver_sim/sim/plant.i"
 	@echo "... home/tural/motor_driver_sim/sim/plant.s"
@@ -623,6 +841,9 @@ help:
 	@echo "... src/can_arm_system.o"
 	@echo "... src/can_arm_system.i"
 	@echo "... src/can_arm_system.s"
+	@echo "... src/can_monitor.o"
+	@echo "... src/can_monitor.i"
+	@echo "... src/can_monitor.s"
 .PHONY : help
 
 

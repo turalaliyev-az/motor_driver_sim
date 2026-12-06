@@ -3,7 +3,9 @@
   6 oxlu qol: J1 baza (Z), J2 çiyin, J3 dirsək, J4 bilək əyilməsi, J5 bilək fırlanması, J6 flans.
   Ölçülər və bucaq qaydası brauzer görüntüləyicisi (sim/viewer) ilə eynidir:
   hamısı 0 olanda qol şaquli, ön qol üfüqi irəli, alət aşağı baxır.
-  Kütlə və ətalətlər təxminidir (sadə silindr), Gazebo mərhələsində dəqiqləşdiriləcək.
+  Kütlə və ətalətlər təxminidir (sadə silindr). dynamics: yük tərəfinin (dayaq podşipnikləri, kipləyicilər)
+  sürtünməsi (Nm) və viskoz sönümü (Nm·s/rad) — Gazebo istifadə edir (robot_arm_gazebo). Reduktor və motor
+  buraya daxil deyil: onlar CanNodes plaginindəki modeldədir (sim/plant.c).
 -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
@@ -50,13 +52,14 @@
       <inertia ixx="${m*(3*r*r+l*l)/12}" iyy="${m*(3*r*r+l*l)/12}" izz="${m*r*r/2}" ixy="0" ixz="0" iyz="0"/>
     </inertial>
   </xacro:macro>
-  <xacro:macro name="rev" params="n parent child xyz rpy axis lo hi vel effort">
+  <xacro:macro name="rev" params="n parent child xyz rpy axis lo hi vel effort friction:=0 damping:=0">
     <joint name="joint_${n}" type="revolute">
       <parent link="${parent}"/>
       <child link="${child}"/>
       <origin xyz="${xyz}" rpy="${rpy}"/>
       <axis xyz="${axis}"/>
       <limit lower="${lo*d2r}" upper="${hi*d2r}" velocity="${vel}" effort="${effort}"/>
+      <dynamics friction="${friction}" damping="${damping}"/>
     </joint>
   </xacro:macro>
 
@@ -92,7 +95,7 @@
     </link>
 
     <xacro:rev n="1" parent="base_link" child="link_1" xyz="0 0 0" rpy="0 0 0" axis="0 0 1"
-               lo="-170" hi="170" vel="3.0" effort="60"/>
+               lo="-170" hi="170" vel="3.0" effort="60" friction="1.0" damping="0.5"/>
     <link name="link_1">
       <xacro:cyl r="0.112" l="0.025" ax="z" xyz="0 0 0.162" mat="dc_blue"/>
       <xacro:cyl r="0.09" l="${hs-0.175}" ax="z" xyz="0 0 ${(hs+0.175)/2}" mat="arm_light"/>
@@ -101,7 +104,7 @@
     </link>
 
     <xacro:rev n="2" parent="link_1" child="link_2" xyz="0 0 ${hs}" rpy="0 0 0" axis="0 -1 0"
-               lo="-120" hi="120" vel="3.0" effort="80"/>
+               lo="-120" hi="120" vel="3.0" effort="80" friction="1.5" damping="1.0"/>
     <link name="link_2">
       <xacro:cyl r="0.085" l="0.2" ax="y" xyz="0 0 0" mat="arm_dark"/>
       <xacro:cyl r="0.07" l="0.012" ax="y" xyz="0 0.106 0" mat="dc_blue"/>
@@ -114,7 +117,7 @@
 
     <!-- J3 = 0: ön qol qola perpendikulyar (90° əyilmə); J3 = 90: qol düz -->
     <xacro:rev n="3" parent="link_2" child="link_3" xyz="0 0 ${l2}" rpy="0 ${pi/2} 0" axis="0 -1 0"
-               lo="-45" hi="160" vel="3.0" effort="50"/>
+               lo="-45" hi="160" vel="3.0" effort="50" friction="1.0" damping="0.5"/>
     <link name="link_3">
       <xacro:cyl r="0.068" l="0.17" ax="y" xyz="0 0 0" mat="arm_dark"/>
       <xacro:cyl r="0.056" l="0.012" ax="y" xyz="0 0.091 0" mat="dc_blue"/>
@@ -126,7 +129,7 @@
     </link>
 
     <xacro:rev n="4" parent="link_3" child="link_4" xyz="0 0 ${l3}" rpy="0 0 0" axis="0 1 0"
-               lo="-120" hi="120" vel="3.0" effort="20"/>
+               lo="-120" hi="120" vel="3.0" effort="20" friction="0.3" damping="0.05"/>
     <link name="link_4">
       <xacro:cyl r="0.052" l="0.13" ax="y" xyz="0 0 0" mat="arm_dark"/>
       <xacro:cyl r="0.043" l="0.012" ax="y" xyz="0 0.071 0" mat="dc_blue"/>
@@ -137,7 +140,7 @@
     </link>
 
     <xacro:rev n="5" parent="link_4" child="link_5" xyz="0 0 ${lw}" rpy="0 0 0" axis="0 0 1"
-               lo="-270" hi="270" vel="8.0" effort="5"/>
+               lo="-270" hi="270" vel="8.0" effort="5" friction="0.1" damping="0.01"/>
     <link name="link_5">
       <xacro:cyl r="0.05" l="0.075" ax="z" xyz="0 0 0" mat="arm_dark"/>
       <xacro:cyl r="0.053" l="0.02" ax="z" xyz="0 0 0" mat="step_amber"/>
@@ -147,7 +150,7 @@
     </link>
 
     <xacro:rev n="6" parent="link_5" child="link_6" xyz="${lt1} 0 0" rpy="0 0 0" axis="1 0 0"
-               lo="-720" hi="720" vel="12.0" effort="3"/>
+               lo="-720" hi="720" vel="12.0" effort="3" friction="0.05" damping="0.005"/>
     <link name="link_6">
       <xacro:cyl r="0.046" l="0.03" ax="x" xyz="0.015 0 0" mat="arm_dark"/>
       <xacro:cyl r="0.049" l="0.012" ax="x" xyz="0.004 0 0" mat="step_amber"/>

@@ -10,6 +10,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/tural/motor_driver_sim/firmware/axis_dc.c" "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_dc.c.o" "gcc" "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_dc.c.o.d"
   "/home/tural/motor_driver_sim/firmware/axis_stepper.c" "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_stepper.c.o" "gcc" "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_stepper.c.o.d"
+  "/home/tural/motor_driver_sim/firmware/backlash.c" "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/backlash.c.o" "gcc" "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/backlash.c.o.d"
   "/home/tural/motor_driver_sim/firmware/can/can_master.c" "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_master.c.o" "gcc" "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_master.c.o.d"
   "/home/tural/motor_driver_sim/firmware/can/can_node.c" "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_node.c.o" "gcc" "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_node.c.o.d"
   "/home/tural/motor_driver_sim/firmware/can/canproto.c" "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.o" "gcc" "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.o.d"
@@ -17,6 +18,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/tural/motor_driver_sim/firmware/stepper_ctrl.c" "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/stepper_ctrl.c.o" "gcc" "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/stepper_ctrl.c.o.d"
   "/home/tural/motor_driver_sim/host/canif.c" "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/canif.c.o" "gcc" "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/canif.c.o.d"
   "/home/tural/motor_driver_sim/host/node_emu.c" "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/node_emu.c.o" "gcc" "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/node_emu.c.o.d"
+  "/home/tural/motor_driver_sim/host/node_hw.c" "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/node_hw.c.o" "gcc" "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/node_hw.c.o.d"
   "/home/tural/motor_driver_sim/sim/plant.c" "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/plant.c.o" "gcc" "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/plant.c.o.d"
   "/home/tural/motor_driver_sim/sim/stepper_plant.c" "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/stepper_plant.c.o" "gcc" "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/stepper_plant.c.o.d"
   )

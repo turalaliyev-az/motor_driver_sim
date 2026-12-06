@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<!--
+  Qolun dünyası. Fizika addımı 0.25 ms: CanNodes plagini hər addımda node-ları 25 × 10 µs işlədir və reduktorun
+  momentini oynağa verir (açıq birləşmə, sərt reduktor + yüngül J6 üçün kiçik addım lazımdır).
+  Qol modeli launch faylından əlavə olunur (ros_gz_sim create, /truth/robot_description).
+-->
+<sdf version="1.9">
+  <world name="arm">
+    <physics name="quarter_ms" type="dart">
+      <max_step_size>0.00025</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>4000</real_time_update_rate>
+    </physics>
+    <gravity>0 0 -9.81</gravity>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+
+    <scene>
+      <ambient>0.5 0.5 0.55 1</ambient>
+      <background>0.16 0.18 0.21 1</background>
+      <grid>false</grid>
+    </scene>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.3 0.3 0.3 1</specular>
+      <direction>-0.4 0.3 -1.0</direction>
+    </light>
+
+    <model name="floor">
+      <static>true</static>
+      <pose>0 0 -0.75 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry></collision>
+        <visual name="v">
+          <geometry><plane><normal>0 0 1</normal><size>8 8</size></plane></geometry>
+          <material><ambient>0.35 0.36 0.38 1</ambient><diffuse>0.45 0.46 0.48 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

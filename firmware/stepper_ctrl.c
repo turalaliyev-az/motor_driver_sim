@@ -57,6 +57,8 @@ void sc_default_config(sc_config_t *c)
     c->following_err_max = 5.0f * SC_DEG;
     c->corr_max          = 5.0f * SC_DEG;
     c->bw_corr_hz        = 2.0f;
+    c->backlash          = 0.0f;
+    c->bl_learn          = 0.7f;
     c->feedback          = SC_FB_OPEN;
 }
 
@@ -72,6 +74,14 @@ void sc_init(sc_t *s, const sc_config_t *cfg)
     s->rad_per_ustep = SC_TWO_PI / ((float)s->cfg.steps_per_rev * (float)s->cfg.microsteps *
                                     s->cfg.gear_ratio);
     s->k_corr        = SC_TWO_PI * s->cfg.bw_corr_hz;
+    sc_backlash_setup(s);
+}
+
+void sc_backlash_setup(sc_t *s)
+{
+    bl_init(&s->bl, s->cfg.backlash, s->cfg.bl_learn);
+    /* yoxlama (yalnız DUAL-da işləyir): boşluğun 10%-i, amma çıxış encoderinin 4 LSB-sindən az deyil */
+    s->bl.probe_thr = fmaxf(0.1f * s->bl.b0, 4.0f * SC_TWO_PI / (float)s->cfg.out_cpr);
 }
 
 float sc_get_position(const sc_t *s)
@@ -104,6 +114,7 @@ void sc_enable(sc_t *s)
     s->sp_vel    = 0.0f;
     s->target    = s->pos_ref;
     s->corr      = 0.0f;
+    bl_reset(&s->bl);
     s->streaming = false;
     s->stopping  = false;
     s->enabled   = true;
@@ -195,11 +206,21 @@ static void position_update(sc_t *s)
             sc_fault(s, SC_FAULT_FOLLOWING); /* itən addım və ya ilişmə */
             return;
         }
-        s->corr += s->k_corr * e * s->ts_pos;
+        float eo = e; /* ölü zona: motor_ctrl.c-dəki kimi */
+        if (s->bl.b0 > 0.0f) {
+            const float db = 0.6f * SC_TWO_PI / (float)c->out_cpr;
+            eo             = (eo > db) ? eo - db : ((eo < -db) ? eo + db : 0.0f);
+        }
+        s->corr += s->k_corr * eo * s->ts_pos;
         if (fabsf(s->corr) > c->corr_max) {
             sc_fault(s, SC_FAULT_CORR_LIMIT);
             return;
         }
+    }
+    {
+        const bool  dual = c->feedback == SC_FB_DUAL;
+        const float oe   = dual ? s->pos_out - s->sp_pos : 0.0f;
+        (void)bl_step(&s->bl, s->sp_pos, dual ? &s->corr : NULL, dual ? &oe : NULL, 0.0f, s->ts_pos);
     }
 }
 
@@ -219,7 +240,7 @@ int32_t sc_isr(sc_t *s)
     }
 
     /* 1 ms-lik addımlar arasında addımları bərabər payla */
-    const float p = s->sp_pos + s->sp_vel * ((float)phase * s->ts_isr) + s->corr;
+    const float p = s->sp_pos + s->sp_vel * ((float)phase * s->ts_isr) + s->corr + s->bl.off;
     s->ustep      = s->ustep_ref +
                (int32_t)s->cfg.dir * (int32_t)lroundf((p - s->pos_ref) / s->rad_per_ustep);
     return s->ustep;

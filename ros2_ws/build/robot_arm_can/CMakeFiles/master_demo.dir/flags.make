@@ -4,7 +4,7 @@
 # compile C with /usr/bin/cc
 C_DEFINES = 
 
-C_INCLUDES = -I/home/tural/motor_driver_sim/firmware -I/home/tural/motor_driver_sim/firmware/can -I/home/tural/motor_driver_sim/host
+C_INCLUDES = -I/home/tural/motor_driver_sim/firmware -I/home/tural/motor_driver_sim/firmware/can -I/home/tural/motor_driver_sim/firmware/kin -I/home/tural/motor_driver_sim/host
 
-C_FLAGS = -O3 -DNDEBUG -std=gnu11 -Wall -Wextra
+C_FLAGS = -O3 -DNDEBUG -std=gnu11 -Wall -Wextra -O2
 

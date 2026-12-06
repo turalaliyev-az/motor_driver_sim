@@ -12,6 +12,7 @@
  * Döngülər (hamısı mc_isr() içində, öz bölücüləri ilə):
  *
  *     mövqe P + sürət feedforward  (f_isr / pos_div,  default 1 kHz)
+ *       + boşluq kompensasiyası (backlash.h): istiqamətdən asılı ofset, ikili döngüdə öyrənilir
  *       └─ sürət PI                (f_isr / vel_div,  default 5 kHz)
  *            └─ cərəyan PI + əks-EMF feedforward      (f_isr, default 20 kHz)
  *
@@ -26,6 +27,8 @@
 
 #include <stdbool.h>
 #include <stdint.h>
+
+#include "backlash.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -88,6 +91,10 @@ typedef struct {
     float bw_position_hz;
     float bw_corr_hz;
 
+    /* --- reduktor boşluğunun kompensasiyası (MOTOR və DUAL rejimlərində) --- */
+    float backlash; /* rad, boşluğun təxmini; 0 = söndürülüb                       */
+    float bl_learn; /* 0..1, DUAL-da öyrənmə əmsalı (0 = sabit təxmin)             */
+
     mc_feedback_t feedback;
 } mc_config_t;
 
@@ -120,6 +127,7 @@ typedef struct {
     float sp_pos;  /* profil üzrə cari setpoint                          */
     float sp_vel;
     float corr;    /* dual düzəliş                                       */
+    bl_t  bl;      /* boşluq kompensasiyası (bl.off, bl.b_est)           */
     float st_pos;  /* stream rejimi: xaricdən gələn setpoint             */
     float st_vel;
     bool  streaming; /* true: setpoint-i stream verir, trapezoid söndürülüb */
@@ -151,6 +159,8 @@ typedef struct {
 /* Konfiqurasiya və işə salma */
 void mc_default_config(mc_config_t *cfg);
 void mc_init(mc_t *m, const mc_config_t *cfg);
+/* cfg.backlash / bl_learn / i_max dəyişəndən sonra boşluq kompensatorunu yenidən qur (söndürülmüş halda). */
+void mc_backlash_setup(mc_t *m);
 void mc_compute_gains(mc_t *m);
 
 /* Rejim idarəsi. mc_enable() xəta varsa heç nə etmir: əvvəl mc_clear_faults(). */

@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>robot_arm_gazebo</name>
+  <version>0.1.0</version>
+  <description>
+    Rəqəmsal əkiz: Gazebo (gz-sim 8) qolun real dinamikasını (kütlə, ətalət, qravitasiya, sürtünmə) hesablayır,
+    CanNodes sistem plagini isə hər oynaqda STM32 firmware-ini (host/node_hw.c) motor + reduktor modeli ilə
+    işlədir və CAN bus-a (UDP / vcan / can0) qoşulur. RViz-də komanda, ölçülən və həqiqi qol üst-üstə.
+  </description>
+  <maintainer email="noreply@example.com">motor_driver_sim</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>gz_sim_vendor</depend>
+  <depend>gz_plugin_vendor</depend>
+  <depend>gz_transport_vendor</depend>
+  <depend>gz_msgs_vendor</depend>
+
+  <exec_depend>robot_arm_description</exec_depend>
+  <exec_depend>robot_arm_can</exec_depend>
+  <exec_depend>robot_arm_bringup</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>xacro</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

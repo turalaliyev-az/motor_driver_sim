@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<!--
+  Gazebo üçün qol: eyni kinematika və kütlələr (robot_arm.xacro), ros2_control yoxdur.
+  Oynaqları CanNodes plagini hərəkət etdirir: hər oynaqda bir virtual sürücü lövhəsi (firmware + motor +
+  reduktor), CAN bus-a qoşulu. Master (master_demo, ros2_control + MoveIt) Gazebo-dan xəbərsizdir.
+-->
+<robot name="robot_arm" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="can_interface" default="udp"/>
+  <xacro:arg name="backlash_comp" default="true"/>
+  <xacro:arg name="gripper" default="true"/>
+
+  <xacro:include filename="$(find robot_arm_description)/urdf/robot_arm.xacro"/>
+  <xacro:robot_arm/>
+
+  <gazebo>
+    <plugin filename="robot_arm_gz_nodes" name="robot_arm_gazebo::CanNodes">
+      <can_interface>$(arg can_interface)</can_interface>
+      <backlash_comp>$(arg backlash_comp)</backlash_comp>
+      <gripper>$(arg gripper)</gripper>
+      <truth_topic>/arm/truth/joint_state</truth_topic>
+      <truth_rate>250</truth_rate>
+      <!-- oynaq parametrlərini dəyişmək olar, məs.:
+      <joint_2><i_max>8</i_max><j_load>1.0</j_load><k_gear>20000</k_gear><c_gear>9</c_gear></joint_2> -->
+    </plugin>
+  </gazebo>
+</robot>

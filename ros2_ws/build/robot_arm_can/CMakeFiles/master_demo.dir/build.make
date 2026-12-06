@@ -125,12 +125,72 @@ CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/can/can_master.c
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/can/can_master.c.s"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/tural/motor_driver_sim/firmware/can/can_master.c -o CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/can/can_master.c.s
 
+CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/lie.c.o: CMakeFiles/master_demo.dir/flags.make
+CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/lie.c.o: /home/tural/motor_driver_sim/firmware/kin/lie.c
+CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/lie.c.o: CMakeFiles/master_demo.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/lie.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/lie.c.o -MF CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/lie.c.o.d -o CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/lie.c.o -c /home/tural/motor_driver_sim/firmware/kin/lie.c
+
+CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/lie.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/lie.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/tural/motor_driver_sim/firmware/kin/lie.c > CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/lie.c.i
+
+CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/lie.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/lie.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/tural/motor_driver_sim/firmware/kin/lie.c -o CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/lie.c.s
+
+CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/kin.c.o: CMakeFiles/master_demo.dir/flags.make
+CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/kin.c.o: /home/tural/motor_driver_sim/firmware/kin/kin.c
+CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/kin.c.o: CMakeFiles/master_demo.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building C object CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/kin.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/kin.c.o -MF CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/kin.c.o.d -o CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/kin.c.o -c /home/tural/motor_driver_sim/firmware/kin/kin.c
+
+CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/kin.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/kin.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/tural/motor_driver_sim/firmware/kin/kin.c > CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/kin.c.i
+
+CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/kin.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/kin.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/tural/motor_driver_sim/firmware/kin/kin.c -o CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/kin.c.s
+
+CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/cart.c.o: CMakeFiles/master_demo.dir/flags.make
+CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/cart.c.o: /home/tural/motor_driver_sim/firmware/kin/cart.c
+CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/cart.c.o: CMakeFiles/master_demo.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building C object CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/cart.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/cart.c.o -MF CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/cart.c.o.d -o CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/cart.c.o -c /home/tural/motor_driver_sim/firmware/kin/cart.c
+
+CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/cart.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/cart.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/tural/motor_driver_sim/firmware/kin/cart.c > CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/cart.c.i
+
+CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/cart.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/cart.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/tural/motor_driver_sim/firmware/kin/cart.c -o CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/cart.c.s
+
+CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/arm_model.c.o: CMakeFiles/master_demo.dir/flags.make
+CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/arm_model.c.o: /home/tural/motor_driver_sim/firmware/kin/arm_model.c
+CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/arm_model.c.o: CMakeFiles/master_demo.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building C object CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/arm_model.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/arm_model.c.o -MF CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/arm_model.c.o.d -o CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/arm_model.c.o -c /home/tural/motor_driver_sim/firmware/kin/arm_model.c
+
+CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/arm_model.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/arm_model.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/tural/motor_driver_sim/firmware/kin/arm_model.c > CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/arm_model.c.i
+
+CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/arm_model.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/arm_model.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/tural/motor_driver_sim/firmware/kin/arm_model.c -o CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/arm_model.c.s
+
 # Object files for target master_demo
 master_demo_OBJECTS = \
 "CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/host/master_demo.c.o" \
 "CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/host/canif.c.o" \
 "CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.o" \
-"CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/can/can_master.c.o"
+"CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/can/can_master.c.o" \
+"CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/lie.c.o" \
+"CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/kin.c.o" \
+"CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/cart.c.o" \
+"CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/arm_model.c.o"
 
 # External object files for target master_demo
 master_demo_EXTERNAL_OBJECTS =
@@ -139,9 +199,13 @@ master_demo: CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/host/master_
 master_demo: CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/host/canif.c.o
 master_demo: CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.o
 master_demo: CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/can/can_master.c.o
+master_demo: CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/lie.c.o
+master_demo: CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/kin.c.o
+master_demo: CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/cart.c.o
+master_demo: CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/kin/arm_model.c.o
 master_demo: CMakeFiles/master_demo.dir/build.make
 master_demo: CMakeFiles/master_demo.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking C executable master_demo"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Linking C executable master_demo"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/master_demo.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

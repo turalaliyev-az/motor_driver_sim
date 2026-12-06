@@ -14,6 +14,8 @@
  *                yük altında rotorun geri qalmasını görmür, itən addımı bilmir.
  *   SC_FB_DUAL — çıxış encoderi yavaş düzəliş edir (DC-dəki ikili döngü kimi):
  *                boşluq düzəlir, itən addım "following error" kimi aşkarlanır.
+ *   Hər iki rejimdə reduktor boşluğu kompensasiya oluna bilər (backlash.h, cfg.backlash):
+ *   OPEN-da sabit təxminlə, DUAL-da öyrənməklə.
  *
  * Vahidlər SI-dir: mövqe çıxış valı üzrə rad.
  */
@@ -22,6 +24,8 @@
 
 #include <stdbool.h>
 #include <stdint.h>
+
+#include "backlash.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -58,6 +62,9 @@ typedef struct {
     float corr_max;          /* rad (DUAL) */
     float bw_corr_hz;
 
+    float backlash; /* rad, reduktor boşluğunun təxmini; 0 = söndürülüb */
+    float bl_learn; /* 0..1, DUAL-da öyrənmə əmsalı                     */
+
     sc_feedback_t feedback;
 } sc_config_t;
 
@@ -71,6 +78,7 @@ typedef struct {
     float st_pos, st_vel;         /* stream setpoint-i           */
     bool  streaming, stopping;
     float corr;                   /* DUAL düzəlişi, rad          */
+    bl_t  bl;                     /* boşluq kompensasiyası       */
     float pos_out;                /* çıxış encoderi, rad         */
     bool  out_valid;
 
@@ -88,6 +96,8 @@ typedef struct {
 
 void sc_default_config(sc_config_t *cfg);
 void sc_init(sc_t *s, const sc_config_t *cfg);
+/* cfg.backlash / bl_learn dəyişəndən sonra boşluq kompensatorunu yenidən qur (söndürülmüş halda). */
+void sc_backlash_setup(sc_t *s);
 
 void sc_enable(sc_t *s);
 void sc_disable(sc_t *s);

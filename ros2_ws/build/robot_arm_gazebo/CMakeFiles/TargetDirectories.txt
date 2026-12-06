@@ -1,0 +1,10 @@
+/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_gazebo/CMakeFiles/uninstall.dir
+/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_gazebo/CMakeFiles/robot_arm_gazebo_uninstall.dir
+/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_gazebo/CMakeFiles/robot_arm_gz_nodes.dir
+/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_gazebo/CMakeFiles/test.dir
+/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_gazebo/CMakeFiles/edit_cache.dir
+/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_gazebo/CMakeFiles/rebuild_cache.dir
+/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_gazebo/CMakeFiles/list_install_components.dir
+/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_gazebo/CMakeFiles/install.dir
+/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_gazebo/CMakeFiles/install/local.dir
+/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_gazebo/CMakeFiles/install/strip.dir

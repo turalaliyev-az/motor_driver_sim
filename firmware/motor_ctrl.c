@@ -77,6 +77,9 @@ void mc_default_config(mc_config_t *c)
     c->bw_position_hz = 10.0f;
     c->bw_corr_hz     = 2.0f;
 
+    c->backlash = 0.0f; /* söndürülüb: node konfiqurasiyası və ya CP_PAR_BACKLASH ilə */
+    c->bl_learn = 0.7f;
+
     c->feedback = MC_FB_DUAL;
 }
 
@@ -104,6 +107,21 @@ void mc_init(mc_t *m, const mc_config_t *cfg)
     m->mode          = MC_MODE_DISABLED;
 
     mc_compute_gains(m);
+    mc_backlash_setup(m);
+}
+
+void mc_backlash_setup(mc_t *m)
+{
+    const mc_config_t *c = &m->cfg;
+    bl_init(&m->bl, c->backlash, c->bl_learn);
+    /* Yük göstəricisi = ölçülən motor cərəyanı. Sürtünmənin başlanğıc təxmini i_max-ın 5%-i (sonra öyrənilir),
+     * səs-küy həddi 2%. "Saxla" yalnız daimi yük 1.5·f̂ + 15%·i_max-dan böyük olanda: səhv saxlama ağır yükdə
+     * yellənmə yaradır, səhv çevirməni isə yoxlama ucuz düzəldir. Ətalət payı: (J_yük + J_m·N²)/(Kt·N). */
+    const float n = c->gear_ratio;
+    bl_set_load(&m->bl, 0.05f * c->i_max, 0.02f * c->i_max, 0.15f * c->i_max,
+                (c->J_load + c->J_motor * n * n) / (c->Kt * n));
+    /* yoxlama həddi: boşluğun 10%-i, amma çıxış encoderinin 4 LSB-sindən az deyil (səs-küy) */
+    m->bl.probe_thr = fmaxf(0.1f * m->bl.b0, 4.0f * m->rad_per_cnt_o);
 }
 
 /*
@@ -161,6 +179,7 @@ void mc_enable(mc_t *m, mc_mode_t mode)
     m->ci      = 0.0f;
     m->vi      = 0.0f;
     m->corr    = 0.0f;
+    bl_reset(&m->bl);
     m->i_ref   = 0.0f;
     m->vel_ref = 0.0f;
     m->sp_pos  = mc_get_position(m);
@@ -302,16 +321,29 @@ static void position_loop(mc_t *m)
         /* Çıxış xətası yavaş inteqrallanır və motor hədəfinə əlavə olunur.
          * Beləcə boşluq və reduktor xətası aradan qalxır, amma sərt döngü
          * boşluğun içində qalmır, ona görə də yellənmə yaranmır. */
-        m->corr += m->k_corr * (m->sp_pos - m->pos_out) * m->ts_pos;
+        {
+            /* Boşluq kompensasiyası ilə: LSB-dən kiçik xəta inteqrallanmır. Dayanmada yük sürtünmə ilə
+             * ilişib qalır, encoderin LSB-dən kiçik meyli isə corr-u durmadan sürüşdürür və motor
+             * boşluğun ortasına gedir: növbəti dönüşdə ofset kontakta zərbə ilə dəyər. */
+            float eo = m->sp_pos - m->pos_out;
+            if (m->bl.b0 > 0.0f) {
+                const float db = 0.6f * m->rad_per_cnt_o;
+                eo             = (eo > db) ? eo - db : ((eo < -db) ? eo + db : 0.0f);
+            }
+            m->corr += m->k_corr * eo * m->ts_pos;
+        }
         if (fabsf(m->corr) > c->corr_max) {
             mc_fault(m, MC_FAULT_CORR_LIMIT);
             return;
         }
-        e = m->sp_pos + m->corr - m->pos_motor;
+        {
+            const float oe = m->pos_out - m->sp_pos;
+            e = m->sp_pos + m->corr + bl_step(&m->bl, m->sp_pos, &m->corr, &oe, m->i_meas, m->ts_pos) - m->pos_motor;
+        }
         break;
     case MC_FB_MOTOR:
     default:
-        e = m->sp_pos - m->pos_motor;
+        e = m->sp_pos + bl_step(&m->bl, m->sp_pos, NULL, NULL, m->i_meas, m->ts_pos) - m->pos_motor;
         break;
     }
 
@@ -320,7 +352,9 @@ static void position_loop(mc_t *m)
         return;
     }
 
-    m->vel_ref = c->gear_ratio * (m->kp_p * e + m->sp_vel);
+    /* off-un keçid sürəti də feedforward-dur: motor boşluğu gecikmədən keçir */
+    const float ff = m->sp_vel + (c->feedback == MC_FB_OUTPUT ? 0.0f : m->bl.off_vel);
+    m->vel_ref     = c->gear_ratio * (m->kp_p * e + ff);
 }
 
 static void velocity_loop(mc_t *m)
@@ -332,9 +366,15 @@ static void velocity_loop(mc_t *m)
         m->vel_ref = c->gear_ratio * m->sp_vel;
     }
 
+    /* Anti-windup (şərti inteqrallama): çıxış doyubsa və xəta onu daha da doydurursa, inteqrallama.
+     * Onsuz ağır yük boşluqda zərbə vuranda (cərəyan i_max-da) vi da i_max-a yığılır, zərbədən sonra
+     * motor hədəfini keçir və yükü geri atır: dayanmada boşluq daxilində öz-özünə yellənmə. */
     const float ew = m->vel_ref - m->vel_motor;
-    m->vi          = clampf(m->vi + m->ki_v * ew * m->ts_vel, c->i_max);
-    m->i_ref       = clampf(m->kp_v * ew + m->vi, c->i_max);
+    const float u  = m->kp_v * ew + m->vi;
+    if (!((u >= c->i_max && ew > 0.0f) || (u <= -c->i_max && ew < 0.0f))) {
+        m->vi = clampf(m->vi + m->ki_v * ew * m->ts_vel, c->i_max);
+    }
+    m->i_ref = clampf(m->kp_v * ew + m->vi, c->i_max);
 }
 
 static void current_loop(mc_t *m)

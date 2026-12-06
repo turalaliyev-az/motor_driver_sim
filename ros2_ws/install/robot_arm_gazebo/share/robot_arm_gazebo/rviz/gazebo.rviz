@@ -1,0 +1,82 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+    Property Tree Widget:
+      Expanded: ~
+    Help Height: 0
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 0.1
+      Plane Cell Count: 24
+      Color: 160; 160; 164
+      Alpha: 0.4
+    - Class: rviz_default_plugins/RobotModel
+      Name: "Həqiqi (Gazebo)"
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /truth/robot_description
+      TF Prefix: truth
+      Alpha: 1
+      Visual Enabled: true
+      Collision Enabled: false
+    - Class: rviz_default_plugins/RobotModel
+      Name: "Komanda (master, CAN STREAM)"
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /cmd/robot_description
+      TF Prefix: cmd
+      Alpha: 0.25
+      Visual Enabled: true
+      Collision Enabled: false
+    - Class: rviz_default_plugins/RobotModel
+      Name: "Ölçülən (node STATUS)"
+      Enabled: false
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+      Alpha: 0.35
+      Visual Enabled: true
+      Collision Enabled: false
+    - Class: rviz_default_plugins/MarkerArray
+      Name: "Alət ucu: yollar və xəta"
+      Enabled: true
+      Topic:
+        Value: /arm_viz/markers
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+      Namespaces:
+        tcp: true
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: false
+  Global Options:
+    Fixed Frame: world
+    Background Color: 40; 44; 52
+    Frame Rate: 30
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Measure
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 1.35
+      Focal Point: {X: 0.42, Y: 0.0, Z: 0.42}
+      Pitch: 0.35
+      Yaw: 0.9
+      Near Clip Distance: 0.01
+Window Geometry:
+  Width: 1400
+  Height: 900
+  Displays:
+    collapsed: false

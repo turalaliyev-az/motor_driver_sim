@@ -66,6 +66,7 @@ CMAKE_BINARY_DIR = /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can
 all: CMakeFiles/robot_arm_can.dir/all
 all: CMakeFiles/node_emu.dir/all
 all: CMakeFiles/master_demo.dir/all
+all: CMakeFiles/can_monitor.dir/all
 .PHONY : all
 
 # The main recursive "preinstall" target.
@@ -78,6 +79,7 @@ clean: CMakeFiles/robot_arm_can_uninstall.dir/clean
 clean: CMakeFiles/robot_arm_can.dir/clean
 clean: CMakeFiles/node_emu.dir/clean
 clean: CMakeFiles/master_demo.dir/clean
+clean: CMakeFiles/can_monitor.dir/clean
 .PHONY : clean
 
 #=============================================================================
@@ -139,7 +141,7 @@ CMakeFiles/robot_arm_can_uninstall.dir/clean:
 CMakeFiles/robot_arm_can.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_arm_can.dir/build.make CMakeFiles/robot_arm_can.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_arm_can.dir/build.make CMakeFiles/robot_arm_can.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=18,19,20,21,22 "Built target robot_arm_can"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=32,33,34,35,36 "Built target robot_arm_can"
 .PHONY : CMakeFiles/robot_arm_can.dir/all
 
 # Build rule for subdir invocation for target.
@@ -165,12 +167,12 @@ CMakeFiles/robot_arm_can.dir/clean:
 CMakeFiles/node_emu.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/node_emu.dir/build.make CMakeFiles/node_emu.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/node_emu.dir/build.make CMakeFiles/node_emu.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=6,7,8,9,10,11,12,13,14,15,16,17 "Built target node_emu"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=18,19,20,21,22,23,24,25,26,27,28,29,30,31 "Built target node_emu"
 .PHONY : CMakeFiles/node_emu.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/node_emu.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles 12
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles 14
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/node_emu.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles 0
 .PHONY : CMakeFiles/node_emu.dir/rule
@@ -191,12 +193,12 @@ CMakeFiles/node_emu.dir/clean:
 CMakeFiles/master_demo.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/master_demo.dir/build.make CMakeFiles/master_demo.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/master_demo.dir/build.make CMakeFiles/master_demo.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=1,2,3,4,5 "Built target master_demo"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=9,10,11,12,13,14,15,16,17 "Built target master_demo"
 .PHONY : CMakeFiles/master_demo.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/master_demo.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles 5
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles 9
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/master_demo.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles 0
 .PHONY : CMakeFiles/master_demo.dir/rule
@@ -209,6 +211,32 @@ master_demo: CMakeFiles/master_demo.dir/rule
 CMakeFiles/master_demo.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/master_demo.dir/build.make CMakeFiles/master_demo.dir/clean
 .PHONY : CMakeFiles/master_demo.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/can_monitor.dir
+
+# All Build rule for target.
+CMakeFiles/can_monitor.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/can_monitor.dir/build.make CMakeFiles/can_monitor.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/can_monitor.dir/build.make CMakeFiles/can_monitor.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=1,2,3,4,5,6,7,8 "Built target can_monitor"
+.PHONY : CMakeFiles/can_monitor.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/can_monitor.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles 8
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/can_monitor.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles 0
+.PHONY : CMakeFiles/can_monitor.dir/rule
+
+# Convenience name for target.
+can_monitor: CMakeFiles/can_monitor.dir/rule
+.PHONY : can_monitor
+
+# clean rule for target.
+CMakeFiles/can_monitor.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/can_monitor.dir/build.make CMakeFiles/can_monitor.dir/clean
+.PHONY : CMakeFiles/can_monitor.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

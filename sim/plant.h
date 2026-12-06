@@ -34,6 +34,9 @@ typedef struct {
 
 void    plant_default(plant_t *p);
 void    plant_step(plant_t *p, double V, double dt);
+/* Yük xaricdədir (məs. Gazebo): th_L, w_L verilir, yalnız motor və reduktor inteqrallanır.
+ * Qaytarır: reduktorun yükə ötürdüyü moment, Nm (T_grav, JL və yük sürtünməsi istifadə olunmur). */
+double  plant_step_motor(plant_t *p, double V, double th_L, double w_L, double dt);
 int32_t plant_motor_count(const plant_t *p, int32_t cpr);
 
 /* Ortaq mexanika köməkçiləri (step motor modeli də istifadə edir) */

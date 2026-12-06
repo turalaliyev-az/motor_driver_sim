@@ -1,0 +1,42 @@
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 2.5.7 (/opt/ros/jazzy/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/claude-1000/s/533597722546/scratchpad/rosb/build/robot_arm_description
+-- Install configuration: ""
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_description/share/robot_arm_description/urdf
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_description/share/robot_arm_description/urdf/robot_arm.urdf.xacro
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_description/share/robot_arm_description/urdf/robot_arm.xacro
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_description/share/robot_arm_description/urdf/depth_camera.xacro
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_description/share/robot_arm_description/urdf/robot_arm.ros2_control.xacro
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_description/share/robot_arm_description/launch
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_description/share/robot_arm_description/launch/display.launch.py
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_description/share/robot_arm_description/rviz
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_description/share/robot_arm_description/rviz/display.rviz
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_description/share/ament_index/resource_index/package_run_dependencies/robot_arm_description
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_description/share/ament_index/resource_index/parent_prefix_path/robot_arm_description
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_description/share/robot_arm_description/environment/ament_prefix_path.sh
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_description/share/robot_arm_description/environment/ament_prefix_path.dsv
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_description/share/robot_arm_description/environment/path.sh
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_description/share/robot_arm_description/environment/path.dsv
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_description/share/robot_arm_description/local_setup.bash
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_description/share/robot_arm_description/local_setup.sh
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_description/share/robot_arm_description/local_setup.zsh
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_description/share/robot_arm_description/local_setup.dsv
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_description/share/robot_arm_description/package.dsv
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_description/share/ament_index/resource_index/packages/robot_arm_description
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_description/share/robot_arm_description/cmake/robot_arm_descriptionConfig.cmake
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_description/share/robot_arm_description/cmake/robot_arm_descriptionConfig-version.cmake
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_description/share/robot_arm_description/package.xml

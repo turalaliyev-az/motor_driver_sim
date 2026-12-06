@@ -1,0 +1,61 @@
+[0.010s] Invoking command in '/tmp/claude-1000/s/533597722546/scratchpad/rosb/build/robot_arm_can': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/tural/motor_driver_sim/ros2_ws/src/robot_arm_can -DCMAKE_INSTALL_PREFIX=/tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can
+[0.023s] -- Found ament_cmake: 2.5.7 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.209s] -- Found hardware_interface: 4.50.0 (/opt/ros/jazzy/share/hardware_interface/cmake)
+[0.235s] -- Found rosidl_generator_c: 4.6.10 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+[0.242s] -- Found rosidl_generator_cpp: 4.6.10 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+[0.250s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.261s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.431s] -- Found rmw_implementation_cmake: 7.3.4 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+[0.432s] -- Found rmw_fastrtps_cpp: 8.4.5 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+[0.494s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[0.608s] -- Found visualization_msgs: 5.3.8 (/opt/ros/jazzy/share/visualization_msgs/cmake)
+[0.704s] -- Configuring done (0.7s)
+[0.728s] -- Generating done (0.0s)
+[0.733s] -- Build files have been written to: /tmp/claude-1000/s/533597722546/scratchpad/rosb/build/robot_arm_can
+[0.742s] Invoked command in '/tmp/claude-1000/s/533597722546/scratchpad/rosb/build/robot_arm_can' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/tural/motor_driver_sim/ros2_ws/src/robot_arm_can -DCMAKE_INSTALL_PREFIX=/tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can
+[0.743s] Invoking command in '/tmp/claude-1000/s/533597722546/scratchpad/rosb/build/robot_arm_can': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /tmp/claude-1000/s/533597722546/scratchpad/rosb/build/robot_arm_can -- -j16 -l16
+[0.826s] [  5%] Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/motor_ctrl.c.o
+[0.826s] [  8%] Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/node_emu.c.o
+[0.826s] [  8%] Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/stepper_ctrl.c.o
+[0.828s] [ 11%] Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_stepper.c.o
+[0.830s] [ 13%] Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_dc.c.o
+[0.831s] [ 38%] Built target master_demo
+[0.832s] [ 41%] Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/node_hw.c.o
+[0.833s] [ 63%] Built target can_monitor
+[0.834s] [ 66%] Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/backlash.c.o
+[0.838s] [ 80%] Built target robot_arm_can
+[0.941s] [ 83%] Linking C executable node_emu
+[0.980s] [100%] Built target node_emu
+[0.997s] Invoked command in '/tmp/claude-1000/s/533597722546/scratchpad/rosb/build/robot_arm_can' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /tmp/claude-1000/s/533597722546/scratchpad/rosb/build/robot_arm_can -- -j16 -l16
+[0.999s] Invoking command in '/tmp/claude-1000/s/533597722546/scratchpad/rosb/build/robot_arm_can': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /tmp/claude-1000/s/533597722546/scratchpad/rosb/build/robot_arm_can
+[1.007s] -- Install configuration: "Release"
+[1.008s] -- Up-to-date: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/share/robot_arm_can/robot_arm_can.xml
+[1.008s] -- Up-to-date: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/lib/librobot_arm_can.so
+[1.008s] -- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/lib/robot_arm_can/node_emu
+[1.008s] -- Up-to-date: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/lib/robot_arm_can/master_demo
+[1.008s] -- Up-to-date: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/lib/robot_arm_can/can_monitor
+[1.008s] -- Up-to-date: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/include
+[1.008s] -- Up-to-date: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/include/robot_arm_can
+[1.009s] -- Up-to-date: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/include/robot_arm_can/can_arm_system.hpp
+[1.009s] -- Up-to-date: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/share/robot_arm_can/environment/library_path.sh
+[1.009s] -- Up-to-date: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/share/robot_arm_can/environment/library_path.dsv
+[1.009s] -- Up-to-date: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/share/ament_index/resource_index/package_run_dependencies/robot_arm_can
+[1.009s] -- Up-to-date: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/share/ament_index/resource_index/parent_prefix_path/robot_arm_can
+[1.009s] -- Up-to-date: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/share/robot_arm_can/environment/ament_prefix_path.sh
+[1.010s] -- Up-to-date: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/share/robot_arm_can/environment/ament_prefix_path.dsv
+[1.010s] -- Up-to-date: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/share/robot_arm_can/environment/path.sh
+[1.010s] -- Up-to-date: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/share/robot_arm_can/environment/path.dsv
+[1.010s] -- Up-to-date: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/share/robot_arm_can/local_setup.bash
+[1.010s] -- Up-to-date: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/share/robot_arm_can/local_setup.sh
+[1.010s] -- Up-to-date: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/share/robot_arm_can/local_setup.zsh
+[1.010s] -- Up-to-date: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/share/robot_arm_can/local_setup.dsv
+[1.010s] -- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/share/robot_arm_can/package.dsv
+[1.010s] -- Up-to-date: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/share/ament_index/resource_index/packages/robot_arm_can
+[1.010s] -- Up-to-date: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/share/ament_index/resource_index/hardware_interface__pluginlib__plugin/robot_arm_can
+[1.010s] -- Up-to-date: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/share/robot_arm_can/cmake/ament_cmake_export_include_directories-extras.cmake
+[1.010s] -- Up-to-date: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/share/robot_arm_can/cmake/ament_cmake_export_libraries-extras.cmake
+[1.010s] -- Up-to-date: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/share/robot_arm_can/cmake/ament_cmake_export_dependencies-extras.cmake
+[1.010s] -- Up-to-date: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/share/robot_arm_can/cmake/robot_arm_canConfig.cmake
+[1.011s] -- Up-to-date: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/share/robot_arm_can/cmake/robot_arm_canConfig-version.cmake
+[1.011s] -- Up-to-date: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_can/share/robot_arm_can/package.xml
+[1.012s] Invoked command in '/tmp/claude-1000/s/533597722546/scratchpad/rosb/build/robot_arm_can' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /tmp/claude-1000/s/533597722546/scratchpad/rosb/build/robot_arm_can

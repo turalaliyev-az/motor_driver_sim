@@ -21,7 +21,8 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_dc.c.o: \
  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
- /home/tural/motor_driver_sim/firmware/motor_ctrl.h /usr/include/math.h \
+ /home/tural/motor_driver_sim/firmware/motor_ctrl.h \
+ /home/tural/motor_driver_sim/firmware/backlash.h /usr/include/math.h \
  /usr/include/x86_64-linux-gnu/bits/math-vector.h \
  /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \
  /usr/include/x86_64-linux-gnu/bits/floatn.h \

@@ -112,16 +112,14 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/node_emu.c.o: \
  /usr/include/x86_64-linux-gnu/bits/timex.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
- /home/tural/motor_driver_sim/firmware/axis_dc.h \
- /home/tural/motor_driver_sim/firmware/can/can_node.h \
- /home/tural/motor_driver_sim/firmware/can/canproto.h \
- /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
- /home/tural/motor_driver_sim/firmware/motor_ctrl.h \
- /home/tural/motor_driver_sim/firmware/axis_stepper.h \
- /home/tural/motor_driver_sim/firmware/stepper_ctrl.h \
  /home/tural/motor_driver_sim/host/canif.h \
  /home/tural/motor_driver_sim/firmware/can/canproto.h \
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
+ /home/tural/motor_driver_sim/host/node_hw.h \
+ /home/tural/motor_driver_sim/firmware/can/can_node.h \
+ /home/tural/motor_driver_sim/firmware/can/canproto.h \
  /home/tural/motor_driver_sim/firmware/motor_ctrl.h \
+ /home/tural/motor_driver_sim/firmware/backlash.h \
  /home/tural/motor_driver_sim/sim/plant.h \
  /home/tural/motor_driver_sim/firmware/stepper_ctrl.h \
  /home/tural/motor_driver_sim/sim/stepper_plant.h

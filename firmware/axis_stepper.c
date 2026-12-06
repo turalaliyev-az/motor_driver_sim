@@ -32,6 +32,8 @@ static bool st_get_param(void *c, uint8_t id, int32_t *v)
     case CP_PAR_I_MAX:   *v = (int32_t)lroundf(cfg->i_run * 1000.0f); return true;
     case CP_PAR_POS_MIN: *v = cp_rad_to_cdeg(cfg->pos_min); return true;
     case CP_PAR_POS_MAX: *v = cp_rad_to_cdeg(cfg->pos_max); return true;
+    case CP_PAR_BACKLASH: *v = cp_rad_to_cdeg(((sc_t *)c)->bl.b_est); return true;
+    case CP_PAR_BL_LEARN: *v = (int32_t)lroundf(cfg->bl_learn * 1000.0f); return true;
     default:             return false;
     }
 }
@@ -70,6 +72,20 @@ static bool st_set_param(void *c, uint8_t id, int32_t v)
         }
         cfg->pos_max = cp_cdeg_to_rad(v);
         return true;
+    case CP_PAR_BACKLASH:
+    case CP_PAR_BL_LEARN: {
+        sc_t *st = c;
+        if (st->enabled || v < 0 || v > 1000) {
+            return false; /* işləyərkən dəyişmək addım hədəfini sıçradardı */
+        }
+        if (id == CP_PAR_BACKLASH) {
+            cfg->backlash = cp_cdeg_to_rad(v);
+        } else {
+            cfg->bl_learn = (float)v / 1000.0f;
+        }
+        sc_backlash_setup(st);
+        return true;
+    }
     default:
         return false;
     }

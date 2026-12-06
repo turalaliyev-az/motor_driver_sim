@@ -79,6 +79,20 @@ void plant_step(plant_t *p, double V, double dt)
     p->th_L += p->w_L * dt;
 }
 
+double plant_step_motor(plant_t *p, double V, double th_L, double w_L, double dt)
+{
+    p->th_L           = th_L;
+    p->w_L            = w_L;
+    const double di   = (V - p->R * p->i - p->Kt * p->w_m) / p->L;
+    const double Tg   = plant_gear_torque(p->th_m / p->N - th_L, p->w_m / p->N - w_L, p->backlash / 2.0,
+                                          p->k_gear, p->c_gear);
+    const double Tm   = p->Kt * p->i - Tg / p->N - p->b_m * p->w_m;
+    p->w_m            = plant_friction_step(p->w_m, Tm, p->Tc_m, p->Ts_m, p->Jm, 1e-4, dt);
+    p->i += di * dt;
+    p->th_m += p->w_m * dt;
+    return Tg;
+}
+
 int32_t plant_motor_count(const plant_t *p, int32_t cpr)
 {
     return (int32_t)floor(p->th_m / (2.0 * PI_D / (double)cpr));

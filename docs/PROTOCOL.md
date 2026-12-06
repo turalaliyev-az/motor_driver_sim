@@ -74,8 +74,14 @@ mövqe). Master ilk tanışlığı və 16-bitlik açmanı bu dəyərlə başlay�
 | 0x11 | ACC_MAX | cdeg/s² |
 | 0x12 | I_MAX | mA |
 | 0x13 / 0x14 | POS_MIN / POS_MAX | cdeg |
+| 0x15 | BACKLASH | cdeg: reduktor boşluğu 0..1000, 0 = kompensasiya yoxdur. Yazmaq yalnız söndürülmüş oynaqda (əks halda PRESP result = 1). Oxumaq öyrənilən b̂-ni qaytarır |
+| 0x16 | BL_LEARN | ‰: b̂-nin öyrənmə əmsalı 0..1000 (çıxış encoderi lazımdır; default 700) |
 
 **state** bitləri: 0 ENABLED, 1 FAULT, 2 STREAMING, 3 TIMEOUT, 4 REJECTED, 5 MOVING.
+
+Reduktor boşluğunun kompensasiyası tamamilə node-un içindədir (`firmware/backlash.c`): master eyni STREAM-i
+göndərir, node motorun hədəfinə istiqamətdən və yükdən asılı ofset əlavə edir. Alqoritm və nəticələr:
+[../README.md](../README.md#reduktor-boşluğunun-kompensasiyası).
 
 ## Etibarlılıq qaydaları
 

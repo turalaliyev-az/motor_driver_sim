@@ -50,3 +50,21 @@ void stepper_plant_step(stepper_plant_t *p, double dt)
     p->th_m += p->w_m * dt;
     p->th_L += p->w_L * dt;
 }
+
+double stepper_plant_step_motor(stepper_plant_t *p, double th_L, double w_L, double dt)
+{
+    p->th_L           = th_L;
+    p->w_L            = w_L;
+    const double th_e = p->Nr * p->th_m;
+    double       Tmot = -p->T_detent * sin(4.0 * th_e);
+    if (p->enabled) {
+        const double phi = (double)p->ustep * (PI_D / 2.0) / p->microsteps;
+        Tmot += p->Kt * p->I * sin(phi - th_e);
+    }
+    const double Tg = plant_gear_torque(p->th_m / p->N - th_L, p->w_m / p->N - w_L, p->backlash / 2.0,
+                                        p->k_gear, p->c_gear);
+    const double Tm = Tmot - Tg / p->N - p->b_m * p->w_m;
+    p->w_m          = plant_friction_step(p->w_m, Tm, p->Tc_m, p->Ts_m, p->Jm, 1e-4, dt);
+    p->th_m += p->w_m * dt;
+    return Tg;
+}

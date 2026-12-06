@@ -14,6 +14,9 @@ find_package(hardware_interface REQUIRED)
 find_package(pluginlib REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rclcpp_lifecycle REQUIRED)
+find_package(sensor_msgs REQUIRED)
+find_package(std_msgs REQUIRED)
+find_package(visualization_msgs REQUIRED)
 
 # Firmware və PC kodu kopyalanmır: layihənin kökündən götürülür (ros2_ws/src/robot_arm_can -> ../../..).
 get_filename_component(_root "${CMAKE_CURRENT_SOURCE_DIR}/../../.." ABSOLUTE)
@@ -42,22 +45,33 @@ pluginlib_export_plugin_description_file(hardware_interface robot_arm_can.xml)
 
 # --- PC alətləri (ROS-suz C) ---
 set(FW_NODE_SRC
-  ${FW}/motor_ctrl.c ${FW}/stepper_ctrl.c ${FW}/axis_dc.c ${FW}/axis_stepper.c
+  ${FW}/motor_ctrl.c ${FW}/stepper_ctrl.c ${FW}/backlash.c ${FW}/axis_dc.c ${FW}/axis_stepper.c
   ${FW}/can/canproto.c ${FW}/can/can_node.c ${FW}/can/can_master.c)
-add_executable(node_emu ${HOST}/node_emu.c ${HOST}/canif.c ${FW_NODE_SRC} ${SIM}/plant.c ${SIM}/stepper_plant.c)
+add_executable(node_emu ${HOST}/node_emu.c ${HOST}/node_hw.c ${HOST}/canif.c ${FW_NODE_SRC} ${SIM}/plant.c
+  ${SIM}/stepper_plant.c)
 target_include_directories(node_emu PRIVATE ${FW} ${FW}/can ${HOST} ${SIM})
 target_compile_options(node_emu PRIVATE -O2)
 target_link_libraries(node_emu m)
 
-add_executable(master_demo ${HOST}/master_demo.c ${HOST}/canif.c ${FW}/can/canproto.c ${FW}/can/can_master.c)
-target_include_directories(master_demo PRIVATE ${FW} ${FW}/can ${HOST})
+# master_demo -c: Kartezian rejim (Lie qrupları ilə kinematika, firmware/kin)
+set(FW_KIN_SRC ${FW}/kin/lie.c ${FW}/kin/kin.c ${FW}/kin/cart.c ${FW}/kin/arm_model.c)
+add_executable(master_demo ${HOST}/master_demo.c ${HOST}/canif.c ${FW}/can/canproto.c ${FW}/can/can_master.c
+  ${FW_KIN_SRC})
+target_include_directories(master_demo PRIVATE ${FW} ${FW}/can ${FW}/kin ${HOST})
+target_compile_options(master_demo PRIVATE -O2)
 target_link_libraries(master_demo m)
+
+# can_monitor: CAN bus-ı passiv dinləyir, RViz üçün komanda / ölçülən / həqiqi (Gazebo) alət ucu yolları
+add_executable(can_monitor src/can_monitor.cpp ${HOST}/canif.c ${FW}/can/canproto.c ${FW_KIN_SRC})
+target_include_directories(can_monitor PRIVATE ${FW} ${FW}/can ${FW}/kin ${HOST})
+target_compile_options(can_monitor PRIVATE -O2)
+ament_target_dependencies(can_monitor rclcpp sensor_msgs std_msgs visualization_msgs)
 
 install(TARGETS robot_arm_can
   ARCHIVE DESTINATION lib
   LIBRARY DESTINATION lib
   RUNTIME DESTINATION bin)
-install(TARGETS node_emu master_demo DESTINATION lib/${PROJECT_NAME})
+install(TARGETS node_emu master_demo can_monitor DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY include/ DESTINATION include)
 
 ament_export_include_directories(include)

@@ -1,0 +1,46 @@
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 2.5.7 (/opt/ros/jazzy/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+-- Configuring done (0.7s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/claude-1000/s/533597722546/scratchpad/rosb/build/robot_arm_bringup
+-- Install configuration: ""
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_bringup/share/robot_arm_bringup/config
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_bringup/share/robot_arm_bringup/config/moveit_controllers.yaml
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_bringup/share/robot_arm_bringup/config/ros2_controllers.yaml
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_bringup/share/robot_arm_bringup/config/joint_limits.yaml
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_bringup/share/robot_arm_bringup/config/robot_arm.srdf
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_bringup/share/robot_arm_bringup/config/kinematics.yaml
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_bringup/share/robot_arm_bringup/launch
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_bringup/share/robot_arm_bringup/launch/arm.launch.py
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_bringup/share/robot_arm_bringup/rviz
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_bringup/share/robot_arm_bringup/rviz/arm.rviz
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_bringup/share/robot_arm_bringup/rviz/moveit.rviz
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_bringup/share/robot_arm_bringup/.setup_assistant
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_bringup/lib/robot_arm_bringup/demo_moves.py
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_bringup/share/ament_index/resource_index/package_run_dependencies/robot_arm_bringup
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_bringup/share/ament_index/resource_index/parent_prefix_path/robot_arm_bringup
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_bringup/share/robot_arm_bringup/environment/ament_prefix_path.sh
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_bringup/share/robot_arm_bringup/environment/ament_prefix_path.dsv
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_bringup/share/robot_arm_bringup/environment/path.sh
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_bringup/share/robot_arm_bringup/environment/path.dsv
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_bringup/share/robot_arm_bringup/local_setup.bash
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_bringup/share/robot_arm_bringup/local_setup.sh
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_bringup/share/robot_arm_bringup/local_setup.zsh
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_bringup/share/robot_arm_bringup/local_setup.dsv
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_bringup/share/robot_arm_bringup/package.dsv
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_bringup/share/ament_index/resource_index/packages/robot_arm_bringup
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_bringup/share/robot_arm_bringup/cmake/robot_arm_bringupConfig.cmake
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_bringup/share/robot_arm_bringup/cmake/robot_arm_bringupConfig-version.cmake
+-- Installing: /tmp/claude-1000/s/533597722546/scratchpad/rosb/install/robot_arm_bringup/share/robot_arm_bringup/package.xml
