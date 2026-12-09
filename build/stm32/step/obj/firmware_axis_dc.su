@@ -1,0 +1,15 @@
+firmware/axis_dc.c:23:13:dc_is_enabled	0	static
+firmware/axis_dc.c:24:13:dc_is_moving	0	static
+firmware/axis_dc.c:31:16:dc_current	0	static
+firmware/axis_dc.c:32:16:dc_fault	0	static
+firmware/axis_dc.c:33:16:dc_ident_start	0	static
+firmware/axis_dc.c:116:13:dc_get_param	16	static
+firmware/axis_dc.c:150:13:dc_set_param	160	static
+firmware/axis_dc.c:30:16:dc_position	0	static
+firmware/axis_dc.c:22:13:dc_clear_fault	0	static
+firmware/axis_dc.c:21:13:dc_quick_stop	0	static
+firmware/axis_dc.c:16:13:dc_move_to	8	static
+firmware/axis_dc.c:15:13:dc_stream	0	static
+firmware/axis_dc.c:14:13:dc_disable	0	static
+firmware/axis_dc.c:8:13:dc_enable	8	static
+firmware/axis_dc.c:256:6:axis_dc_bind	4	static

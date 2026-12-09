@@ -1,0 +1,23 @@
+graph: { title: "firmware/stm32/drv/power_step.c"
+node: { title: "power_step_init" label: "power_step_init\nfirmware/stm32/drv/power_step.c:11:6\n24 bytes (static)" }
+node: { title: "adc_jsqr" label: "adc_jsqr\nfirmware/stm32/lib/periph_calc.h:39:10" shape : ellipse }
+edge: { sourcename: "power_step_init" targetname: "adc_jsqr" label: "firmware/stm32/drv/power_step.c:43:19" }
+node: { title: "usart_brr" label: "usart_brr\nfirmware/stm32/lib/periph_calc.h:34:10" shape : ellipse }
+edge: { sourcename: "power_step_init" targetname: "usart_brr" label: "firmware/stm32/drv/power_step.c:50:22" }
+node: { title: "step_busy" label: "step_busy\nfirmware/stm32/drv/power_step.c:65:6\n0 bytes (static)" }
+node: { title: "step_launch" label: "step_launch\nfirmware/stm32/drv/power_step.c:70:6\n0 bytes (static)" }
+node: { title: "step_dir" label: "step_dir\nfirmware/stm32/drv/power_step.c:79:6\n0 bytes (static)" }
+node: { title: "step_driver_enable" label: "step_driver_enable\nfirmware/stm32/drv/power_step.c:88:6\n0 bytes (static)" }
+node: { title: "step_diag" label: "step_diag\nfirmware/stm32/drv/power_step.c:97:6\n0 bytes (static)" }
+node: { title: "adc_step_start" label: "adc_step_start\nfirmware/stm32/drv/power_step.c:102:6\n0 bytes (static)" }
+node: { title: "adc_step_vbus" label: "adc_step_vbus\nfirmware/stm32/drv/power_step.c:107:10\n0 bytes (static)" }
+node: { title: "adc_step_ntc" label: "adc_step_ntc\nfirmware/stm32/drv/power_step.c:108:10\n0 bytes (static)" }
+node: { title: "tmc_uart_write" label: "tmc_uart_write\nfirmware/stm32/drv/power_step.c:152:6\n24 bytes (static)" }
+node: { title: "tmc_write_frame" label: "tmc_write_frame\nfirmware/stm32/lib/tmc2209.h:32:10" shape : ellipse }
+edge: { sourcename: "tmc_uart_write" targetname: "tmc_write_frame" label: "firmware/stm32/drv/power_step.c:155:5" }
+node: { title: "tmc_uart_read" label: "tmc_uart_read\nfirmware/stm32/drv/power_step.c:169:6\n40 bytes (static)" }
+node: { title: "tmc_read_req" label: "tmc_read_req\nfirmware/stm32/lib/tmc2209.h:33:10" shape : ellipse }
+edge: { sourcename: "tmc_uart_read" targetname: "tmc_read_req" label: "firmware/stm32/drv/power_step.c:172:5" }
+node: { title: "tmc_parse_reply" label: "tmc_parse_reply\nfirmware/stm32/lib/tmc2209.h:34:10" shape : ellipse }
+edge: { sourcename: "tmc_uart_read" targetname: "tmc_parse_reply" label: "firmware/stm32/drv/power_step.c:187:12" }
+}

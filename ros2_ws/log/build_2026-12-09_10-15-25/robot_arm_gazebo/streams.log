@@ -1,0 +1,283 @@
+[0.013s] Invoking command in '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_gazebo': AMENT_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:/home/tural/ROS2/install/rover_warehouse:/home/tural/ROS2/install/warehouse_manager:/home/tural/ROS2/install/warehouse_sim:/home/tural/ROS2/install/warehouse_interfaces:/home/tural/ROS2/install/ldlidar_stl_ros2:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib:${LD_LIBRARY_PATH} /usr/bin/cmake /home/tural/motor_driver_sim/ros2_ws/src/robot_arm_gazebo -DCMAKE_INSTALL_PREFIX=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_gazebo
+[0.031s] -- Found ament_cmake: 2.5.7 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.235s] -- Found gz_sim_vendor: 0.0.13 (/opt/ros/jazzy/share/gz_sim_vendor/cmake)
+[0.256s] -- Looking for gz-sim8 -- found version 8.15.0
+[0.263s] -- Searching for dependencies of gz-sim8
+[0.264s] -- Looking for sdformat14 -- found version 14.9.0
+[0.264s] -- Searching for dependencies of sdformat14
+[0.269s] -- Checking for module 'tinyxml2'
+[0.305s] --   Found tinyxml2, version 10.0.0
+[0.377s] -- Looking for gz-math7 -- found version 7.7.0
+[0.377s] -- Searching for dependencies of gz-math7
+[0.378s] -- Looking for gz-utils2 -- found version 2.2.1
+[0.379s] -- Searching for dependencies of gz-utils2
+[0.384s] -- Looking for gz-utils2 -- found version 2.2.1
+[0.384s] -- Searching for dependencies of gz-utils2
+[0.384s] -- Searching for <gz-utils2> component [cli]
+[0.385s] -- Looking for gz-utils2-cli -- found version 2.2.1
+[0.385s] -- Searching for dependencies of gz-utils2-cli
+[0.390s] -- Looking for gz-plugin2 -- found version 2.0.4
+[0.390s] -- Searching for dependencies of gz-plugin2
+[0.391s] -- Looking for gz-utils2 -- found version 2.2.1
+[0.393s] -- Searching for <gz-plugin2> component [loader]
+[0.395s] -- Looking for gz-plugin2-loader -- found version 2.0.4
+[0.395s] -- Searching for dependencies of gz-plugin2-loader
+[0.397s] -- Searching for <gz-plugin2> component [register]
+[0.398s] -- Looking for gz-plugin2-register -- found version 2.0.4
+[0.399s] -- Searching for dependencies of gz-plugin2-register
+[0.402s] -- Looking for gz-transport13 -- found version 13.6.0
+[0.402s] -- Searching for dependencies of gz-transport13
+[0.449s] -- Config-file not installed for ZeroMQ -- checking for pkg-config
+[0.453s] -- Checking for module 'libzmq >= 4'
+[0.477s] --   Found libzmq, version 4.3.5
+[0.591s] -- Checking for module 'uuid'
+[0.631s] --   Found uuid, version 2.39.3
+[0.705s] -- Looking for gz-utils2 -- found version 2.2.1
+[0.709s] -- Looking for gz-msgs10 -- found version 10.4.0
+[0.709s] -- Searching for dependencies of gz-msgs10
+[0.733s] -- Looking for gz-utils2 -- found version 2.2.1
+[0.733s] -- Looking for gz-math7 -- found version 7.7.0
+[0.742s] -- Searching for <gz-transport13> component [log]
+[0.742s] -- Looking for gz-transport13-log -- found version 13.6.0
+[0.742s] -- Searching for dependencies of gz-transport13-log
+[0.743s] -- Searching for <gz-transport13> component [parameters]
+[0.744s] -- Looking for gz-transport13-parameters -- found version 13.6.0
+[0.744s] -- Searching for dependencies of gz-transport13-parameters
+[0.745s] -- Looking for gz-msgs10 -- found version 10.4.0
+[0.746s] -- Looking for gz-common5 -- found version 5.9.0
+[0.747s] -- Searching for dependencies of gz-common5
+[0.747s] -- Looking for gz-utils2 -- found version 2.2.1
+[0.748s] -- Looking for dlfcn.h - found
+[0.748s] -- Looking for libdl - found
+[0.760s] -- Searching for <gz-common5> component [av]
+[0.761s] -- Looking for gz-common5-av -- found version 5.9.0
+[0.761s] -- Searching for dependencies of gz-common5-av
+[0.774s] -- Checking for module 'libswscale'
+[0.810s] --   Found libswscale, version 7.5.100
+[0.905s] -- Checking for module 'libavdevice >= 56.4.100'
+[0.945s] --   Found libavdevice, version 60.3.100
+[1.002s] -- Checking for module 'libavformat'
+[1.017s] --   Found libavformat, version 60.16.100
+[1.100s] -- Checking for module 'libavcodec'
+[1.145s] --   Found libavcodec, version 60.31.102
+[1.245s] -- Checking for module 'libavutil'
+[1.282s] --   Found libavutil, version 58.29.100
+[1.366s] -- Searching for <gz-common5> component [events]
+[1.368s] -- Looking for gz-common5-events -- found version 5.9.0
+[1.368s] -- Searching for dependencies of gz-common5-events
+[1.369s] -- Looking for gz-math7 -- found version 7.7.0
+[1.371s] -- Searching for <gz-common5> component [graphics]
+[1.373s] -- Looking for gz-common5-graphics -- found version 5.9.0
+[1.373s] -- Searching for dependencies of gz-common5-graphics
+[1.374s] -- Looking for gz-math7 -- found version 7.7.0
+[1.379s] -- Searching for <gz-common5> component [io]
+[1.380s] -- Looking for gz-common5-io -- found version 5.9.0
+[1.380s] -- Searching for dependencies of gz-common5-io
+[1.381s] -- Searching for <gz-common5> component [profiler]
+[1.382s] -- Looking for gz-common5-profiler -- found version 5.9.0
+[1.382s] -- Searching for dependencies of gz-common5-profiler
+[1.384s] -- Looking for gz-fuel_tools9 -- found version 9.1.1
+[1.384s] -- Searching for dependencies of gz-fuel_tools9
+[1.471s] -- Checking for module 'jsoncpp'
+[1.486s] --   Found jsoncpp, version 1.9.5
+[1.567s] -- Checking for module 'yaml-0.1'
+[1.589s] --   Found yaml-0.1, version 0.2.5
+[1.663s] -- Checking for module 'libzip'
+[1.686s] --   Found libzip, version 1.7.3
+[1.729s] -- Looking for gz-utils2 -- found version 2.2.1
+[1.729s] -- Looking for gz-common5 -- found version 5.9.0
+[1.730s] -- Searching for dependencies of gz-common5
+[1.730s] -- Looking for gz-utils2 -- found version 2.2.1
+[1.730s] -- Looking for dlfcn.h - found
+[1.730s] -- Looking for libdl - found
+[1.737s] -- Searching for <gz-common5> component [testing]
+[1.738s] -- Looking for gz-common5-testing -- found version 5.9.0
+[1.738s] -- Searching for dependencies of gz-common5-testing
+[1.740s] -- Looking for gz-math7 -- found version 7.7.0
+[1.740s] -- Looking for gz-msgs10 -- found version 10.4.0
+[1.742s] -- Looking for gz-gui8 -- found version 8.4.0
+[1.742s] -- Searching for dependencies of gz-gui8
+[1.765s] -- Looking for gz-utils2 -- found version 2.2.1
+[1.765s] -- Looking for gz-math7 -- found version 7.7.0
+[1.765s] -- Looking for gz-common5 -- found version 5.9.0
+[1.766s] -- Looking for gz-plugin2 -- found version 2.0.4
+[1.766s] -- Looking for gz-transport13 -- found version 13.6.0
+[1.767s] -- Looking for gz-rendering8 -- found version 8.3.0
+[1.767s] -- Searching for dependencies of gz-rendering8
+[1.768s] -- Looking for gz-math7 -- found version 7.7.0
+[1.768s] -- Searching for dependencies of gz-math7
+[1.768s] -- Looking for gz-utils2 -- found version 2.2.1
+[1.768s] -- Searching for <gz-math7> component [eigen3]
+[1.769s] -- Looking for gz-math7-eigen3 -- found version 7.7.0
+[1.769s] -- Searching for dependencies of gz-math7-eigen3
+[1.771s] -- Looking for gz-common5 -- found version 5.9.0
+[1.771s] -- Searching for dependencies of gz-common5
+[1.772s] -- Looking for gz-utils2 -- found version 2.2.1
+[1.772s] -- Looking for dlfcn.h - found
+[1.772s] -- Looking for libdl - found
+[1.778s] -- Searching for <gz-common5> component [graphics]
+[1.778s] -- Searching for <gz-common5> component [events]
+[1.778s] -- Searching for <gz-common5> component [geospatial]
+[1.779s] -- Looking for gz-common5-geospatial -- found version 5.9.0
+[1.779s] -- Searching for dependencies of gz-common5-geospatial
+[1.780s] -- Looking for gz-math7 -- found version 7.7.0
+[1.780s] -- Looking for gz-common5 -- found version 5.9.0
+[1.781s] -- Looking for gz-plugin2 -- found version 2.0.4
+[1.781s] -- Searching for dependencies of gz-plugin2
+[1.782s] -- Looking for gz-utils2 -- found version 2.2.1
+[1.782s] -- Searching for <gz-plugin2> component [all]
+[1.783s] -- Looking for all libraries of gz-plugin2 -- found version 2.0.4
+[1.784s] -- Looking for gz-plugin2 -- found version 2.0.4
+[1.785s] -- Looking for gz-utils2 -- found version 2.2.1
+[1.791s] -- Looking for gz-msgs10 -- found version 10.4.0
+[1.826s] -- Looking for gz-physics7 -- found version 7.9.0
+[1.826s] -- Searching for dependencies of gz-physics7
+[1.826s] -- Looking for gz-common5 -- found version 5.9.0
+[1.827s] -- Looking for gz-math7 -- found version 7.7.0
+[1.827s] -- Looking for gz-plugin2 -- found version 2.0.4
+[1.827s] -- Looking for gz-utils2 -- found version 2.2.1
+[1.829s] -- Searching for <gz-physics7> component [heightmap]
+[1.830s] -- Looking for gz-physics7-heightmap -- found version 7.9.0
+[1.830s] -- Searching for dependencies of gz-physics7-heightmap
+[1.830s] -- Looking for gz-common5 -- found version 5.9.0
+[1.831s] -- Searching for <gz-physics7> component [mesh]
+[1.831s] -- Looking for gz-physics7-mesh -- found version 7.9.0
+[1.831s] -- Searching for dependencies of gz-physics7-mesh
+[1.832s] -- Looking for gz-common5 -- found version 5.9.0
+[1.832s] -- Searching for <gz-physics7> component [sdf]
+[1.833s] -- Looking for gz-physics7-sdf -- found version 7.9.0
+[1.833s] -- Searching for dependencies of gz-physics7-sdf
+[1.834s] -- Looking for sdformat14 -- found version 14.9.0
+[1.835s] -- Looking for gz-sensors8 -- found version 8.3.0
+[1.835s] -- Searching for dependencies of gz-sensors8
+[1.857s] -- Looking for gz-math7 -- found version 7.7.0
+[1.857s] -- Looking for gz-common5 -- found version 5.9.0
+[1.858s] -- Looking for gz-transport13 -- found version 13.6.0
+[1.858s] -- Looking for gz-rendering8 -- found version 8.3.0
+[1.858s] -- Looking for gz-msgs10 -- found version 10.4.0
+[1.859s] -- Looking for sdformat14 -- found version 14.9.0
+[1.860s] -- Searching for <gz-sensors8> component [air_pressure]
+[1.861s] -- Looking for gz-sensors8-air_pressure -- found version 8.3.0
+[1.861s] -- Searching for dependencies of gz-sensors8-air_pressure
+[1.862s] -- Searching for <gz-sensors8> component [air_speed]
+[1.863s] -- Looking for gz-sensors8-air_speed -- found version 8.3.0
+[1.863s] -- Searching for dependencies of gz-sensors8-air_speed
+[1.863s] -- Searching for <gz-sensors8> component [altimeter]
+[1.864s] -- Looking for gz-sensors8-altimeter -- found version 8.3.0
+[1.864s] -- Searching for dependencies of gz-sensors8-altimeter
+[1.865s] -- Searching for <gz-sensors8> component [imu]
+[1.865s] -- Looking for gz-sensors8-imu -- found version 8.3.0
+[1.866s] -- Searching for dependencies of gz-sensors8-imu
+[1.866s] -- Searching for <gz-sensors8> component [force_torque]
+[1.867s] -- Looking for gz-sensors8-force_torque -- found version 8.3.0
+[1.867s] -- Searching for dependencies of gz-sensors8-force_torque
+[1.868s] -- Searching for <gz-sensors8> component [logical_camera]
+[1.868s] -- Looking for gz-sensors8-logical_camera -- found version 8.3.0
+[1.868s] -- Searching for dependencies of gz-sensors8-logical_camera
+[1.869s] -- Searching for <gz-sensors8> component [magnetometer]
+[1.870s] -- Looking for gz-sensors8-magnetometer -- found version 8.3.0
+[1.870s] -- Searching for dependencies of gz-sensors8-magnetometer
+[1.870s] -- Searching for <gz-sensors8> component [navsat]
+[1.871s] -- Looking for gz-sensors8-navsat -- found version 8.3.0
+[1.871s] -- Searching for dependencies of gz-sensors8-navsat
+[1.871s] -- Searching for <gz-sensors8> component [dvl]
+[1.872s] -- Looking for gz-sensors8-dvl -- found version 8.3.0
+[1.872s] -- Searching for dependencies of gz-sensors8-dvl
+[1.872s] -- Looking for gz-sensors8 -- found version 8.3.0
+[1.873s] -- Searching for dependencies of gz-sensors8
+[1.891s] -- Looking for gz-math7 -- found version 7.7.0
+[1.891s] -- Looking for gz-common5 -- found version 5.9.0
+[1.892s] -- Looking for gz-transport13 -- found version 13.6.0
+[1.892s] -- Looking for gz-rendering8 -- found version 8.3.0
+[1.892s] -- Looking for gz-msgs10 -- found version 10.4.0
+[1.892s] -- Looking for sdformat14 -- found version 14.9.0
+[1.893s] -- Searching for <gz-sensors8> component [rendering]
+[1.894s] -- Looking for gz-sensors8-rendering -- found version 8.3.0
+[1.894s] -- Searching for dependencies of gz-sensors8-rendering
+[1.895s] -- Searching for <gz-sensors8> component [rendering]
+[1.895s] -- Searching for <gz-sensors8> component [lidar]
+[1.896s] -- Looking for gz-sensors8-lidar -- found version 8.3.0
+[1.896s] -- Searching for dependencies of gz-sensors8-lidar
+[1.896s] -- Looking for gz-sensors8 -- found version 8.3.0
+[1.897s] -- Searching for <gz-sensors8> component [gpu_lidar]
+[1.897s] -- Looking for gz-sensors8-gpu_lidar -- found version 8.3.0
+[1.897s] -- Searching for dependencies of gz-sensors8-gpu_lidar
+[1.898s] -- Looking for gz-sensors8 -- found version 8.3.0
+[1.898s] -- Searching for <gz-sensors8> component [camera]
+[1.899s] -- Looking for gz-sensors8-camera -- found version 8.3.0
+[1.899s] -- Searching for dependencies of gz-sensors8-camera
+[1.899s] -- Looking for gz-sensors8 -- found version 8.3.0
+[1.900s] -- Searching for <gz-sensors8> component [boundingbox_camera]
+[1.900s] -- Looking for gz-sensors8-boundingbox_camera -- found version 8.3.0
+[1.901s] -- Searching for dependencies of gz-sensors8-boundingbox_camera
+[1.901s] -- Searching for <gz-sensors8> component [segmentation_camera]
+[1.902s] -- Looking for gz-sensors8-segmentation_camera -- found version 8.3.0
+[1.902s] -- Searching for dependencies of gz-sensors8-segmentation_camera
+[1.902s] -- Searching for <gz-sensors8> component [depth_camera]
+[1.903s] -- Looking for gz-sensors8-depth_camera -- found version 8.3.0
+[1.903s] -- Searching for dependencies of gz-sensors8-depth_camera
+[1.903s] -- Looking for gz-sensors8 -- found version 8.3.0
+[1.904s] -- Searching for <gz-sensors8> component [rgbd_camera]
+[1.904s] -- Looking for gz-sensors8-rgbd_camera -- found version 8.3.0
+[1.904s] -- Searching for dependencies of gz-sensors8-rgbd_camera
+[1.905s] -- Looking for gz-sensors8 -- found version 8.3.0
+[1.905s] -- Searching for <gz-sensors8> component [thermal_camera]
+[1.906s] -- Looking for gz-sensors8-thermal_camera -- found version 8.3.0
+[1.906s] -- Searching for dependencies of gz-sensors8-thermal_camera
+[1.906s] -- Looking for gz-sensors8 -- found version 8.3.0
+[1.907s] -- Searching for <gz-sensors8> component [wide_angle_camera]
+[1.908s] -- Looking for gz-sensors8-wide_angle_camera -- found version 8.3.0
+[1.908s] -- Searching for dependencies of gz-sensors8-wide_angle_camera
+[1.909s] -- Looking for gz-rendering8 -- found version 8.3.0
+[1.909s] -- Looking for gz-math7 -- found version 7.7.0
+[1.910s] -- Looking for gz-utils2 -- found version 2.2.1
+[1.931s] -- Looking for gz-plugin2 -- found version 2.0.4
+[1.933s] -- Looking for gz-transport13 -- found version 13.6.0
+[1.935s] -- Looking for gz-msgs10 -- found version 10.4.0
+[2.016s] -- Configuring done (2.0s)
+[2.032s] -- Generating done (0.0s)
+[2.036s] -- Build files have been written to: /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_gazebo
+[2.045s] Invoked command in '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_gazebo' returned '0': AMENT_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:/home/tural/ROS2/install/rover_warehouse:/home/tural/ROS2/install/warehouse_manager:/home/tural/ROS2/install/warehouse_sim:/home/tural/ROS2/install/warehouse_interfaces:/home/tural/ROS2/install/ldlidar_stl_ros2:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib:${LD_LIBRARY_PATH} /usr/bin/cmake /home/tural/motor_driver_sim/ros2_ws/src/robot_arm_gazebo -DCMAKE_INSTALL_PREFIX=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_gazebo
+[2.046s] Invoking command in '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_gazebo': AMENT_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:/home/tural/ROS2/install/rover_warehouse:/home/tural/ROS2/install/warehouse_manager:/home/tural/ROS2/install/warehouse_sim:/home/tural/ROS2/install/warehouse_interfaces:/home/tural/ROS2/install/ldlidar_stl_ros2:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib:${LD_LIBRARY_PATH} /usr/bin/cmake --build /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_gazebo -- -j16 -l16
+[2.143s] [ 21%] Building C object CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/motor_ctrl.c.o
+[2.143s] [ 21%] Building C object CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/axis_dc.c.o
+[2.143s] [ 21%] Building C object CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/host/canif.c.o
+[2.144s] [ 28%] Building C object CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/axis_stepper.c.o
+[2.146s] [ 42%] Building CXX object CMakeFiles/robot_arm_gz_nodes.dir/src/can_nodes_system.cpp.o
+[2.146s] [ 42%] Building C object CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/stepper_ctrl.c.o
+[2.146s] [ 57%] Building C object CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/host/node_hw.c.o
+[2.147s] [ 57%] Building C object CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/axis_param.c.o
+[2.150s] [ 64%] Building C object CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.o
+[2.150s] [ 71%] Building C object CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/can/can_node.c.o
+[5.573s] [ 78%] Linking CXX shared library librobot_arm_gz_nodes.so
+[5.781s] [100%] Built target robot_arm_gz_nodes
+[5.790s] Invoked command in '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_gazebo' returned '0': AMENT_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:/home/tural/ROS2/install/rover_warehouse:/home/tural/ROS2/install/warehouse_manager:/home/tural/ROS2/install/warehouse_sim:/home/tural/ROS2/install/warehouse_interfaces:/home/tural/ROS2/install/ldlidar_stl_ros2:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib:${LD_LIBRARY_PATH} /usr/bin/cmake --build /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_gazebo -- -j16 -l16
+[5.792s] Invoking command in '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_gazebo': AMENT_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:/home/tural/ROS2/install/rover_warehouse:/home/tural/ROS2/install/warehouse_manager:/home/tural/ROS2/install/warehouse_sim:/home/tural/ROS2/install/warehouse_interfaces:/home/tural/ROS2/install/ldlidar_stl_ros2:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib:${LD_LIBRARY_PATH} /usr/bin/cmake --install /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_gazebo
+[5.799s] -- Install configuration: "Release"
+[5.799s] -- Installing: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_gazebo/lib/librobot_arm_gz_nodes.so
+[5.800s] -- Set non-toolchain portion of runtime path of "/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_gazebo/lib/librobot_arm_gz_nodes.so" to ""
+[5.800s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_gazebo/share/robot_arm_gazebo/launch
+[5.800s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_gazebo/share/robot_arm_gazebo/launch/gazebo.launch.py
+[5.800s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_gazebo/share/robot_arm_gazebo/urdf
+[5.800s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_gazebo/share/robot_arm_gazebo/urdf/robot_arm_gz.urdf.xacro
+[5.800s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_gazebo/share/robot_arm_gazebo/worlds
+[5.800s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_gazebo/share/robot_arm_gazebo/worlds/arm.sdf
+[5.800s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_gazebo/share/robot_arm_gazebo/rviz
+[5.800s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_gazebo/share/robot_arm_gazebo/rviz/gazebo.rviz
+[5.800s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_gazebo/share/robot_arm_gazebo/environment/robot_arm_gazebo.dsv
+[5.800s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_gazebo/share/ament_index/resource_index/package_run_dependencies/robot_arm_gazebo
+[5.800s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_gazebo/share/ament_index/resource_index/parent_prefix_path/robot_arm_gazebo
+[5.800s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_gazebo/share/robot_arm_gazebo/environment/ament_prefix_path.sh
+[5.800s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_gazebo/share/robot_arm_gazebo/environment/ament_prefix_path.dsv
+[5.800s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_gazebo/share/robot_arm_gazebo/environment/path.sh
+[5.800s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_gazebo/share/robot_arm_gazebo/environment/path.dsv
+[5.801s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_gazebo/share/robot_arm_gazebo/local_setup.bash
+[5.801s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_gazebo/share/robot_arm_gazebo/local_setup.sh
+[5.801s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_gazebo/share/robot_arm_gazebo/local_setup.zsh
+[5.801s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_gazebo/share/robot_arm_gazebo/local_setup.dsv
+[5.801s] -- Installing: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_gazebo/share/robot_arm_gazebo/package.dsv
+[5.801s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_gazebo/share/ament_index/resource_index/packages/robot_arm_gazebo
+[5.801s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_gazebo/share/robot_arm_gazebo/cmake/robot_arm_gazeboConfig.cmake
+[5.801s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_gazebo/share/robot_arm_gazebo/cmake/robot_arm_gazeboConfig-version.cmake
+[5.801s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_gazebo/share/robot_arm_gazebo/package.xml
+[5.802s] Invoked command in '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_gazebo' returned '0': AMENT_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_bringup:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description:/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can:/home/tural/ROS2/install/rover_warehouse:/home/tural/ROS2/install/warehouse_manager:/home/tural/ROS2/install/warehouse_sim:/home/tural/ROS2/install/warehouse_interfaces:/home/tural/ROS2/install/ldlidar_stl_ros2:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib:${LD_LIBRARY_PATH} /usr/bin/cmake --install /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_gazebo

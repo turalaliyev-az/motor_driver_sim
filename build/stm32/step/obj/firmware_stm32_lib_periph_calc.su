@@ -1,0 +1,4 @@
+firmware/stm32/lib/periph_calc.c:3:6:bxcan_timing	64	static
+firmware/stm32/lib/periph_calc.c:48:10:bxcan_btr	0	static
+firmware/stm32/lib/periph_calc.c:54:10:usart_brr	0	static
+firmware/stm32/lib/periph_calc.c:59:10:adc_jsqr	0	static

@@ -1,0 +1,6 @@
+firmware/stm32/app/node_main.c:31:13:cn_send	0	static
+firmware/stm32/app/node_main.c:59:13:read_param	32	static
+firmware/stm32/app/node_main.c:37:6:node_tick_1ms	32	static
+firmware/stm32/app/node_main.c:49:6:node_brake_release	0	static
+firmware/stm32/app/node_main.c:54:6:node_set_flag	0	static
+firmware/stm32/app/node_main.c:76:5:main	136	static

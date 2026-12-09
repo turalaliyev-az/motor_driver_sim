@@ -37,9 +37,13 @@ typedef enum {
 } sc_feedback_t;
 
 /* motor_ctrl ilə eyni bit mənaları */
-#define SC_FAULT_FOLLOWING   (1u << 2)
-#define SC_FAULT_OUT_ENCODER (1u << 3)
-#define SC_FAULT_CORR_LIMIT  (1u << 4)
+#define SC_FAULT_UNDERVOLTAGE (1u << 1) /* platforma (node_sys) qoyur */
+#define SC_FAULT_FOLLOWING    (1u << 2)
+#define SC_FAULT_OUT_ENCODER  (1u << 3)
+#define SC_FAULT_CORR_LIMIT   (1u << 4)
+#define SC_FAULT_DRIVER       (1u << 5) /* TMC2209 DIAG / DRV_STATUS / UART əlaqəsi */
+#define SC_FAULT_OVERTEMP     (1u << 6)
+#define SC_FAULT_OVERVOLTAGE  (1u << 7)
 
 typedef struct {
     float    f_isr_hz; /* sc_isr() tezliyi                          */
@@ -98,10 +102,16 @@ void sc_default_config(sc_config_t *cfg);
 void sc_init(sc_t *s, const sc_config_t *cfg);
 /* cfg.backlash / bl_learn dəyişəndən sonra boşluq kompensatorunu yenidən qur (söndürülmüş halda). */
 void sc_backlash_setup(sc_t *s);
+/* Söndürülmüş halda cfg dəyişəndən sonra (addım/dövr, mikroaddım, reduksiya, istiqamət ...) nüvəni yenidən qurur.
+ * Xəta bitləri, açıq döngüdə məlum mövqe (sp_pos) və öyrənilmiş b̂ saxlanılır; ustep sıfırlanır
+ * (port söndürülmüş halda öz impuls sayğacını ustep-ə bərabər saxlamalıdır). */
+bool sc_reconfigure(sc_t *s);
 
 void sc_enable(sc_t *s);
 void sc_disable(sc_t *s);
 void sc_clear_faults(sc_t *s);
+/* Xarici xəta (SC_FAULT_DRIVER / OVERTEMP / UNDERVOLTAGE ...): bitləri qoyur və söndürür. */
+void sc_external_fault(sc_t *s, uint32_t bits);
 
 void sc_set_position(sc_t *s, float pos_rad);
 void sc_set_stream(sc_t *s, float pos_rad, float vel_rad_s);

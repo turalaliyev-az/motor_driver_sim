@@ -77,6 +77,24 @@ void sc_init(sc_t *s, const sc_config_t *cfg)
     sc_backlash_setup(s);
 }
 
+bool sc_reconfigure(sc_t *s)
+{
+    if (s->enabled) {
+        return false;
+    }
+    sc_config_t    c     = s->cfg;
+    const uint32_t fault = s->fault;
+    const float    pos   = s->sp_pos;
+    if (s->bl.b0 > 0.0f) {
+        c.backlash = s->bl.b_est;
+    }
+    sc_init(s, &c);
+    s->fault  = fault;
+    s->sp_pos = pos;
+    s->target = pos;
+    return true;
+}
+
 void sc_backlash_setup(sc_t *s)
 {
     bl_init(&s->bl, s->cfg.backlash, s->cfg.bl_learn);
@@ -125,6 +143,13 @@ void sc_disable(sc_t *s)
     s->enabled   = false;
     s->streaming = false;
     s->stopping  = false;
+}
+
+void sc_external_fault(sc_t *s, uint32_t bits)
+{
+    if (bits != 0u) {
+        sc_fault(s, bits);
+    }
 }
 
 void sc_clear_faults(sc_t *s)

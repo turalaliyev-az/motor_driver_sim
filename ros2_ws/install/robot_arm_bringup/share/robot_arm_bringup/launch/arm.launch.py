@@ -28,11 +28,13 @@ def setup(context):
 
     desc_share = get_package_share_directory("robot_arm_description")
     share = get_package_share_directory("robot_arm_bringup")
+    camera_arm = arg("camera_arm")
     mc = (
         MoveItConfigsBuilder("robot_arm", package_name="robot_arm_bringup")
         .robot_description(
             file_path=os.path.join(desc_share, "urdf", "robot_arm.urdf.xacro"),
-            mappings={"can_interface": can_if, "use_mock": use_mock, "gripper": str(gripper).lower()},
+            mappings={"can_interface": can_if, "use_mock": use_mock, "gripper": str(gripper).lower(),
+                      "camera_arm": camera_arm},
         )
         .robot_description_semantic(file_path="config/robot_arm.srdf")
         .robot_description_kinematics(file_path="config/kinematics.yaml")
@@ -87,6 +89,8 @@ def generate_launch_description():
                               description="emulyatorda hər node-un atdığı çərçivə payı (stress testi)"),
         DeclareLaunchArgument("gripper", default_value="true",
                               description="tutucu: CAN node 7 (step motor + vint)"),
+        DeclareLaunchArgument("camera_arm", default_value="true",
+                              description="qol üzərində dərinlik kamerası (eye-in-hand, URDF-ə daxil edilir)"),
         DeclareLaunchArgument("moveit", default_value="true"),
         DeclareLaunchArgument("rviz", default_value="true"),
         OpaqueFunction(function=setup),

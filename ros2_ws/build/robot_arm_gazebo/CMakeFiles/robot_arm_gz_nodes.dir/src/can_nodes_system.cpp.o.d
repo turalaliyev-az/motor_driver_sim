@@ -593,6 +593,10 @@ CMakeFiles/robot_arm_gz_nodes.dir/src/can_nodes_system.cpp.o: \
  /home/tural/motor_driver_sim/firmware/can/canproto.h \
  /home/tural/motor_driver_sim/firmware/motor_ctrl.h \
  /home/tural/motor_driver_sim/firmware/backlash.h \
+ /home/tural/motor_driver_sim/firmware/mc_ident.h \
+ /home/tural/motor_driver_sim/firmware/node_sys.h \
+ /home/tural/motor_driver_sim/firmware/param_store.h \
+ /home/tural/motor_driver_sim/firmware/param_store.h \
  /home/tural/motor_driver_sim/sim/plant.h \
  /home/tural/motor_driver_sim/firmware/stepper_ctrl.h \
  /home/tural/motor_driver_sim/sim/stepper_plant.h

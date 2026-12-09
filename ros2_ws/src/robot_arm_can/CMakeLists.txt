@@ -45,13 +45,20 @@ pluginlib_export_plugin_description_file(hardware_interface robot_arm_can.xml)
 
 # --- PC alətləri (ROS-suz C) ---
 set(FW_NODE_SRC
-  ${FW}/motor_ctrl.c ${FW}/stepper_ctrl.c ${FW}/backlash.c ${FW}/axis_dc.c ${FW}/axis_stepper.c
+  ${FW}/motor_ctrl.c ${FW}/mc_ident.c ${FW}/stepper_ctrl.c ${FW}/backlash.c ${FW}/axis_dc.c ${FW}/axis_stepper.c ${FW}/axis_param.c
+  ${FW}/node_sys.c ${FW}/param_store.c
   ${FW}/can/canproto.c ${FW}/can/can_node.c ${FW}/can/can_master.c)
 add_executable(node_emu ${HOST}/node_emu.c ${HOST}/node_hw.c ${HOST}/canif.c ${FW_NODE_SRC} ${SIM}/plant.c
   ${SIM}/stepper_plant.c)
 target_include_directories(node_emu PRIVATE ${FW} ${FW}/can ${HOST} ${SIM})
 target_compile_options(node_emu PRIVATE -O2)
 target_link_libraries(node_emu m)
+
+# node_tool: real lövhələrin quraşdırılması / diaqnostikası (ros2 run robot_arm_can node_tool -i can0 scan)
+add_executable(node_tool ${HOST}/node_tool.c ${HOST}/canif.c ${FW_NODE_SRC})
+target_include_directories(node_tool PRIVATE ${FW} ${FW}/can ${HOST})
+target_compile_options(node_tool PRIVATE -O2)
+target_link_libraries(node_tool m)
 
 # master_demo -c: Kartezian rejim (Lie qrupları ilə kinematika, firmware/kin)
 set(FW_KIN_SRC ${FW}/kin/lie.c ${FW}/kin/kin.c ${FW}/kin/cart.c ${FW}/kin/arm_model.c)
@@ -71,7 +78,7 @@ install(TARGETS robot_arm_can
   ARCHIVE DESTINATION lib
   LIBRARY DESTINATION lib
   RUNTIME DESTINATION bin)
-install(TARGETS node_emu master_demo can_monitor DESTINATION lib/${PROJECT_NAME})
+install(TARGETS node_emu node_tool master_demo can_monitor DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY include/ DESTINATION include)
 
 ament_export_include_directories(include)

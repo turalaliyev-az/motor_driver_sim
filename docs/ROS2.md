@@ -18,7 +18,7 @@ MoveIt 2 ──► JointTrajectoryController (500 Hz) ──► CanArmSystem (ro
 | Paket | Nə edir |
 |---|---|
 | `robot_arm_description` | URDF: ölçülər və bucaq qaydası brauzer görüntüləyicisi ilə eynidir. ros2_control bloku da buradadır. |
-| `robot_arm_can` | `CanArmSystem` plagini, `node_emu` (6 virtual node) və `master_demo` (ROS-suz master). Firmware kodu kopyalanmır, layihənin `firmware/` qovluğundan yığılır. |
+| `robot_arm_can` | `CanArmSystem` plagini, `node_emu` (6 virtual node), `master_demo` (ROS-suz master) və `node_tool` (lövhələrin quraşdırılması / diaqnostikası, [EMBEDDED.md](EMBEDDED.md#node_tool-servis-aləti)). Firmware kodu kopyalanmır, layihənin `firmware/` qovluğundan yığılır. |
 | `robot_arm_bringup` | Kontrollerlər, MoveIt konfiqurasiyası, launch faylları, `demo_moves.py`. |
 | `robot_arm_manipulation` | Lie qrupları ilə kinematika, dərinlik kamerası simulyatoru, qavrayış, pick-and-place. Ətraflı: [MANIPULATION.md](MANIPULATION.md). |
 | `robot_arm_gazebo` | Rəqəmsal əkiz: Gazebo Harmonic plagini (`CanNodes`) hər oynağa firmware + motor + reduktor qoşur, qol CAN-dan idarə olunur. RViz monitoru: həqiqi, komanda və ölçülən qol üst-üstə. |

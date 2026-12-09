@@ -1,0 +1,30 @@
+graph: { title: "firmware/backlash.c"
+node: { title: "firmware/backlash.c:keep_threshold" label: "keep_threshold\nfirmware/backlash.c:65:14\n24 bytes (static)" }
+node: { title: "fmaxf" label: "fmaxf\n/usr/include/newlib/math.h:413:14" shape : ellipse }
+edge: { sourcename: "firmware/backlash.c:keep_threshold" targetname: "fmaxf" label: "firmware/backlash.c:74:16" }
+edge: { sourcename: "firmware/backlash.c:keep_threshold" targetname: "fmaxf" label: "firmware/backlash.c:76:14" }
+node: { title: "fminf" label: "fminf\n/usr/include/newlib/math.h:414:14" shape : ellipse }
+edge: { sourcename: "firmware/backlash.c:keep_threshold" targetname: "fminf" label: "firmware/backlash.c:78:12" }
+node: { title: "bl_init" label: "bl_init\nfirmware/backlash.c:9:6\n16 bytes (static)" }
+node: { title: "memset" label: "__builtin_memset\n<built-in>" shape : ellipse }
+edge: { sourcename: "bl_init" targetname: "memset" }
+node: { title: "bl_set_load" label: "bl_set_load\nfirmware/backlash.c:27:6\n0 bytes (static)" }
+node: { title: "bl_reset" label: "bl_reset\nfirmware/backlash.c:38:6\n0 bytes (static)" }
+node: { title: "bl_step" label: "bl_step\nfirmware/backlash.c:257:7\n88 bytes (static)" }
+edge: { sourcename: "bl_step" targetname: "fminf" label: "firmware/backlash.c:265:39" }
+edge: { sourcename: "bl_step" targetname: "fminf" label: "firmware/backlash.c:275:53" }
+edge: { sourcename: "bl_step" targetname: "fmaxf" label: "firmware/backlash.c:296:18" }
+edge: { sourcename: "bl_step" targetname: "fminf" label: "firmware/backlash.c:298:18" }
+edge: { sourcename: "bl_step" targetname: "fmaxf" label: "firmware/backlash.c:109:25" }
+edge: { sourcename: "bl_step" targetname: "fminf" label: "firmware/backlash.c:125:48" }
+edge: { sourcename: "bl_step" targetname: "fmaxf" label: "firmware/backlash.c:134:20" }
+edge: { sourcename: "bl_step" targetname: "fminf" label: "firmware/backlash.c:134:20" }
+edge: { sourcename: "bl_step" targetname: "fmaxf" label: "firmware/backlash.c:144:20" }
+edge: { sourcename: "bl_step" targetname: "fminf" label: "firmware/backlash.c:144:20" }
+edge: { sourcename: "bl_step" targetname: "firmware/backlash.c:keep_threshold" label: "firmware/backlash.c:83:24" }
+edge: { sourcename: "bl_step" targetname: "firmware/backlash.c:keep_threshold" label: "firmware/backlash.c:186:63" }
+edge: { sourcename: "bl_step" targetname: "fminf" label: "firmware/backlash.c:188:59" }
+edge: { sourcename: "bl_step" targetname: "fminf" label: "firmware/backlash.c:240:52" }
+edge: { sourcename: "bl_step" targetname: "fminf" label: "firmware/backlash.c:329:16" }
+edge: { sourcename: "bl_step" targetname: "fminf" label: "firmware/backlash.c:332:42" }
+}

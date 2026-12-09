@@ -1,0 +1,8 @@
+firmware/param_store.c:25:17:rec_crc	24	static
+firmware/param_store.c:114:13:write_at	80	static
+firmware/param_store.c:51:17:scan	64	static
+firmware/param_store.c:13:10:ps_crc32	4	static
+firmware/param_store.c:88:6:ps_open	8	static
+firmware/param_store.c:104:17:ps_data	4	static
+firmware/param_store.c:143:6:ps_save	48	static
+firmware/param_store.c:174:6:ps_prepare_spare	32	static

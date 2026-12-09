@@ -8,6 +8,12 @@
  *                             nhw_phys_step_ext() reduktor momentini qaytarır, plugin onu oynağa tətbiq edir.
  *
  * Vaxt: fizika addımı NHW_DT (10 µs), firmware ISR hər 5 addımda (20 kHz), mövqe döngüsü və CAN 1 kHz.
+ *
+ * Firmware qatları STM32 lövhəsindəki ilə eynidir (firmware/stm32/app/node_main.c):
+ *   can_node  →  node_sys (tormoz ardıcıllığı, platforma qorumaları/parametrləri, SAVE/REBOOT)  →  axis_*
+ * Parametrlər RAM-dakı "flash"-a (iki sektor, firmware/param_store.c) yazılır; node_emu onu fayla da yaza
+ * bilər (-s), onda SAVE edilmiş parametrlər prosesin yenidən başlamasından sonra da qalır. REBOOT komandası
+ * firmware-i sıfırdan qurur (flash qalır, fiziki vəziyyət — motorun mövqeyi — qalır), STM32-dəki kimi.
  */
 #ifndef NODE_HW_H
 #define NODE_HW_H
@@ -18,6 +24,8 @@
 #include "can_node.h"
 #include "canproto.h"
 #include "motor_ctrl.h"
+#include "node_sys.h"
+#include "param_store.h"
 #include "plant.h"
 #include "stepper_ctrl.h"
 #include "stepper_plant.h"
@@ -29,6 +37,8 @@ extern "C" {
 #define NHW_DT       1e-5 /* fizika addımı, s          */
 #define NHW_ISR_DIV  5u   /* ISR = hər 5 addım: 20 kHz */
 #define NHW_RXQ      128u
+#define NHW_FLASH_W  1024u /* bir "flash" sektoru, söz (STM32-də 4096: burada sektor keçidi tez-tez yoxlanılır) */
+#define NHW_VBUS_STEP 24.0 /* step lövhəsinin qida gərginliyi, V (stepper_plant Vbus modelləşdirmir) */
 
 typedef enum { NHW_DC = 0, NHW_STEP = 1, NHW_GRIP = 2 } nhw_kind_t;
 
@@ -59,7 +69,30 @@ typedef struct {
     cp_frame_t      rx[NHW_RXQ];
     unsigned        rx_h, rx_t;
     unsigned long   n_rx_ovf;
-    bool            brake;     /* DC: motor valında tormoz, sürücü söndürüləndə tutur (Gazebo: qravitasiya) */
+    bool            brake;     /* DC: motor valında tormoz (Gazebo: qravitasiya). node_sys idarə edir:
+                                  ENABLE → tormoz açılır → 30 ms sonra ACK; DISABLE → motor saxlayır,
+                                  tormoz bağlanır → 50 ms sonra söndürülür. nhw_init/nhw_reconfigure-dən
+                                  əvvəl qoyulmalıdır (açılışda oxunur). */
+
+    /* firmware-in sistem qatı və onun "flash"-ı */
+    nsys_t          ns;
+    ps_t            ps;
+    ps_flash_t      fl;
+    uint32_t        flash[2][NHW_FLASH_W];
+    bool            flash_dirty; /* SAVE / silmə oldu: node_emu fayla yazsın, sonra false etsin */
+    unsigned        n_boot;
+
+    /* aparatın ölçmələri (testlər xəta inyeksiyası üçün dəyişə bilər) */
+    double          temp_c;    /* lövhənin temperaturu, °C (default 25)        */
+    bool            drv_fault; /* gate driver nFAULT / TMC DIAG                */
+    double          vbus_step; /* step lövhəsinin Vbus-u (DC: n->pl.Vbus)       */
+
+    /* açılış üçün (REBOOT firmware-i yenidən qurur) */
+    int             idx, fb;
+    float           i_max;
+    bool            bl_comp;
+    nhw_send_fn     send;
+    void           *user;
 } nhw_t;
 
 /* idx: 0-dan (node id = idx + 1). bl_comp: reduktor boşluğunun kompensasiyası (firmware/backlash.c).
@@ -68,8 +101,12 @@ typedef struct {
 void nhw_init(nhw_t *n, int idx, const nhw_def_t *d, bool bl_comp, nhw_send_fn send, void *user);
 /* Bus-dan gələn çərçivə: növbəyə (firmware onu növbəti 1 ms-lik addımda oxuyur). false = növbə dolub. */
 bool nhw_rx_push(nhw_t *n, const cp_frame_t *f);
-/* n->pl / n->sp və cfg_* dəyişəndən sonra firmware-i yenidən qur (enable-dan əvvəl). */
+/* n->pl / n->sp / n->brake dəyişəndən sonra firmware-i yenidən qur (enable-dan əvvəl). Bu, MCU-nun yenidən
+ * açılması kimidir: default konfiqurasiya plant-dan, sonra flash-da saxlanılan parametrlər üstünə yazılır. */
 void nhw_reconfigure(nhw_t *n, float i_max, bool bl_comp);
+/* MCU reset: firmware sıfırdan (flash və fiziki vəziyyət qalır). cause: CP_RST_* (RESET_CAUSE parametri). */
+void nhw_reboot(nhw_t *n, uint32_t cause);
+uint8_t nhw_node_id(const nhw_t *n); /* hazırda istifadə olunan CAN node ID-si (flash-dakı NODE_ID) */
 
 /* Bir fizika addımı (NHW_DT), lazım olanda firmware ISR-i də. Yük modeldədir. */
 void   nhw_phys_step(nhw_t *n);

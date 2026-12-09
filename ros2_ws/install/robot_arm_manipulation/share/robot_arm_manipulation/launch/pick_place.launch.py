@@ -1,10 +1,16 @@
-"""Dərinlik kamerası ilə pick-and-place: robot (CAN node-ları) + səhnə simulyatoru + planlaşdırıcı + RViz.
+"""Dərinlik kameraları ilə pick-and-place: robot (CAN node-ları) + səhnə simulyatoru + planlaşdırıcı + RViz.
 
   ros2 launch robot_arm_manipulation pick_place.launch.py                  # RViz ilə, bir dəfə
   ros2 launch robot_arm_manipulation pick_place.launch.py loop:=true       # dayanmadan təkrar (baxmaq üçün)
   ros2 launch robot_arm_manipulation pick_place.launch.py interp:=decoupled   # R³×SO(3) keçid
-  ros2 launch robot_arm_manipulation pick_place.launch.py auto_start:=false   # yalnız səhnə və kamera
+  ros2 launch robot_arm_manipulation pick_place.launch.py auto_start:=false   # yalnız səhnə və kameralar
   ros2 launch robot_arm_manipulation pick_place.launch.py drop:=0.01          # CAN stress testi ilə
+  ros2 launch robot_arm_manipulation pick_place.launch.py scene:=hard         # çətin səhnə (maneələr + kənar)
+  ros2 launch robot_arm_manipulation pick_place.launch.py camera:=fixed       # qol kamerasını söndür
+
+İki kamera: sabit (eye-to-hand, dayaqda) və qol üzərində (eye-in-hand, biləkdə). Qol kamerası ilə
+planlaşdırıcı çətin yerə yaxınlaşıb baxır, tutmanı yoxlayır; scene:=hard-da sabit kameranın görmədiyi
+əşyanı axtarış süpürgəsi ilə tapır.
 
 ROS domain: bu launch-dakı bütün node-lar default olaraq ROS_DOMAIN_ID=77-də işləyir. Səbəb: eyni maşında
 başqa robot (məs. rover) domain 0-da öz /robot_description, /tf (onda da base_link var) və /joint_states
@@ -34,9 +40,35 @@ def domain(context):
             LogInfo(msg=f"ROS_DOMAIN_ID={d}: başqa terminaldan baxmaq üçün  export ROS_DOMAIN_ID={d}")]
 
 
-def generate_launch_description():
+def setup(context):
+    cfg = lambda n: LaunchConfiguration(n).perform(context)  # noqa: E731
     share = get_package_share_directory("robot_arm_manipulation")
     bringup = get_package_share_directory("robot_arm_bringup")
+    scene = cfg("scene")
+    camera = cfg("camera")
+    scene_file = os.path.join(share, "config", "scene_hard.yaml" if scene == "hard" else "scene.yaml")
+    camera_arm = "true" if camera == "both" else "false"
+    return [
+        # scoped: daxil edilən faylın arqumentləri (rviz:=false və s.) bu fayla sızmasın
+        GroupAction(scoped=True, actions=[
+            IncludeLaunchDescription(
+                PythonLaunchDescriptionSource(os.path.join(bringup, "launch", "arm.launch.py")),
+                launch_arguments={"can_interface": cfg("can_interface"), "drop": cfg("drop"),
+                                  "gripper": "true", "moveit": "false", "rviz": "false",
+                                  "camera_arm": camera_arm}.items()),
+        ]),
+        Node(package="robot_arm_manipulation", executable="world_sim", output="screen",
+             parameters=[{"scene_file": scene_file, "camera_arm": camera_arm == "true"}]),
+        Node(package="robot_arm_manipulation", executable="pick_place", output="screen",
+             parameters=[{"auto_start": cfg("auto_start") == "true", "interp": cfg("interp"),
+                          "loop": cfg("loop") == "true", "verify": cfg("verify") == "true",
+                          "search_sweep": scene == "hard"}]),
+        Node(package="rviz2", executable="rviz2", output="log", condition=IfCondition(cfg("rviz")),
+             arguments=["-d", os.path.join(share, "rviz", "pick_place.rviz")]),
+    ]
+
+
+def generate_launch_description():
     L = LaunchConfiguration
     return LaunchDescription([
         DeclareLaunchArgument("domain_id", default_value="77",
@@ -47,17 +79,11 @@ def generate_launch_description():
         DeclareLaunchArgument("auto_start", default_value="true"),
         DeclareLaunchArgument("loop", default_value="false", description="bitəndə səhnəni bərpa et, təkrarla"),
         DeclareLaunchArgument("interp", default_value="screw", description="screw | decoupled"),
+        DeclareLaunchArgument("scene", default_value="normal",
+                              description="normal (scene.yaml) | hard (scene_hard.yaml: maneələr, kənar)"),
+        DeclareLaunchArgument("camera", default_value="both",
+                              description="both: sabit + qol kamerası | fixed: yalnız sabit"),
+        DeclareLaunchArgument("verify", default_value="true", description="qol kamerası ilə tutma yoxlaması"),
         OpaqueFunction(function=domain),
-        # scoped: daxil edilən faylın arqumentləri (rviz:=false və s.) bu fayla sızmasın
-        GroupAction(scoped=True, actions=[
-            IncludeLaunchDescription(
-                PythonLaunchDescriptionSource(os.path.join(bringup, "launch", "arm.launch.py")),
-                launch_arguments={"can_interface": L("can_interface"), "drop": L("drop"), "gripper": "true",
-                                  "moveit": "false", "rviz": "false"}.items()),
-        ]),
-        Node(package="robot_arm_manipulation", executable="world_sim", output="screen"),
-        Node(package="robot_arm_manipulation", executable="pick_place", output="screen",
-             parameters=[{"auto_start": L("auto_start"), "interp": L("interp"), "loop": L("loop")}]),
-        Node(package="rviz2", executable="rviz2", output="log", condition=IfCondition(L("rviz")),
-             arguments=["-d", os.path.join(share, "rviz", "pick_place.rviz")]),
+        OpaqueFunction(function=setup),
     ])

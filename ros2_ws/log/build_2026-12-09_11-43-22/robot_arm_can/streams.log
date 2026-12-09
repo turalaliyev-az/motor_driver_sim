@@ -1,0 +1,96 @@
+[0.011s] Invoking command in '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/tural/motor_driver_sim/ros2_ws/src/robot_arm_can -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can
+[0.020s] -- Found ament_cmake: 2.5.7 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.203s] -- Found hardware_interface: 4.50.0 (/opt/ros/jazzy/share/hardware_interface/cmake)
+[0.229s] -- Found rosidl_generator_c: 4.6.10 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+[0.236s] -- Found rosidl_generator_cpp: 4.6.10 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+[0.244s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.254s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.422s] -- Found rmw_implementation_cmake: 7.3.4 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+[0.423s] -- Found rmw_fastrtps_cpp: 8.4.5 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+[0.482s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[0.601s] -- Found visualization_msgs: 5.3.8 (/opt/ros/jazzy/share/visualization_msgs/cmake)
+[0.699s] -- Configuring done (0.7s)
+[0.724s] -- Generating done (0.0s)
+[0.730s] -- Build files have been written to: /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can
+[0.740s] Invoked command in '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/tural/motor_driver_sim/ros2_ws/src/robot_arm_can -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can
+[0.741s] Invoking command in '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can -- -j16 -l16
+[0.827s] [  9%] Building C object CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/host/canif.c.o
+[0.827s] [  9%] Building C object CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.o
+[0.828s] [  9%] Building C object CMakeFiles/node_tool.dir/home/tural/motor_driver_sim/host/node_tool.c.o
+[0.828s] [  9%] Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/node_emu.c.o
+[0.828s] [  9%] Building C object CMakeFiles/node_tool.dir/home/tural/motor_driver_sim/host/canif.c.o
+[0.828s] [ 10%] Building C object CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/firmware/can/can_master.c.o
+[0.828s] [ 12%] Building C object CMakeFiles/node_tool.dir/home/tural/motor_driver_sim/firmware/axis_dc.c.o
+[0.831s] [ 16%] Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/canif.c.o
+[0.831s] [ 16%] Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/node_hw.c.o
+[0.831s] [ 18%] Building C object CMakeFiles/node_tool.dir/home/tural/motor_driver_sim/firmware/motor_ctrl.c.o
+[0.831s] [ 20%] Building C object CMakeFiles/node_tool.dir/home/tural/motor_driver_sim/firmware/mc_ident.c.o
+[0.833s] [ 21%] Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/motor_ctrl.c.o
+[0.833s] [ 23%] Building C object CMakeFiles/master_demo.dir/home/tural/motor_driver_sim/host/master_demo.c.o
+[0.837s] [ 25%] Building C object CMakeFiles/node_tool.dir/home/tural/motor_driver_sim/firmware/axis_stepper.c.o
+[0.839s] [ 27%] Building CXX object CMakeFiles/robot_arm_can.dir/src/can_arm_system.cpp.o
+[0.847s] [ 29%] Building CXX object CMakeFiles/can_monitor.dir/src/can_monitor.cpp.o
+[0.912s] [ 30%] Building C object CMakeFiles/node_tool.dir/home/tural/motor_driver_sim/firmware/axis_param.c.o
+[0.945s] [ 32%] Building C object CMakeFiles/robot_arm_can.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.o
+[0.950s] [ 36%] Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_dc.c.o
+[0.951s] [ 36%] Building C object CMakeFiles/can_monitor.dir/home/tural/motor_driver_sim/host/canif.c.o
+[0.955s] [ 38%] Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/mc_ident.c.o
+[0.958s] [ 40%] Building C object CMakeFiles/robot_arm_can.dir/home/tural/motor_driver_sim/firmware/can/can_master.c.o
+[0.972s] [ 43%] Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_stepper.c.o
+[0.972s] [ 43%] Building C object CMakeFiles/node_tool.dir/home/tural/motor_driver_sim/firmware/node_sys.c.o
+[0.991s] [ 45%] Building C object CMakeFiles/node_tool.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.o
+[1.013s] [ 47%] Building C object CMakeFiles/can_monitor.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.o
+[1.014s] [ 49%] Building C object CMakeFiles/robot_arm_can.dir/home/tural/motor_driver_sim/host/canif.c.o
+[1.021s] [ 50%] Building C object CMakeFiles/node_tool.dir/home/tural/motor_driver_sim/firmware/can/can_node.c.o
+[1.053s] [ 52%] Building C object CMakeFiles/node_tool.dir/home/tural/motor_driver_sim/firmware/can/can_master.c.o
+[1.054s] [ 54%] Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_param.c.o
+[1.063s] [ 56%] Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/node_sys.c.o
+[1.094s] [ 58%] Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.o
+[1.103s] [ 60%] Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_node.c.o
+[1.113s] [ 61%] Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_master.c.o
+[1.250s] [ 63%] Linking C executable master_demo
+[1.291s] [ 70%] Built target master_demo
+[1.342s] [ 72%] Linking C executable node_tool
+[1.345s] [ 74%] Linking C executable node_emu
+[1.386s] [ 87%] Built target node_tool
+[1.386s] [ 89%] Built target node_emu
+[5.065s] [ 90%] Linking CXX shared library librobot_arm_can.so
+[5.197s] [ 90%] Built target robot_arm_can
+[11.092s] [ 92%] Linking CXX executable can_monitor
+[11.229s] [100%] Built target can_monitor
+[11.237s] Invoked command in '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can -- -j16 -l16
+[11.238s] Invoking command in '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can
+[11.246s] -- Install configuration: "Release"
+[11.246s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/robot_arm_can.xml
+[11.246s] -- Installing: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib/librobot_arm_can.so
+[11.247s] -- Set non-toolchain portion of runtime path of "/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib/librobot_arm_can.so" to ""
+[11.247s] -- Installing: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib/robot_arm_can/node_emu
+[11.247s] -- Installing: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib/robot_arm_can/node_tool
+[11.247s] -- Installing: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib/robot_arm_can/master_demo
+[11.247s] -- Installing: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib/robot_arm_can/can_monitor
+[11.248s] -- Set non-toolchain portion of runtime path of "/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/lib/robot_arm_can/can_monitor" to ""
+[11.248s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/include
+[11.248s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/include/robot_arm_can
+[11.248s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/include/robot_arm_can/can_arm_system.hpp
+[11.248s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/environment/library_path.sh
+[11.248s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/environment/library_path.dsv
+[11.248s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/ament_index/resource_index/package_run_dependencies/robot_arm_can
+[11.248s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/ament_index/resource_index/parent_prefix_path/robot_arm_can
+[11.248s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/environment/ament_prefix_path.sh
+[11.248s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/environment/ament_prefix_path.dsv
+[11.248s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/environment/path.sh
+[11.248s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/environment/path.dsv
+[11.249s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/local_setup.bash
+[11.249s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/local_setup.sh
+[11.249s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/local_setup.zsh
+[11.249s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/local_setup.dsv
+[11.249s] -- Installing: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/package.dsv
+[11.249s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/ament_index/resource_index/packages/robot_arm_can
+[11.249s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/ament_index/resource_index/hardware_interface__pluginlib__plugin/robot_arm_can
+[11.249s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/cmake/ament_cmake_export_include_directories-extras.cmake
+[11.249s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/cmake/ament_cmake_export_libraries-extras.cmake
+[11.249s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/cmake/ament_cmake_export_dependencies-extras.cmake
+[11.249s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/cmake/robot_arm_canConfig.cmake
+[11.249s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/cmake/robot_arm_canConfig-version.cmake
+[11.249s] -- Up-to-date: /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_can/share/robot_arm_can/package.xml
+[11.249s] Invoked command in '/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/tural/ROS2/install/rover_web:/home/tural/ROS2/install/rover_bringup:/home/tural/ROS2/install/rover_perception:/home/tural/ROS2/install/motor_bridge:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can

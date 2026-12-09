@@ -1,0 +1,5 @@
+graph: { title: "firmware/stm32/lib/ntc.c"
+node: { title: "ntc_temp" label: "ntc_temp\nfirmware/stm32/lib/ntc.c:5:6\n24 bytes (static)" }
+node: { title: "logf" label: "logf\n/usr/include/newlib/math.h:392:14" shape : ellipse }
+edge: { sourcename: "ntc_temp" targetname: "logf" label: "firmware/stm32/lib/ntc.c:13:35" }
+}

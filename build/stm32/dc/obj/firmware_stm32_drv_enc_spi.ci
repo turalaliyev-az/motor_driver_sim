@@ -1,0 +1,14 @@
+graph: { title: "firmware/stm32/drv/enc_spi.c"
+node: { title: "enc_init" label: "enc_init\nfirmware/stm32/drv/enc_spi.c:12:6\n4 bytes (static)" }
+node: { title: "as5047_init" label: "as5047_init\nfirmware/stm32/lib/as5047.h:55:10" shape : ellipse }
+edge: { sourcename: "enc_init" targetname: "as5047_init" label: "firmware/stm32/drv/enc_spi.c:26:5" }
+node: { title: "enc_read" label: "enc_read\nfirmware/stm32/drv/enc_spi.c:47:6\n64 bytes (static)" }
+node: { title: "as5047_frames" label: "as5047_frames\nfirmware/stm32/lib/as5047.h:57:10" shape : ellipse }
+edge: { sourcename: "enc_read" targetname: "as5047_frames" label: "firmware/stm32/drv/enc_spi.c:50:25" }
+node: { title: "sys_delay_cycles" label: "sys_delay_cycles\nfirmware/stm32/sys/sys.h:38:6" shape : ellipse }
+edge: { sourcename: "enc_read" targetname: "sys_delay_cycles" label: "firmware/stm32/drv/enc_spi.c:32:5" }
+edge: { sourcename: "enc_read" targetname: "sys_delay_cycles" label: "firmware/stm32/drv/enc_spi.c:43:5" }
+node: { title: "as5047_result" label: "as5047_result\nfirmware/stm32/lib/as5047.h:59:10" shape : ellipse }
+edge: { sourcename: "enc_read" targetname: "as5047_result" label: "firmware/stm32/drv/enc_spi.c:55:12" }
+node: { title: "enc_state" label: "enc_state\nfirmware/stm32/drv/enc_spi.c:58:17\n0 bytes (static)" }
+}

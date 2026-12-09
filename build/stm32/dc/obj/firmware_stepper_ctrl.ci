@@ -1,0 +1,37 @@
+graph: { title: "firmware/stepper_ctrl.c"
+node: { title: "sc_default_config" label: "sc_default_config\nfirmware/stepper_ctrl.c:39:6\n16 bytes (static)" }
+node: { title: "memset" label: "__builtin_memset\n<built-in>" shape : ellipse }
+edge: { sourcename: "sc_default_config" targetname: "memset" }
+node: { title: "sc_init" label: "sc_init\nfirmware/stepper_ctrl.c:65:6\n16 bytes (static)" }
+edge: { sourcename: "sc_init" targetname: "memset" }
+node: { title: "memcpy" label: "__builtin_memcpy\n<built-in>" shape : ellipse }
+edge: { sourcename: "sc_init" targetname: "memcpy" }
+node: { title: "bl_init" label: "bl_init\nfirmware/backlash.h:139:6" shape : ellipse }
+edge: { sourcename: "sc_init" targetname: "bl_init" label: "firmware/stepper_ctrl.c:100:5" }
+node: { title: "fmaxf" label: "fmaxf\n/usr/include/newlib/math.h:413:14" shape : ellipse }
+edge: { sourcename: "sc_init" targetname: "fmaxf" label: "firmware/stepper_ctrl.c:102:23" }
+node: { title: "sc_reconfigure" label: "sc_reconfigure\nfirmware/stepper_ctrl.c:80:6\n104 bytes (static)" }
+edge: { sourcename: "sc_reconfigure" targetname: "memcpy" }
+edge: { sourcename: "sc_reconfigure" targetname: "sc_init" label: "firmware/stepper_ctrl.c:91:5" }
+node: { title: "sc_backlash_setup" label: "sc_backlash_setup\nfirmware/stepper_ctrl.c:98:6\n8 bytes (static)" }
+edge: { sourcename: "sc_backlash_setup" targetname: "bl_init" label: "firmware/stepper_ctrl.c:100:5" }
+edge: { sourcename: "sc_backlash_setup" targetname: "fmaxf" label: "firmware/stepper_ctrl.c:102:23" }
+node: { title: "sc_get_position" label: "sc_get_position\nfirmware/stepper_ctrl.c:105:7\n0 bytes (static)" }
+node: { title: "sc_is_moving" label: "sc_is_moving\nfirmware/stepper_ctrl.c:113:6\n0 bytes (static)" }
+node: { title: "sc_enable" label: "sc_enable\nfirmware/stepper_ctrl.c:118:6\n8 bytes (static)" }
+node: { title: "bl_reset" label: "bl_reset\nfirmware/backlash.h:145:6" shape : ellipse }
+edge: { sourcename: "sc_enable" targetname: "bl_reset" label: "firmware/stepper_ctrl.c:135:5" }
+node: { title: "sc_disable" label: "sc_disable\nfirmware/stepper_ctrl.c:141:6\n0 bytes (static)" }
+node: { title: "sc_external_fault" label: "sc_external_fault\nfirmware/stepper_ctrl.c:148:6\n0 bytes (static)" }
+node: { title: "sc_clear_faults" label: "sc_clear_faults\nfirmware/stepper_ctrl.c:155:6\n0 bytes (static)" }
+node: { title: "sc_set_position" label: "sc_set_position\nfirmware/stepper_ctrl.c:162:6\n0 bytes (static)" }
+node: { title: "sc_set_stream" label: "sc_set_stream\nfirmware/stepper_ctrl.c:169:6\n0 bytes (static)" }
+node: { title: "sc_quick_stop" label: "sc_quick_stop\nfirmware/stepper_ctrl.c:178:6\n0 bytes (static)" }
+node: { title: "sc_pos_tick_next" label: "sc_pos_tick_next\nfirmware/stepper_ctrl.c:185:6\n0 bytes (static)" }
+node: { title: "sc_output_encoder_update" label: "sc_output_encoder_update\nfirmware/stepper_ctrl.c:190:6\n12 bytes (static)" }
+node: { title: "sc_isr" label: "sc_isr\nfirmware/stepper_ctrl.c:252:9\n24 bytes (static)" }
+node: { title: "bl_step" label: "bl_step\nfirmware/backlash.h:150:7" shape : ellipse }
+edge: { sourcename: "sc_isr" targetname: "bl_step" label: "firmware/stepper_ctrl.c:248:15" }
+node: { title: "lroundf" label: "lroundf\n/usr/include/newlib/math.h:408:17" shape : ellipse }
+edge: { sourcename: "sc_isr" targetname: "lroundf" label: "firmware/stepper_ctrl.c:270:38" }
+}

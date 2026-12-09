@@ -120,6 +120,10 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/node_emu.c.o: \
  /home/tural/motor_driver_sim/firmware/can/canproto.h \
  /home/tural/motor_driver_sim/firmware/motor_ctrl.h \
  /home/tural/motor_driver_sim/firmware/backlash.h \
+ /home/tural/motor_driver_sim/firmware/mc_ident.h \
+ /home/tural/motor_driver_sim/firmware/node_sys.h \
+ /home/tural/motor_driver_sim/firmware/param_store.h \
+ /home/tural/motor_driver_sim/firmware/param_store.h \
  /home/tural/motor_driver_sim/sim/plant.h \
  /home/tural/motor_driver_sim/firmware/stepper_ctrl.h \
  /home/tural/motor_driver_sim/sim/stepper_plant.h

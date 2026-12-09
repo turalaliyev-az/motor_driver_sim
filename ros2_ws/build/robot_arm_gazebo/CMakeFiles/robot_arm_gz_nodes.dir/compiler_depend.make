@@ -3,9 +3,11 @@
 
 CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/axis_dc.c.o: /home/tural/motor_driver_sim/firmware/axis_dc.c \
   /home/tural/motor_driver_sim/firmware/axis_dc.h \
+  /home/tural/motor_driver_sim/firmware/axis_param.h \
   /home/tural/motor_driver_sim/firmware/backlash.h \
   /home/tural/motor_driver_sim/firmware/can/can_node.h \
   /home/tural/motor_driver_sim/firmware/can/canproto.h \
+  /home/tural/motor_driver_sim/firmware/mc_ident.h \
   /home/tural/motor_driver_sim/firmware/motor_ctrl.h \
   /usr/include/features-time64.h \
   /usr/include/features.h \
@@ -36,9 +38,52 @@ CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/axis_dc.c
   /usr/include/x86_64-linux-gnu/gnu/stubs.h \
   /usr/include/x86_64-linux-gnu/sys/cdefs.h \
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
+
+CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/axis_param.c.o: /home/tural/motor_driver_sim/firmware/axis_param.c \
+  /home/tural/motor_driver_sim/firmware/axis_param.h \
+  /home/tural/motor_driver_sim/firmware/can/canproto.h \
+  /usr/include/features-time64.h \
+  /usr/include/features.h \
+  /usr/include/math.h \
+  /usr/include/stdc-predef.h \
+  /usr/include/stdint.h \
+  /usr/include/string.h \
+  /usr/include/strings.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn.h \
+  /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h \
+  /usr/include/x86_64-linux-gnu/bits/fp-fast.h \
+  /usr/include/x86_64-linux-gnu/bits/fp-logb.h \
+  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
+  /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \
+  /usr/include/x86_64-linux-gnu/bits/long-double.h \
+  /usr/include/x86_64-linux-gnu/bits/math-vector.h \
+  /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h \
+  /usr/include/x86_64-linux-gnu/bits/mathcalls.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/time64.h \
+  /usr/include/x86_64-linux-gnu/bits/timesize.h \
+  /usr/include/x86_64-linux-gnu/bits/types.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
+  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
 
 CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/axis_stepper.c.o: /home/tural/motor_driver_sim/firmware/axis_stepper.c \
+  /home/tural/motor_driver_sim/firmware/axis_param.h \
   /home/tural/motor_driver_sim/firmware/axis_stepper.h \
   /home/tural/motor_driver_sim/firmware/backlash.h \
   /home/tural/motor_driver_sim/firmware/can/can_node.h \
@@ -73,6 +118,7 @@ CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/axis_step
   /usr/include/x86_64-linux-gnu/gnu/stubs.h \
   /usr/include/x86_64-linux-gnu/sys/cdefs.h \
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
 
 CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/backlash.c.o: /home/tural/motor_driver_sim/firmware/backlash.c \
@@ -196,8 +242,82 @@ CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/can/canpr
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
 
+CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/mc_ident.c.o: /home/tural/motor_driver_sim/firmware/mc_ident.c \
+  /home/tural/motor_driver_sim/firmware/backlash.h \
+  /home/tural/motor_driver_sim/firmware/mc_ident.h \
+  /home/tural/motor_driver_sim/firmware/motor_ctrl.h \
+  /usr/include/alloca.h \
+  /usr/include/endian.h \
+  /usr/include/features-time64.h \
+  /usr/include/features.h \
+  /usr/include/math.h \
+  /usr/include/stdc-predef.h \
+  /usr/include/stdint.h \
+  /usr/include/stdlib.h \
+  /usr/include/string.h \
+  /usr/include/strings.h \
+  /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h \
+  /usr/include/x86_64-linux-gnu/bits/byteswap.h \
+  /usr/include/x86_64-linux-gnu/bits/endian.h \
+  /usr/include/x86_64-linux-gnu/bits/endianness.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn.h \
+  /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h \
+  /usr/include/x86_64-linux-gnu/bits/fp-fast.h \
+  /usr/include/x86_64-linux-gnu/bits/fp-logb.h \
+  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
+  /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \
+  /usr/include/x86_64-linux-gnu/bits/long-double.h \
+  /usr/include/x86_64-linux-gnu/bits/math-vector.h \
+  /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h \
+  /usr/include/x86_64-linux-gnu/bits/mathcalls.h \
+  /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
+  /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
+  /usr/include/x86_64-linux-gnu/bits/select-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/select.h \
+  /usr/include/x86_64-linux-gnu/bits/select2.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
+  /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
+  /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
+  /usr/include/x86_64-linux-gnu/bits/time64.h \
+  /usr/include/x86_64-linux-gnu/bits/timesize.h \
+  /usr/include/x86_64-linux-gnu/bits/types.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/clock_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/clockid_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/sigset_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h \
+  /usr/include/x86_64-linux-gnu/bits/types/time_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/timer_t.h \
+  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
+  /usr/include/x86_64-linux-gnu/bits/uintn-identity.h \
+  /usr/include/x86_64-linux-gnu/bits/waitflags.h \
+  /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
+  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
+  /usr/include/x86_64-linux-gnu/sys/select.h \
+  /usr/include/x86_64-linux-gnu/sys/types.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
+
 CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/motor_ctrl.c.o: /home/tural/motor_driver_sim/firmware/motor_ctrl.c \
   /home/tural/motor_driver_sim/firmware/backlash.h \
+  /home/tural/motor_driver_sim/firmware/mc_ident.h \
   /home/tural/motor_driver_sim/firmware/motor_ctrl.h \
   /home/tural/motor_driver_sim/firmware/traj.h \
   /usr/include/features-time64.h \
@@ -228,6 +348,74 @@ CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/motor_ctr
   /usr/include/x86_64-linux-gnu/bits/types.h \
   /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
   /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
+  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
+
+CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/node_sys.c.o: /home/tural/motor_driver_sim/firmware/node_sys.c \
+  /home/tural/motor_driver_sim/firmware/axis_param.h \
+  /home/tural/motor_driver_sim/firmware/can/can_node.h \
+  /home/tural/motor_driver_sim/firmware/can/canproto.h \
+  /home/tural/motor_driver_sim/firmware/node_sys.h \
+  /home/tural/motor_driver_sim/firmware/param_store.h \
+  /usr/include/features-time64.h \
+  /usr/include/features.h \
+  /usr/include/math.h \
+  /usr/include/stdc-predef.h \
+  /usr/include/stdint.h \
+  /usr/include/string.h \
+  /usr/include/strings.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
+  /usr/include/x86_64-linux-gnu/bits/floatn.h \
+  /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h \
+  /usr/include/x86_64-linux-gnu/bits/fp-fast.h \
+  /usr/include/x86_64-linux-gnu/bits/fp-logb.h \
+  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
+  /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \
+  /usr/include/x86_64-linux-gnu/bits/long-double.h \
+  /usr/include/x86_64-linux-gnu/bits/math-vector.h \
+  /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h \
+  /usr/include/x86_64-linux-gnu/bits/mathcalls.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/time64.h \
+  /usr/include/x86_64-linux-gnu/bits/timesize.h \
+  /usr/include/x86_64-linux-gnu/bits/types.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
+  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
+  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
+
+CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/param_store.c.o: /home/tural/motor_driver_sim/firmware/param_store.c \
+  /home/tural/motor_driver_sim/firmware/param_store.h \
+  /usr/include/features-time64.h \
+  /usr/include/features.h \
+  /usr/include/stdc-predef.h \
+  /usr/include/stdint.h \
+  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
+  /usr/include/x86_64-linux-gnu/bits/long-double.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/time64.h \
+  /usr/include/x86_64-linux-gnu/bits/timesize.h \
+  /usr/include/x86_64-linux-gnu/bits/types.h \
   /usr/include/x86_64-linux-gnu/bits/typesizes.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
@@ -427,7 +615,10 @@ CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/host/node_hw.c.o: 
   /home/tural/motor_driver_sim/firmware/backlash.h \
   /home/tural/motor_driver_sim/firmware/can/can_node.h \
   /home/tural/motor_driver_sim/firmware/can/canproto.h \
+  /home/tural/motor_driver_sim/firmware/mc_ident.h \
   /home/tural/motor_driver_sim/firmware/motor_ctrl.h \
+  /home/tural/motor_driver_sim/firmware/node_sys.h \
+  /home/tural/motor_driver_sim/firmware/param_store.h \
   /home/tural/motor_driver_sim/firmware/stepper_ctrl.h \
   /home/tural/motor_driver_sim/host/node_hw.h \
   /home/tural/motor_driver_sim/sim/plant.h \
@@ -554,7 +745,10 @@ CMakeFiles/robot_arm_gz_nodes.dir/src/can_nodes_system.cpp.o: /home/tural/motor_
   /home/tural/motor_driver_sim/firmware/backlash.h \
   /home/tural/motor_driver_sim/firmware/can/can_node.h \
   /home/tural/motor_driver_sim/firmware/can/canproto.h \
+  /home/tural/motor_driver_sim/firmware/mc_ident.h \
   /home/tural/motor_driver_sim/firmware/motor_ctrl.h \
+  /home/tural/motor_driver_sim/firmware/node_sys.h \
+  /home/tural/motor_driver_sim/firmware/param_store.h \
   /home/tural/motor_driver_sim/firmware/stepper_ctrl.h \
   /home/tural/motor_driver_sim/host/canif.h \
   /home/tural/motor_driver_sim/host/node_hw.h \
@@ -1370,8 +1564,6 @@ CMakeFiles/robot_arm_gz_nodes.dir/src/can_nodes_system.cpp.o: /home/tural/motor_
 
 /usr/include/c++/13/numeric:
 
-/usr/include/c++/13/mutex:
-
 /usr/include/c++/13/map:
 
 /usr/include/c++/13/list:
@@ -1448,13 +1640,15 @@ CMakeFiles/robot_arm_gz_nodes.dir/src/can_nodes_system.cpp.o: /home/tural/motor_
 
 /usr/include/c++/13/bits/string_view.tcc:
 
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/density.pb.h:
+/usr/include/c++/13/bits/stream_iterator.h:
 
-/usr/include/c++/13/bits/specfun.h:
+/usr/include/c++/13/bits/stl_uninitialized.h:
 
-/usr/include/google/protobuf/stubs/platform_macros.h:
+/usr/include/c++/13/bits/stl_tree.h:
 
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/capsulegeom.pb.h:
+/usr/include/c++/13/bits/stl_tempbuf.h:
+
+/usr/include/c++/13/bits/stl_set.h:
 
 /opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/boxgeom.pb.h:
 
@@ -1463,10 +1657,6 @@ CMakeFiles/robot_arm_gz_nodes.dir/src/can_nodes_system.cpp.o: /home/tural/motor_
 /opt/ros/jazzy/opt/gz_transport_vendor/include/gz/transport13/gz/transport/AdvertiseOptions.hh:
 
 /opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/air_speed_sensor.pb.h:
-
-/opt/ros/jazzy/opt/sdformat_vendor/include/gz/sdformat14/sdf/Element.hh:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/air_pressure_sensor.pb.h:
 
 /opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/collision.pb.h:
 
@@ -1574,15 +1764,9 @@ CMakeFiles/robot_arm_gz_nodes.dir/src/can_nodes_system.cpp.o: /home/tural/motor_
 
 /opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/discovery.pb.h:
 
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/conegeom.pb.h:
-
-/usr/include/c++/13/bits/invoke.h:
-
 /usr/include/google/protobuf/metadata_lite.h:
 
 /opt/ros/jazzy/opt/gz_math_vendor/include/gz/math7/gz/math/detail/Export.hh:
-
-/usr/include/x86_64-linux-gnu/asm/errno.h:
 
 /opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/color.pb.h:
 
@@ -1608,14 +1792,6 @@ CMakeFiles/robot_arm_gz_nodes.dir/src/can_nodes_system.cpp.o: /home/tural/motor_
 
 /home/tural/motor_driver_sim/host/node_hw.c:
 
-/opt/ros/jazzy/opt/gz_common_vendor/include/gz/common5/gz/common/Export.hh:
-
-/usr/include/google/protobuf/endian.h:
-
-/opt/ros/jazzy/opt/gz_common_vendor/include/gz/common5/gz/common/Util.hh:
-
-/opt/ros/jazzy/opt/gz_sim_vendor/include/gz/sim8/gz/sim/config.hh:
-
 /usr/include/x86_64-linux-gnu/sys/socket.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_iovec.h:
@@ -1624,73 +1800,23 @@ CMakeFiles/robot_arm_gz_nodes.dir/src/can_nodes_system.cpp.o: /home/tural/motor_
 
 /opt/ros/jazzy/opt/sdformat_vendor/include/gz/sdformat14/sdf/config.hh:
 
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/meshgeom.pb.h:
-
-/usr/include/c++/13/tr1/poly_hermite.tcc:
-
-/usr/include/x86_64-linux-gnu/bits/types/timer_t.h:
-
-/usr/include/c++/13/istream:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/lens.pb.h:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/vector3d.pb.h:
-
 /usr/include/c++/13/deque:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:
 
 /opt/ros/jazzy/opt/sdformat_vendor/include/gz/sdformat14/sdf/detail/Export.hh:
 
-/usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h:
-
-/usr/include/x86_64-linux-gnu/bits/stdint-uintn.h:
-
-/opt/ros/jazzy/opt/gz_plugin_vendor/include/gz/plugin2/gz/plugin/PluginPtr.hh:
-
-/opt/ros/jazzy/opt/gz_common_vendor/include/gz/common5/gz/common/events/Export.hh:
-
-/usr/include/x86_64-linux-gnu/bits/types/sigset_t.h:
-
-/usr/include/asm-generic/bitsperlong.h:
-
-/usr/include/c++/13/tr1/legendre_function.tcc:
-
-/usr/include/asm-generic/types.h:
-
-/opt/ros/jazzy/opt/gz_common_vendor/include/gz/common5/gz/common/Console.hh:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/Factory.hh:
-
-/opt/ros/jazzy/opt/gz_plugin_vendor/include/gz/plugin2/gz/plugin/detail/PluginPtr.hh:
-
-/usr/include/c++/13/bits/istream.tcc:
-
-/usr/include/x86_64-linux-gnu/bits/mathcalls-narrow.h:
-
-/usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/config.hh:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/altimeter_sensor.pb.h:
-
-/usr/include/x86_64-linux-gnu/sys/types.h:
-
-/usr/include/asm-generic/socket.h:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/battery.pb.h:
-
-/home/tural/motor_driver_sim/firmware/axis_dc.c:
-
-/usr/include/x86_64-linux-gnu/bits/ioctl-types.h:
-
-/opt/ros/jazzy/opt/sdformat_vendor/include/gz/sdformat14/sdf/PrintConfig.hh:
-
-/usr/include/c++/13/bits/align.h:
-
 /opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/battery.pb.h:
 
 /usr/include/stdc-predef.h:
+
+/usr/include/c++/13/bits/streambuf_iterator.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/vector2d.pb.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/inertial.pb.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/distortion.pb.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/__FILE.h:
 
@@ -1714,29 +1840,81 @@ CMakeFiles/robot_arm_gz_nodes.dir/src/can_nodes_system.cpp.o: /home/tural/motor_
 
 /opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/magnetometer_sensor.pb.h:
 
-/usr/include/x86_64-linux-gnu/asm/posix_types.h:
+/usr/include/x86_64-linux-gnu/bits/timex.h:
 
-/opt/ros/jazzy/opt/gz_math_vendor/include/gz/math7/gz/math/Helpers.hh:
+/usr/include/c++/13/bits/unordered_set.h:
 
-/usr/include/c++/13/bits/basic_ios.h:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:
 
-/usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h:
+/usr/include/c++/13/bits/quoted_string.h:
 
-/usr/include/stdio.h:
+/usr/include/x86_64-linux-gnu/bits/stdio2-decl.h:
 
-/usr/include/c++/13/bits/stl_iterator_base_types.h:
+/usr/include/x86_64-linux-gnu/bits/socket2.h:
 
-/usr/include/x86_64-linux-gnu/bits/types/__locale_t.h:
+/usr/include/x86_64-linux-gnu/bits/sockaddr.h:
 
-/usr/include/c++/13/bits/stl_multimap.h:
+/usr/include/x86_64-linux-gnu/bits/types/struct_osockaddr.h:
+
+/usr/include/c++/13/bits/stl_construct.h:
+
+/usr/include/x86_64-linux-gnu/bits/poll2.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/particle_emitter.pb.h:
+
+/usr/include/google/protobuf/stubs/callback.h:
+
+/usr/include/c++/13/bits/enable_special_members.h:
+
+/usr/include/x86_64-linux-gnu/bits/poll.h:
+
+/usr/include/google/protobuf/map_field.h:
+
+/opt/ros/jazzy/opt/sdformat_vendor/include/gz/sdformat14/sdf/sdf_config.h:
+
+/usr/include/x86_64-linux-gnu/bits/ioctl-types.h:
+
+/usr/include/c++/13/bits/align.h:
+
+/usr/include/x86_64-linux-gnu/bits/in.h:
+
+/usr/include/x86_64-linux-gnu/bits/errno.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/lidar_sensor.pb.h:
+
+/usr/include/x86_64-linux-gnu/bits/environments.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/cylindergeom.pb.h:
+
+/opt/ros/jazzy/opt/gz_math_vendor/include/gz/math7/gz/math/graph/Edge.hh:
 
 /usr/include/x86_64-linux-gnu/sys/poll.h:
 
 /home/tural/motor_driver_sim/firmware/backlash.c:
 
+/opt/ros/jazzy/opt/gz_common_vendor/include/gz/common5/gz/common/CSVStreams.hh:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/double.pb.h:
+
+/usr/include/x86_64-linux-gnu/bits/byteswap.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/altimeter_sensor.pb.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/battery.pb.h:
+
+/home/tural/motor_driver_sim/firmware/axis_dc.c:
+
+/opt/ros/jazzy/opt/gz_math_vendor/include/gz/math7/gz/math/Helpers.hh:
+
+/usr/include/c++/13/bits/basic_ios.h:
+
 /home/tural/motor_driver_sim/firmware/stepper_ctrl.h:
 
 /opt/ros/jazzy/opt/gz_math_vendor/include/gz/math7/gz/math/graph/Vertex.hh:
+
+/usr/include/c++/13/bits/stl_pair.h:
+
+/usr/include/x86_64-linux-gnu/bits/socket_type.h:
 
 /usr/include/c++/13/bits/localefwd.h:
 
@@ -1748,19 +1926,35 @@ CMakeFiles/robot_arm_gz_nodes.dir/src/can_nodes_system.cpp.o: /home/tural/motor_
 
 /usr/include/c++/13/bits/exception.h:
 
+/usr/include/x86_64-linux-gnu/bits/types/__locale_t.h:
+
+/usr/include/c++/13/bits/stl_multimap.h:
+
+/usr/include/stdio.h:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/include/stdbool.h:
+
+/usr/include/c++/13/bits/stl_iterator_base_types.h:
+
+/usr/include/c++/13/mutex:
+
+/home/tural/motor_driver_sim/firmware/node_sys.h:
+
 /usr/include/c++/13/initializer_list:
 
 /usr/include/x86_64-linux-gnu/bits/string_fortified.h:
 
-/usr/include/x86_64-linux-gnu/bits/errno.h:
+/usr/include/c++/13/thread:
 
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/lidar_sensor.pb.h:
+/usr/include/x86_64-linux-gnu/bits/posix_opt.h:
 
-/usr/include/x86_64-linux-gnu/bits/socket_type.h:
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/boxgeom.pb.h:
 
-/usr/include/c++/13/bits/stl_pair.h:
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/statistic.pb.h:
 
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/cylindergeom.pb.h:
+/usr/include/c++/13/iomanip:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/parameter_declarations.pb.h:
 
 /usr/include/x86_64-linux-gnu/bits/ioctls.h:
 
@@ -1778,8 +1972,6 @@ CMakeFiles/robot_arm_gz_nodes.dir/src/can_nodes_system.cpp.o: /home/tural/motor_
 
 /usr/include/c++/13/bits/codecvt.h:
 
-/usr/include/c++/13/bits/stl_tree.h:
-
 /usr/include/c++/13/bits/cpp_type_traits.h:
 
 /usr/include/x86_64-linux-gnu/asm/ioctl.h:
@@ -1790,177 +1982,21 @@ CMakeFiles/robot_arm_gz_nodes.dir/src/can_nodes_system.cpp.o: /home/tural/motor_
 
 /opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/statistic.pb.h:
 
-/home/tural/motor_driver_sim/firmware/axis_dc.h:
+/home/tural/motor_driver_sim/firmware/param_store.h:
 
-/home/tural/motor_driver_sim/firmware/can/can_node.h:
+/usr/include/asm-generic/bitsperlong.h:
 
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/density.pb.h:
+/usr/include/x86_64-linux-gnu/bits/types/sigset_t.h:
 
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/color.pb.h:
+/usr/include/c++/13/tr1/legendre_function.tcc:
 
-/usr/include/x86_64-linux-gnu/bits/poll.h:
+/usr/include/asm-generic/types.h:
 
-/usr/include/google/protobuf/map_field.h:
+/usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h:
 
-/opt/ros/jazzy/opt/sdformat_vendor/include/gz/sdformat14/sdf/sdf_config.h:
+/home/tural/motor_driver_sim/firmware/stepper_ctrl.c:
 
-/usr/include/c++/13/bits/concept_check.h:
-
-/usr/include/x86_64-linux-gnu/bits/environments.h:
-
-/usr/include/asm-generic/ioctl.h:
-
-/usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/time_t.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/FILE.h:
-
-/usr/include/c++/13/bits/locale_conv.h:
-
-/usr/include/x86_64-linux-gnu/bits/stdio_lim.h:
-
-/usr/include/x86_64-linux-gnu/bits/timex.h:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/altimeter_sensor.pb.h:
-
-/usr/include/x86_64-linux-gnu/bits/uintn-identity.h:
-
-/usr/include/wchar.h:
-
-/usr/include/google/protobuf/stubs/strutil.h:
-
-/usr/include/x86_64-linux-gnu/bits/stdlib-float.h:
-
-/opt/ros/jazzy/opt/gz_transport_vendor/include/gz/transport13/gz/transport/TopicStatistics.hh:
-
-/usr/include/x86_64-linux-gnu/bits/iscanonical.h:
-
-/opt/ros/jazzy/opt/gz_math_vendor/include/gz/math7/gz/math/Export.hh:
-
-/home/tural/motor_driver_sim/host/canif.c:
-
-/usr/include/c++/13/bits/shared_ptr_base.h:
-
-/home/tural/motor_driver_sim/sim/stepper_plant.c:
-
-/home/tural/motor_driver_sim/host/canif.h:
-
-/opt/ros/jazzy/opt/gz_math_vendor/include/gz/math7/gz/math/Color.hh:
-
-/usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h:
-
-/usr/include/c++/13/bits/stl_iterator.h:
-
-/opt/ros/jazzy/opt/gz_math_vendor/include/gz/math7/gz/math/Inertial.hh:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/gps_sensor.pb.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h:
-
-/usr/include/x86_64-linux-gnu/bits/socket2.h:
-
-/opt/ros/jazzy/opt/gz_common_vendor/include/gz/common5/gz/common/URI.hh:
-
-/usr/include/x86_64-linux-gnu/bits/strings_fortified.h:
-
-/usr/include/c++/13/fstream:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/light.pb.h:
-
-/opt/ros/jazzy/opt/gz_math_vendor/include/gz/math7/gz/math/graph/Edge.hh:
-
-/usr/include/c++/13/bits/locale_facets.h:
-
-/usr/include/linux/can/raw.h:
-
-/usr/include/c++/13/bits/unordered_set.h:
-
-/usr/include/x86_64-linux-gnu/bits/stdio2.h:
-
-/usr/include/c++/13/bits/quoted_string.h:
-
-/usr/include/x86_64-linux-gnu/bits/endianness.h:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/MessageFactory.hh:
-
-/usr/include/google/protobuf/io/coded_stream.h:
-
-/usr/include/c++/13/bits/chrono.h:
-
-/usr/include/c++/13/iostream:
-
-/usr/include/asm-generic/errno.h:
-
-/opt/ros/jazzy/opt/gz_utils_vendor/include/gz/utils2/gz/utils/detail/DefaultOps.hh:
-
-/home/tural/motor_driver_sim/sim/stepper_plant.h:
-
-/usr/include/x86_64-linux-gnu/bits/typesizes.h:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/time.pb.h:
-
-/usr/include/x86_64-linux-gnu/sys/ioctl.h:
-
-/home/tural/motor_driver_sim/firmware/traj.h:
-
-/usr/include/asm-generic/posix_types.h:
-
-/usr/include/x86_64-linux-gnu/bits/stdint-least.h:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/surface.pb.h:
-
-/usr/include/x86_64-linux-gnu/bits/waitflags.h:
-
-/home/tural/motor_driver_sim/firmware/backlash.h:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/cylindergeom.pb.h:
-
-/home/tural/motor_driver_sim/firmware/axis_stepper.c:
-
-/usr/include/x86_64-linux-gnu/bits/stdio2-decl.h:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/friction.pb.h:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/discovery.pb.h:
-
-/usr/include/c++/13/bits/ptr_traits.h:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/vector2d.pb.h:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/inertial.pb.h:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/distortion.pb.h:
-
-/usr/include/c++/13/bits/streambuf_iterator.h:
-
-/usr/include/stdint.h:
-
-/usr/include/endian.h:
-
-/usr/include/x86_64-linux-gnu/bits/fp-fast.h:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/polylinegeom.pb.h:
-
-/usr/include/x86_64-linux-gnu/bits/timesize.h:
-
-/usr/include/c++/13/bits/locale_classes.h:
-
-/opt/ros/jazzy/opt/gz_common_vendor/include/gz/common5/gz/common/SingletonT.hh:
-
-/usr/include/arpa/inet.h:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/vector3d.pb.h:
-
-/opt/ros/jazzy/opt/gz_common_vendor/include/gz/common5/gz/common/events/detail/Export.hh:
-
-/usr/include/c++/13/bits/algorithmfwd.h:
-
-/opt/ros/jazzy/opt/gz_common_vendor/include/gz/common5/gz/common/CSVStreams.hh:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/double.pb.h:
-
-/usr/include/x86_64-linux-gnu/bits/byteswap.h:
+/opt/ros/jazzy/opt/gz_transport_vendor/include/gz/transport13/gz/transport/parameters/Registry.hh:
 
 /usr/include/c++/13/bits/uses_allocator_args.h:
 
@@ -1973,6 +2009,158 @@ CMakeFiles/robot_arm_gz_nodes.dir/src/can_nodes_system.cpp.o: /home/tural/motor_
 /opt/ros/jazzy/opt/gz_transport_vendor/include/gz/transport13/gz/transport/detail/Export.hh:
 
 /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h:
+
+/usr/include/endian.h:
+
+/usr/include/stdint.h:
+
+/usr/include/c++/13/tr1/poly_hermite.tcc:
+
+/usr/include/x86_64-linux-gnu/bits/types/timer_t.h:
+
+/usr/include/c++/13/istream:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/lens.pb.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/vector3d.pb.h:
+
+/usr/include/x86_64-linux-gnu/bits/typesizes.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/time.pb.h:
+
+/home/tural/motor_driver_sim/sim/stepper_plant.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdint-least.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/surface.pb.h:
+
+/usr/include/x86_64-linux-gnu/bits/iscanonical.h:
+
+/opt/ros/jazzy/opt/gz_math_vendor/include/gz/math7/gz/math/Export.hh:
+
+/home/tural/motor_driver_sim/host/canif.c:
+
+/usr/include/c++/13/bits/shared_ptr_base.h:
+
+/home/tural/motor_driver_sim/sim/stepper_plant.c:
+
+/usr/include/x86_64-linux-gnu/asm/errno.h:
+
+/home/tural/motor_driver_sim/firmware/axis_param.h:
+
+/opt/ros/jazzy/opt/gz_math_vendor/include/gz/math7/gz/math/Color.hh:
+
+/home/tural/motor_driver_sim/host/canif.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h:
+
+/usr/include/c++/13/bits/stl_iterator.h:
+
+/opt/ros/jazzy/opt/gz_math_vendor/include/gz/math7/gz/math/Inertial.hh:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/gps_sensor.pb.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h:
+
+/usr/include/x86_64-linux-gnu/asm/types.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/polylinegeom.pb.h:
+
+/usr/include/x86_64-linux-gnu/bits/mathcalls-narrow.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/config.hh:
+
+/home/tural/motor_driver_sim/firmware/motor_ctrl.h:
+
+/opt/ros/jazzy/opt/gz_common_vendor/include/gz/common5/gz/common/URI.hh:
+
+/usr/include/x86_64-linux-gnu/bits/strings_fortified.h:
+
+/usr/include/c++/13/fstream:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/light.pb.h:
+
+/usr/include/x86_64-linux-gnu/sys/ioctl.h:
+
+/usr/include/asm-generic/posix_types.h:
+
+/home/tural/motor_driver_sim/firmware/traj.h:
+
+/usr/include/c++/13/bits/locale_facets.h:
+
+/home/tural/motor_driver_sim/firmware/mc_ident.h:
+
+/usr/include/x86_64-linux-gnu/bits/endianness.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/MessageFactory.hh:
+
+/usr/include/google/protobuf/io/coded_stream.h:
+
+/usr/include/c++/13/bits/chrono.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/altimeter_sensor.pb.h:
+
+/opt/ros/jazzy/opt/gz_common_vendor/include/gz/common5/gz/common/Console.hh:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/Factory.hh:
+
+/opt/ros/jazzy/opt/gz_plugin_vendor/include/gz/plugin2/gz/plugin/detail/PluginPtr.hh:
+
+/usr/include/c++/13/bits/istream.tcc:
+
+/usr/include/x86_64-linux-gnu/bits/stdio_lim.h:
+
+/usr/include/c++/13/bits/locale_conv.h:
+
+/usr/include/x86_64-linux-gnu/gnu/stubs-64.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/parameter_declarations.pb.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdio.h:
+
+/usr/include/string.h:
+
+/home/tural/motor_driver_sim/firmware/axis_stepper.c:
+
+/usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/FILE.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/time_t.h:
+
+/home/tural/motor_driver_sim/firmware/node_sys.c:
+
+/usr/include/x86_64-linux-gnu/bits/fp-fast.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/polylinegeom.pb.h:
+
+/usr/include/x86_64-linux-gnu/bits/timesize.h:
+
+/usr/include/c++/13/bits/locale_classes.h:
+
+/usr/include/stdlib.h:
+
+/usr/include/x86_64-linux-gnu/c++/13/bits/cpu_defines.h:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/joint.pb.h:
+
+/usr/include/x86_64-linux-gnu/asm/posix_types.h:
+
+/usr/include/wchar.h:
+
+/usr/include/google/protobuf/stubs/strutil.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdlib-float.h:
+
+/opt/ros/jazzy/opt/gz_transport_vendor/include/gz/transport13/gz/transport/TopicStatistics.hh:
+
+/usr/include/x86_64-linux-gnu/bits/uintn-identity.h:
+
+/opt/ros/jazzy/opt/gz_common_vendor/include/gz/common5/gz/common/SingletonT.hh:
 
 /usr/include/poll.h:
 
@@ -1996,11 +2184,11 @@ CMakeFiles/robot_arm_gz_nodes.dir/src/can_nodes_system.cpp.o: /home/tural/motor_
 
 /usr/include/x86_64-linux-gnu/bits/floatn.h:
 
+/usr/include/x86_64-linux-gnu/bits/struct_mutex.h:
+
 /usr/include/net/if.h:
 
 /usr/include/byteswap.h:
-
-/usr/include/x86_64-linux-gnu/bits/struct_mutex.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h:
 
@@ -2014,49 +2202,17 @@ CMakeFiles/robot_arm_gz_nodes.dir/src/can_nodes_system.cpp.o: /home/tural/motor_
 
 /opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/header.pb.h:
 
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/sensor_noise.pb.h:
-
-/usr/include/x86_64-linux-gnu/bits/stdint-intn.h:
-
 /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h:
 
 /opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/quaternion.pb.h:
 
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/material.pb.h:
+/usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h:
 
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/header.pb.h:
+/opt/ros/jazzy/opt/gz_common_vendor/include/gz/common5/gz/common/Event.hh:
 
-/home/tural/motor_driver_sim/firmware/motor_ctrl.c:
+/usr/include/x86_64-linux-gnu/asm/socket.h:
 
-/usr/include/x86_64-linux-gnu/bits/mathcalls.h:
-
-/usr/include/x86_64-linux-gnu/bits/endian.h:
-
-/usr/include/c++/13/tuple:
-
-/usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h:
-
-/opt/ros/jazzy/opt/sdformat_vendor/include/gz/sdformat14/sdf/Exception.hh:
-
-/usr/include/x86_64-linux-gnu/gnu/stubs-64.h:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/parameter_declarations.pb.h:
-
-/usr/include/c++/13/bits/stl_vector.h:
-
-/usr/include/x86_64-linux-gnu/bits/getopt_core.h:
-
-/usr/include/x86_64-linux-gnu/bits/stdlib.h:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/material.pb.h:
-
-/usr/include/locale.h:
-
-/opt/ros/jazzy/opt/gz_plugin_vendor/include/gz/plugin2/gz/plugin/Register.hh:
-
-/usr/include/time.h:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/heightmapgeom.pb.h:
+/usr/include/x86_64-linux-gnu/bits/wchar.h:
 
 /opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/boolean.pb.h:
 
@@ -2064,111 +2220,19 @@ CMakeFiles/robot_arm_gz_nodes.dir/src/can_nodes_system.cpp.o: /home/tural/motor_
 
 /usr/include/alloca.h:
 
-/usr/include/x86_64-linux-gnu/bits/types/clock_t.h:
-
-/opt/ros/jazzy/opt/gz_plugin_vendor/include/gz/plugin2/gz/plugin/detail/Register.hh:
-
 /usr/include/c++/13/ext/type_traits.h:
 
 /usr/include/x86_64-linux-gnu/bits/time64.h:
 
-/usr/include/asm-generic/ioctls.h:
+/opt/ros/jazzy/opt/gz_common_vendor/include/gz/common5/gz/common/events/Export.hh:
 
-/usr/include/c++/13/bits/sstream.tcc:
+/usr/include/linux/can/raw.h:
 
-/usr/include/c++/13/bits/stl_relops.h:
+/home/tural/motor_driver_sim/firmware/can/can_node.h:
 
-/usr/include/asm-generic/sockios.h:
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/density.pb.h:
 
-/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:
-
-/opt/ros/jazzy/opt/gz_plugin_vendor/include/gz/plugin2/gz/plugin/Export.hh:
-
-/home/tural/motor_driver_sim/firmware/motor_ctrl.h:
-
-/usr/include/x86_64-linux-gnu/asm/types.h:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/polylinegeom.pb.h:
-
-/opt/ros/jazzy/opt/gz_math_vendor/include/gz/math7/gz/math/Line3.hh:
-
-/usr/include/errno.h:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/collision.pb.h:
-
-/usr/include/string.h:
-
-/usr/include/x86_64-linux-gnu/bits/stdio.h:
-
-/usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h:
-
-/opt/ros/jazzy/opt/gz_common_vendor/include/gz/common5/gz/common/Event.hh:
-
-/usr/include/x86_64-linux-gnu/bits/wchar.h:
-
-/usr/include/x86_64-linux-gnu/asm/socket.h:
-
-/usr/include/stdlib.h:
-
-/usr/include/x86_64-linux-gnu/c++/13/bits/cpu_defines.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/joint.pb.h:
-
-/usr/include/unistd.h:
-
-/usr/include/x86_64-linux-gnu/bits/setjmp.h:
-
-/usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h:
-
-/usr/include/x86_64-linux-gnu/asm/bitsperlong.h:
-
-/usr/include/x86_64-linux-gnu/bits/sockaddr.h:
-
-/usr/include/c++/13/string:
-
-/usr/include/features.h:
-
-/usr/include/c++/13/memory:
-
-/usr/include/x86_64-linux-gnu/asm/ioctls.h:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/magnetometer_sensor.pb.h:
-
-/usr/include/x86_64-linux-gnu/asm/posix_types_64.h:
-
-/usr/include/x86_64-linux-gnu/bits/in.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/struct_osockaddr.h:
-
-/usr/include/c++/13/bits/stl_construct.h:
-
-/usr/include/x86_64-linux-gnu/bits/poll2.h:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/particle_emitter.pb.h:
-
-/usr/include/google/protobuf/stubs/callback.h:
-
-/usr/include/c++/13/bits/enable_special_members.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h:
-
-/opt/ros/jazzy/opt/gz_transport_vendor/include/gz/transport13/gz/transport/parameters/Registry.hh:
-
-/home/tural/motor_driver_sim/firmware/stepper_ctrl.c:
-
-/usr/include/c++/13/iomanip:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/parameter_declarations.pb.h:
-
-/usr/include/c++/13/thread:
-
-/usr/include/x86_64-linux-gnu/bits/posix_opt.h:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/boxgeom.pb.h:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/statistic.pb.h:
+/home/tural/motor_driver_sim/firmware/axis_dc.h:
 
 /opt/ros/jazzy/opt/gz_math_vendor/include/gz/math7/gz/math/detail/AxisIndex.hh:
 
@@ -2177,20 +2241,6 @@ CMakeFiles/robot_arm_gz_nodes.dir/src/can_nodes_system.cpp.o: /home/tural/motor_
 /usr/include/c++/13/bits/vector.tcc:
 
 /opt/ros/jazzy/opt/gz_plugin_vendor/include/gz/plugin2/gz/plugin/detail/Plugin.hh:
-
-/usr/include/linux/can.h:
-
-/usr/include/c++/13/new:
-
-/usr/include/linux/ioctl.h:
-
-/usr/include/linux/types.h:
-
-/usr/include/x86_64-linux-gnu/bits/select2.h:
-
-/usr/include/x86_64-linux-gnu/bits/long-double.h:
-
-/usr/include/x86_64-linux-gnu/bits/socket.h:
 
 /usr/include/strings.h:
 
@@ -2212,15 +2262,183 @@ CMakeFiles/robot_arm_gz_nodes.dir/src/can_nodes_system.cpp.o: /home/tural/motor_
 
 /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h:
 
+/opt/ros/jazzy/opt/gz_plugin_vendor/include/gz/plugin2/gz/plugin/detail/Register.hh:
+
+/usr/include/x86_64-linux-gnu/bits/types/clock_t.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdint-uintn.h:
+
+/opt/ros/jazzy/opt/gz_plugin_vendor/include/gz/plugin2/gz/plugin/PluginPtr.hh:
+
+/home/tural/motor_driver_sim/firmware/backlash.h:
+
+/usr/include/x86_64-linux-gnu/bits/waitflags.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/meshgeom.pb.h:
+
+/opt/ros/jazzy/opt/gz_common_vendor/include/gz/common5/gz/common/Export.hh:
+
+/usr/include/google/protobuf/endian.h:
+
+/opt/ros/jazzy/opt/gz_common_vendor/include/gz/common5/gz/common/Util.hh:
+
+/opt/ros/jazzy/opt/gz_sim_vendor/include/gz/sim8/gz/sim/config.hh:
+
+/usr/include/asm-generic/socket.h:
+
+/usr/include/x86_64-linux-gnu/sys/types.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/material.pb.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/header.pb.h:
+
+/usr/include/x86_64-linux-gnu/bits/mathcalls.h:
+
+/usr/include/x86_64-linux-gnu/bits/endian.h:
+
+/usr/include/c++/13/tuple:
+
+/usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h:
+
+/opt/ros/jazzy/opt/sdformat_vendor/include/gz/sdformat14/sdf/Exception.hh:
+
+/home/tural/motor_driver_sim/firmware/motor_ctrl.c:
+
+/usr/include/asm-generic/ioctl.h:
+
+/usr/include/c++/13/bits/stl_vector.h:
+
+/usr/include/x86_64-linux-gnu/bits/getopt_core.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdlib.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/material.pb.h:
+
+/usr/include/locale.h:
+
+/opt/ros/jazzy/opt/gz_plugin_vendor/include/gz/plugin2/gz/plugin/Register.hh:
+
+/opt/ros/jazzy/opt/sdformat_vendor/include/gz/sdformat14/sdf/PrintConfig.hh:
+
+/home/tural/motor_driver_sim/firmware/param_store.c:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/wrench.pb.h:
+
+/usr/include/c++/13/bits/stl_relops.h:
+
+/usr/include/asm-generic/sockios.h:
+
+/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:
+
+/opt/ros/jazzy/opt/gz_plugin_vendor/include/gz/plugin2/gz/plugin/Export.hh:
+
+/usr/include/x86_64-linux-gnu/bits/socket.h:
+
+/usr/include/x86_64-linux-gnu/bits/long-double.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/vector3d.pb.h:
+
+/opt/ros/jazzy/opt/gz_common_vendor/include/gz/common5/gz/common/events/detail/Export.hh:
+
+/usr/include/c++/13/bits/algorithmfwd.h:
+
+/usr/include/arpa/inet.h:
+
+/usr/include/c++/13/iostream:
+
+/usr/include/asm-generic/errno.h:
+
+/opt/ros/jazzy/opt/gz_utils_vendor/include/gz/utils2/gz/utils/detail/DefaultOps.hh:
+
+/usr/include/asm-generic/ioctls.h:
+
+/usr/include/c++/13/bits/sstream.tcc:
+
+/opt/ros/jazzy/opt/gz_math_vendor/include/gz/math7/gz/math/Line3.hh:
+
+/usr/include/errno.h:
+
+/home/tural/motor_driver_sim/firmware/mc_ident.c:
+
+/usr/include/linux/can.h:
+
+/usr/include/c++/13/new:
+
+/usr/include/linux/ioctl.h:
+
+/usr/include/x86_64-linux-gnu/bits/select2.h:
+
+/usr/include/linux/types.h:
+
+/usr/include/unistd.h:
+
+/usr/include/x86_64-linux-gnu/bits/setjmp.h:
+
+/usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h:
+
+/usr/include/x86_64-linux-gnu/asm/bitsperlong.h:
+
+/usr/include/c++/13/string:
+
+/usr/include/features.h:
+
+/usr/include/c++/13/memory:
+
+/usr/include/x86_64-linux-gnu/asm/ioctls.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/magnetometer_sensor.pb.h:
+
+/usr/include/x86_64-linux-gnu/asm/posix_types_64.h:
+
+/usr/include/google/protobuf/stubs/platform_macros.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/capsulegeom.pb.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/collision.pb.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/color.pb.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/conegeom.pb.h:
+
+/usr/include/c++/13/bits/invoke.h:
+
+/usr/include/time.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/heightmapgeom.pb.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/cylindergeom.pb.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/density.pb.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/air_pressure_sensor.pb.h:
+
+/opt/ros/jazzy/opt/sdformat_vendor/include/gz/sdformat14/sdf/Element.hh:
+
+/usr/include/c++/13/bits/specfun.h:
+
+/usr/include/c++/13/bits/ptr_traits.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/friction.pb.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/discovery.pb.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdint-intn.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/sensor_noise.pb.h:
+
+/usr/include/c++/13/bits/concept_check.h:
+
 /opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/ellipsoidgeom.pb.h:
 
 /opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/empty.pb.h:
 
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/logical_camera_sensor.pb.h:
+
 /opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/serialized_map.pb.h:
 
 /usr/include/linux/socket.h:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/logical_camera_sensor.pb.h:
 
 /opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/entity.pb.h:
 
@@ -2308,6 +2526,8 @@ CMakeFiles/robot_arm_gz_nodes.dir/src/can_nodes_system.cpp.o: /home/tural/motor_
 
 /usr/include/c++/13/unordered_map:
 
+/home/tural/motor_driver_sim/firmware/axis_param.c:
+
 /opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/ellipsoidgeom.pb.h:
 
 /opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/serialized.pb.h:
@@ -2352,9 +2572,9 @@ CMakeFiles/robot_arm_gz_nodes.dir/src/can_nodes_system.cpp.o: /home/tural/motor_
 
 /opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/planegeom.pb.h:
 
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/wrench.pb.h:
-
 /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h:
+
+/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/details/wrench.pb.h:
 
 /opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/plugin.pb.h:
 
@@ -2373,8 +2593,6 @@ CMakeFiles/robot_arm_gz_nodes.dir/src/can_nodes_system.cpp.o: /home/tural/motor_
 /usr/include/google/protobuf/repeated_field.h:
 
 /opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/visual.pb.h:
-
-/opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/wrench.pb.h:
 
 /opt/ros/jazzy/opt/gz_plugin_vendor/include/gz/plugin2/gz/plugin/EnablePluginFromThis.hh:
 
@@ -2634,15 +2852,11 @@ CMakeFiles/robot_arm_gz_nodes.dir/src/can_nodes_system.cpp.o: /home/tural/motor_
 
 /usr/include/c++/13/bits/new_allocator.h:
 
-/usr/include/c++/13/bits/stl_uninitialized.h:
-
 /usr/include/c++/13/system_error:
 
 /opt/ros/jazzy/opt/gz_msgs_vendor/include/gz/msgs10/gz/msgs/lidar_sensor.pb.h:
 
 /usr/include/c++/13/bits/ostream_insert.h:
-
-/usr/include/c++/13/bits/stl_set.h:
 
 /usr/include/c++/13/bits/parse_numbers.h:
 
@@ -2689,7 +2903,3 @@ CMakeFiles/robot_arm_gz_nodes.dir/src/can_nodes_system.cpp.o: /home/tural/motor_
 /usr/include/c++/13/bits/stl_multiset.h:
 
 /usr/include/c++/13/bits/stl_numeric.h:
-
-/usr/include/c++/13/bits/stl_tempbuf.h:
-
-/usr/include/c++/13/bits/stream_iterator.h:

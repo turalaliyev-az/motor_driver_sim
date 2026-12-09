@@ -1,0 +1,12 @@
+graph: { title: "firmware/stm32/lib/tmc2209.c"
+node: { title: "tmc_crc8" label: "tmc_crc8\nfirmware/stm32/lib/tmc2209.c:5:9\n8 bytes (static)" }
+node: { title: "tmc_write_frame" label: "tmc_write_frame\nfirmware/stm32/lib/tmc2209.c:22:6\n12 bytes (static)" }
+node: { title: "tmc_read_req" label: "tmc_read_req\nfirmware/stm32/lib/tmc2209.c:34:6\n12 bytes (static)" }
+node: { title: "tmc_parse_reply" label: "tmc_parse_reply\nfirmware/stm32/lib/tmc2209.c:42:6\n16 bytes (static)" }
+node: { title: "tmc_current" label: "tmc_current\nfirmware/stm32/lib/tmc2209.c:57:7\n32 bytes (static)" }
+node: { title: "floorf" label: "floorf\n/usr/include/newlib/math.h:382:14" shape : ellipse }
+edge: { sourcename: "tmc_current" targetname: "floorf" label: "firmware/stm32/lib/tmc2209.c:73:28" }
+node: { title: "tmc_mres" label: "tmc_mres\nfirmware/stm32/lib/tmc2209.c:82:9\n0 bytes (static)" }
+node: { title: "tmc_chopconf" label: "tmc_chopconf\nfirmware/stm32/lib/tmc2209.c:92:10\n0 bytes (static)" }
+node: { title: "tmc_ihold_irun" label: "tmc_ihold_irun\nfirmware/stm32/lib/tmc2209.c:99:10\n0 bytes (static)" }
+}

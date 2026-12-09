@@ -1,0 +1,9 @@
+firmware/mc_ident.c:424:13:count_levels	12	static
+firmware/mc_ident.c:260:13:window_eval	128	static
+firmware/mc_ident.c:57:13:ls_solve	160	static
+firmware/mc_ident.c:217:13:level_open	24	static
+firmware/mc_ident.c:654:14:excursion	8	static
+firmware/mc_ident.c:753:16:l_solve.constprop	400	static
+firmware/mc_ident.c:133:6:mci_stop	0	static
+firmware/mc_ident.c:162:6:mc_ident_start	24	static
+firmware/mc_ident.c:826:7:mci_isr	304	static

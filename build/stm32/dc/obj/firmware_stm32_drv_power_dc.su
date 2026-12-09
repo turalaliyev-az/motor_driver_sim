@@ -1,0 +1,7 @@
+firmware/stm32/drv/power_dc.c:11:6:power_dc_init	24	static
+firmware/stm32/drv/power_dc.c:77:6:bridge_set	0	static
+firmware/stm32/drv/power_dc.c:92:6:bridge_off	0	static
+firmware/stm32/drv/power_dc.c:99:6:TIM1_BRK_TIM9_IRQHandler	0	static
+firmware/stm32/drv/power_dc.c:107:6:bridge_brk_latched	0	static
+firmware/stm32/drv/power_dc.c:108:6:bridge_brk_active	0	static
+firmware/stm32/drv/power_dc.c:110:6:bridge_brk_clear	0	static

@@ -1,0 +1,5 @@
+firmware/backlash.c:65:14:keep_threshold	24	static
+firmware/backlash.c:9:6:bl_init	16	static
+firmware/backlash.c:27:6:bl_set_load	0	static
+firmware/backlash.c:38:6:bl_reset	0	static
+firmware/backlash.c:257:7:bl_step	88	static

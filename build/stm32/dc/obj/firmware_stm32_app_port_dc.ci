@@ -1,0 +1,55 @@
+graph: { title: "firmware/stm32/app/port_dc.c"
+node: { title: "port_gpio_safe" label: "port_gpio_safe\nfirmware/stm32/app/port_dc.c:49:6\n20 bytes (static)" }
+node: { title: "port_emergency_off" label: "port_emergency_off\nfirmware/stm32/app/port_dc.c:62:6\n4 bytes (static)" }
+node: { title: "port_core_init" label: "port_core_init\nfirmware/stm32/app/port_dc.c:69:6\n144 bytes (static)" }
+node: { title: "mc_default_config" label: "mc_default_config\nfirmware/motor_ctrl.h:169:6" shape : ellipse }
+edge: { sourcename: "port_core_init" targetname: "mc_default_config" label: "firmware/stm32/app/port_dc.c:72:5" }
+node: { title: "mc_init" label: "mc_init\nfirmware/motor_ctrl.h:170:6" shape : ellipse }
+edge: { sourcename: "port_core_init" targetname: "mc_init" label: "firmware/stm32/app/port_dc.c:78:5" }
+node: { title: "axis_dc_bind" label: "axis_dc_bind\nfirmware/axis_dc.h:8:6" shape : ellipse }
+edge: { sourcename: "port_core_init" targetname: "axis_dc_bind" label: "firmware/stm32/app/port_dc.c:79:5" }
+node: { title: "port_inner_axis" label: "port_inner_axis\nfirmware/stm32/app/port_dc.c:82:18\n0 bytes (static)" }
+node: { title: "port_dev_type" label: "port_dev_type\nfirmware/stm32/app/port_dc.c:83:18\n0 bytes (static)" }
+node: { title: "port_ext_fault" label: "port_ext_fault\nfirmware/stm32/app/port_dc.c:85:6\n0 bytes (static)" }
+node: { title: "mc_external_fault" label: "mc_external_fault\nfirmware/motor_ctrl.h:184:6" shape : ellipse }
+edge: { sourcename: "port_ext_fault" targetname: "mc_external_fault" label: "firmware/stm32/app/port_dc.c:88:5" }
+node: { title: "port_clear_hw" label: "port_clear_hw\nfirmware/stm32/app/port_dc.c:91:6\n8 bytes (static)" }
+node: { title: "bridge_brk_active" label: "bridge_brk_active\nfirmware/stm32/drv/power_dc.h:24:6" shape : ellipse }
+edge: { sourcename: "port_clear_hw" targetname: "bridge_brk_active" label: "firmware/stm32/app/port_dc.c:94:9" }
+node: { title: "bridge_brk_clear" label: "bridge_brk_clear\nfirmware/stm32/drv/power_dc.h:25:6" shape : ellipse }
+edge: { sourcename: "port_clear_hw" targetname: "bridge_brk_clear" label: "firmware/stm32/app/port_dc.c:97:5" }
+node: { title: "port_start" label: "port_start\nfirmware/stm32/app/port_dc.c:100:6\n0 bytes (static)" }
+node: { title: "power_dc_init" label: "power_dc_init\nfirmware/stm32/drv/power_dc.h:20:6" shape : ellipse }
+edge: { sourcename: "port_start" targetname: "power_dc_init" label: "firmware/stm32/app/port_dc.c:103:5" }
+node: { title: "port_background" label: "port_background\nfirmware/stm32/app/port_dc.c:106:6\n0 bytes (static)" }
+node: { title: "port_isr_load" label: "port_isr_load\nfirmware/stm32/app/port_dc.c:112:10\n0 bytes (static)" }
+node: { title: "port_isr_overrun" label: "port_isr_overrun\nfirmware/stm32/app/port_dc.c:117:10\n0 bytes (static)" }
+node: { title: "port_enc_errors" label: "port_enc_errors\nfirmware/stm32/app/port_dc.c:119:10\n8 bytes (static)" }
+node: { title: "enc_state" label: "enc_state\nfirmware/stm32/drv/enc_spi.h:17:17" shape : ellipse }
+edge: { sourcename: "port_enc_errors" targetname: "enc_state" label: "firmware/stm32/app/port_dc.c:121:25" }
+node: { title: "ADC_IRQHandler" label: "ADC_IRQHandler\nfirmware/stm32/app/port_dc.c:167:6\n56 bytes (static)" }
+node: { title: "node_set_flag" label: "node_set_flag\nfirmware/stm32/app/node.h:24:6" shape : ellipse }
+edge: { sourcename: "ADC_IRQHandler" targetname: "node_set_flag" label: "firmware/stm32/app/port_dc.c:188:13" }
+node: { title: "mc_pos_tick_next" label: "mc_pos_tick_next\nfirmware/motor_ctrl.h:206:7" shape : ellipse }
+edge: { sourcename: "ADC_IRQHandler" targetname: "mc_pos_tick_next" label: "firmware/stm32/app/port_dc.c:194:9" }
+node: { title: "enc_read" label: "enc_read\nfirmware/stm32/drv/enc_spi.h:16:6" shape : ellipse }
+edge: { sourcename: "ADC_IRQHandler" targetname: "enc_read" label: "firmware/stm32/app/port_dc.c:129:9" }
+node: { title: "mc_output_encoder_update" label: "mc_output_encoder_update\nfirmware/motor_ctrl.h:207:7" shape : ellipse }
+edge: { sourcename: "ADC_IRQHandler" targetname: "mc_output_encoder_update" label: "firmware/stm32/app/port_dc.c:131:9" }
+edge: { sourcename: "ADC_IRQHandler" targetname: "mc_output_encoder_update" label: "firmware/stm32/app/port_dc.c:134:9" }
+node: { title: "ntc_temp" label: "ntc_temp\nfirmware/stm32/lib/ntc.h:17:6" shape : ellipse }
+edge: { sourcename: "ADC_IRQHandler" targetname: "ntc_temp" label: "firmware/stm32/app/port_dc.c:147:22" }
+node: { title: "bridge_brk_latched" label: "bridge_brk_latched\nfirmware/stm32/drv/power_dc.h:23:6" shape : ellipse }
+edge: { sourcename: "ADC_IRQHandler" targetname: "bridge_brk_latched" label: "firmware/stm32/app/port_dc.c:148:22" }
+edge: { sourcename: "ADC_IRQHandler" targetname: "bridge_brk_active" label: "firmware/stm32/app/port_dc.c:148:46" }
+node: { title: "node_tick_1ms" label: "node_tick_1ms\nfirmware/stm32/app/node.h:22:6" shape : ellipse }
+edge: { sourcename: "ADC_IRQHandler" targetname: "node_tick_1ms" label: "firmware/stm32/app/port_dc.c:150:5" }
+node: { title: "node_brake_release" label: "node_brake_release\nfirmware/stm32/app/node.h:23:6" shape : ellipse }
+edge: { sourcename: "ADC_IRQHandler" targetname: "node_brake_release" label: "firmware/stm32/app/port_dc.c:152:9" }
+node: { title: "mc_isr" label: "mc_isr\nfirmware/motor_ctrl.h:208:7" shape : ellipse }
+edge: { sourcename: "ADC_IRQHandler" targetname: "mc_isr" label: "firmware/stm32/app/port_dc.c:198:24" }
+node: { title: "bridge_off" label: "bridge_off\nfirmware/stm32/drv/power_dc.h:22:6" shape : ellipse }
+edge: { sourcename: "ADC_IRQHandler" targetname: "bridge_off" label: "firmware/stm32/app/port_dc.c:200:9" }
+node: { title: "bridge_set" label: "bridge_set\nfirmware/stm32/drv/power_dc.h:21:6" shape : ellipse }
+edge: { sourcename: "ADC_IRQHandler" targetname: "bridge_set" label: "firmware/stm32/app/port_dc.c:202:9" }
+}

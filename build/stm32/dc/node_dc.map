@@ -1,0 +1,2474 @@
+Archive member included to satisfy reference by file (symbol)
+
+/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_lround.o)
+                              build/stm32/dc/obj/firmware_axis_param.o (lroundf)
+/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fmin.o)
+                              build/stm32/dc/obj/firmware_backlash.o (fminf)
+/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_log.o)
+                              build/stm32/dc/obj/firmware_mc_ident.o (logf)
+/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fmax.o)
+                              build/stm32/dc/obj/firmware_backlash.o (fmaxf)
+/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_nan.o)
+                              /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_log.o) (nanf)
+/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_floor.o)
+                              build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o (floorf)
+/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fpclassify.o)
+                              /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fmin.o) (__fpclassifyf)
+/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_log.o)
+                              /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_log.o) (__ieee754_logf)
+/usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o)
+                              build/stm32/dc/obj/firmware_stm32_lib_periph_calc.o (__aeabi_uldivmod)
+/usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+                              /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o) (__udivmoddi4)
+/usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_dvmd_tls.o)
+                              /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o) (__aeabi_ldiv0)
+/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memset.o)
+                              build/stm32/dc/obj/firmware_backlash.o (memset)
+/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-errno.o)
+                              /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_log.o) (__errno)
+/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memcpy.o)
+                              build/stm32/dc/obj/firmware_axis_dc.o (memcpy)
+/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-impure.o)
+                              /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-errno.o) (_impure_ptr)
+
+Discarded input sections
+
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_dc.o
+ .text          0x00000000        0x0 build/stm32/dc/obj/firmware_axis_dc.o
+ .data          0x00000000        0x0 build/stm32/dc/obj/firmware_axis_dc.o
+ .bss           0x00000000        0x0 build/stm32/dc/obj/firmware_axis_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_param.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_param.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_param.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_param.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_param.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_param.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_param.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_param.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_param.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_param.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_param.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_param.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_param.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_param.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_param.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_param.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_param.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_param.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_param.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_param.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_param.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_param.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_param.o
+ .text          0x00000000        0x0 build/stm32/dc/obj/firmware_axis_param.o
+ .data          0x00000000        0x0 build/stm32/dc/obj/firmware_axis_param.o
+ .bss           0x00000000        0x0 build/stm32/dc/obj/firmware_axis_param.o
+ .debug_macro   0x00000000      0xade build/stm32/dc/obj/firmware_axis_param.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_axis_param.o
+ .debug_macro   0x00000000      0x190 build/stm32/dc/obj/firmware_axis_param.o
+ .debug_macro   0x00000000      0x34e build/stm32/dc/obj/firmware_axis_param.o
+ .debug_macro   0x00000000       0x16 build/stm32/dc/obj/firmware_axis_param.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_axis_param.o
+ .debug_macro   0x00000000       0x60 build/stm32/dc/obj/firmware_axis_param.o
+ .debug_macro   0x00000000       0x2a build/stm32/dc/obj/firmware_axis_param.o
+ .debug_macro   0x00000000       0x5c build/stm32/dc/obj/firmware_axis_param.o
+ .debug_macro   0x00000000       0x3c build/stm32/dc/obj/firmware_axis_param.o
+ .debug_macro   0x00000000       0x34 build/stm32/dc/obj/firmware_axis_param.o
+ .debug_macro   0x00000000       0x57 build/stm32/dc/obj/firmware_axis_param.o
+ .debug_macro   0x00000000      0x370 build/stm32/dc/obj/firmware_axis_param.o
+ .debug_macro   0x00000000       0x16 build/stm32/dc/obj/firmware_axis_param.o
+ .debug_macro   0x00000000       0x4a build/stm32/dc/obj/firmware_axis_param.o
+ .debug_macro   0x00000000       0x34 build/stm32/dc/obj/firmware_axis_param.o
+ .debug_macro   0x00000000       0x10 build/stm32/dc/obj/firmware_axis_param.o
+ .debug_macro   0x00000000       0x52 build/stm32/dc/obj/firmware_axis_param.o
+ .debug_macro   0x00000000      0x1de build/stm32/dc/obj/firmware_axis_param.o
+ .debug_macro   0x00000000       0xec build/stm32/dc/obj/firmware_axis_param.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_stepper.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_stepper.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_stepper.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_stepper.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_stepper.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_stepper.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_stepper.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_stepper.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_stepper.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_stepper.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_stepper.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_stepper.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_stepper.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_stepper.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_stepper.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_stepper.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_stepper.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_stepper.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_stepper.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_stepper.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_stepper.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_stepper.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_axis_stepper.o
+ .text          0x00000000        0x0 build/stm32/dc/obj/firmware_axis_stepper.o
+ .data          0x00000000        0x0 build/stm32/dc/obj/firmware_axis_stepper.o
+ .bss           0x00000000        0x0 build/stm32/dc/obj/firmware_axis_stepper.o
+ .text.st_is_enabled
+                0x00000000        0x8 build/stm32/dc/obj/firmware_axis_stepper.o
+ .text.st_current
+                0x00000000       0x18 build/stm32/dc/obj/firmware_axis_stepper.o
+ .text.st_fault
+                0x00000000        0x8 build/stm32/dc/obj/firmware_axis_stepper.o
+ .text.st_get_param
+                0x00000000       0xb8 build/stm32/dc/obj/firmware_axis_stepper.o
+ .text.st_set_param
+                0x00000000      0x1e0 build/stm32/dc/obj/firmware_axis_stepper.o
+ .text.st_position
+                0x00000000        0x4 build/stm32/dc/obj/firmware_axis_stepper.o
+ .text.st_is_moving
+                0x00000000        0x4 build/stm32/dc/obj/firmware_axis_stepper.o
+ .text.st_clear_fault
+                0x00000000        0x4 build/stm32/dc/obj/firmware_axis_stepper.o
+ .text.st_quick_stop
+                0x00000000        0x4 build/stm32/dc/obj/firmware_axis_stepper.o
+ .text.st_move_to
+                0x00000000        0xc build/stm32/dc/obj/firmware_axis_stepper.o
+ .text.st_stream
+                0x00000000        0x4 build/stm32/dc/obj/firmware_axis_stepper.o
+ .text.st_disable
+                0x00000000        0x4 build/stm32/dc/obj/firmware_axis_stepper.o
+ .text.st_enable
+                0x00000000       0x10 build/stm32/dc/obj/firmware_axis_stepper.o
+ .text.axis_stepper_bind
+                0x00000000       0x80 build/stm32/dc/obj/firmware_axis_stepper.o
+ .rodata.ST_PAR
+                0x00000000       0xa0 build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_info    0x00000000     0x117f build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_abbrev  0x00000000      0x238 build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_loclists
+                0x00000000      0x322 build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_aranges
+                0x00000000       0x88 build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_rnglists
+                0x00000000       0x70 build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_macro   0x00000000      0x149 build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_macro   0x00000000      0xade build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_macro   0x00000000      0x34e build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_macro   0x00000000      0x112 build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_macro   0x00000000       0x28 build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_macro   0x00000000       0x2e build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_macro   0x00000000       0x60 build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_macro   0x00000000       0x2a build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_macro   0x00000000       0x5c build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_macro   0x00000000       0x3c build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_macro   0x00000000       0x34 build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_macro   0x00000000      0x190 build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_macro   0x00000000       0x57 build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_macro   0x00000000      0x370 build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_macro   0x00000000       0x16 build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_macro   0x00000000       0x4a build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_macro   0x00000000       0x34 build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_macro   0x00000000       0x10 build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_macro   0x00000000       0x52 build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_macro   0x00000000      0x1de build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_macro   0x00000000       0xec build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_macro   0x00000000       0x16 build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_line    0x00000000      0x647 build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_str     0x00000000     0x7eca build/stm32/dc/obj/firmware_axis_stepper.o
+ .comment       0x00000000       0x27 build/stm32/dc/obj/firmware_axis_stepper.o
+ .debug_frame   0x00000000      0x130 build/stm32/dc/obj/firmware_axis_stepper.o
+ .ARM.attributes
+                0x00000000       0x34 build/stm32/dc/obj/firmware_axis_stepper.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_backlash.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_backlash.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_backlash.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_backlash.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_backlash.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_backlash.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_backlash.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_backlash.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_backlash.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_backlash.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_backlash.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_backlash.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_backlash.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_backlash.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_backlash.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_backlash.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_backlash.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_backlash.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_backlash.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_backlash.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_backlash.o
+ .text          0x00000000        0x0 build/stm32/dc/obj/firmware_backlash.o
+ .data          0x00000000        0x0 build/stm32/dc/obj/firmware_backlash.o
+ .bss           0x00000000        0x0 build/stm32/dc/obj/firmware_backlash.o
+ .debug_macro   0x00000000      0xade build/stm32/dc/obj/firmware_backlash.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_backlash.o
+ .debug_macro   0x00000000      0x34e build/stm32/dc/obj/firmware_backlash.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_backlash.o
+ .debug_macro   0x00000000       0x60 build/stm32/dc/obj/firmware_backlash.o
+ .debug_macro   0x00000000       0x2a build/stm32/dc/obj/firmware_backlash.o
+ .debug_macro   0x00000000       0x5c build/stm32/dc/obj/firmware_backlash.o
+ .debug_macro   0x00000000       0x3c build/stm32/dc/obj/firmware_backlash.o
+ .debug_macro   0x00000000       0x34 build/stm32/dc/obj/firmware_backlash.o
+ .debug_macro   0x00000000      0x190 build/stm32/dc/obj/firmware_backlash.o
+ .debug_macro   0x00000000       0x57 build/stm32/dc/obj/firmware_backlash.o
+ .debug_macro   0x00000000      0x370 build/stm32/dc/obj/firmware_backlash.o
+ .debug_macro   0x00000000       0x16 build/stm32/dc/obj/firmware_backlash.o
+ .debug_macro   0x00000000       0x4a build/stm32/dc/obj/firmware_backlash.o
+ .debug_macro   0x00000000       0x34 build/stm32/dc/obj/firmware_backlash.o
+ .debug_macro   0x00000000       0x10 build/stm32/dc/obj/firmware_backlash.o
+ .debug_macro   0x00000000       0x52 build/stm32/dc/obj/firmware_backlash.o
+ .debug_macro   0x00000000      0x1de build/stm32/dc/obj/firmware_backlash.o
+ .debug_macro   0x00000000       0xec build/stm32/dc/obj/firmware_backlash.o
+ .debug_macro   0x00000000       0x16 build/stm32/dc/obj/firmware_backlash.o
+ .debug_macro   0x00000000       0x3c build/stm32/dc/obj/firmware_backlash.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_can_node.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_can_node.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_can_node.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_can_node.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_can_node.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_can_node.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_can_node.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_can_node.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_can_node.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_can_node.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_can_node.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_can_node.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_can_node.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_can_node.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_can_node.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_can_node.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_can_node.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_can_node.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_can_node.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_can_node.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_can_node.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_can_node.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_can_node.o
+ .text          0x00000000        0x0 build/stm32/dc/obj/firmware_can_can_node.o
+ .data          0x00000000        0x0 build/stm32/dc/obj/firmware_can_can_node.o
+ .bss           0x00000000        0x0 build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_macro   0x00000000      0xade build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_macro   0x00000000      0x34e build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_macro   0x00000000      0x112 build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_macro   0x00000000       0x28 build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_macro   0x00000000       0x60 build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_macro   0x00000000       0x2a build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_macro   0x00000000       0x5c build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_macro   0x00000000       0x3c build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_macro   0x00000000       0x34 build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_macro   0x00000000      0x190 build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_macro   0x00000000       0x57 build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_macro   0x00000000      0x370 build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_macro   0x00000000       0x16 build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_macro   0x00000000       0x4a build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_macro   0x00000000       0x34 build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_macro   0x00000000       0x10 build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_macro   0x00000000       0x52 build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_macro   0x00000000      0x1de build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_macro   0x00000000       0xec build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_macro   0x00000000       0x16 build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_macro   0x00000000       0x3c build/stm32/dc/obj/firmware_can_can_node.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_canproto.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_canproto.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_canproto.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_canproto.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_canproto.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_canproto.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_canproto.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_canproto.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_canproto.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_canproto.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_canproto.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_canproto.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_canproto.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_canproto.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_canproto.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_canproto.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_canproto.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_canproto.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_canproto.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_canproto.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_canproto.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_can_canproto.o
+ .text          0x00000000        0x0 build/stm32/dc/obj/firmware_can_canproto.o
+ .data          0x00000000        0x0 build/stm32/dc/obj/firmware_can_canproto.o
+ .bss           0x00000000        0x0 build/stm32/dc/obj/firmware_can_canproto.o
+ .text.cp_enc_estop
+                0x00000000       0x10 build/stm32/dc/obj/firmware_can_canproto.o
+ .text.cp_enc_stream
+                0x00000000       0x48 build/stm32/dc/obj/firmware_can_canproto.o
+ .text.cp_enc_cmd
+                0x00000000       0x74 build/stm32/dc/obj/firmware_can_canproto.o
+ .text.cp_enc_preq
+                0x00000000       0x50 build/stm32/dc/obj/firmware_can_canproto.o
+ .text.cp_dec_status
+                0x00000000       0x30 build/stm32/dc/obj/firmware_can_canproto.o
+ .text.cp_dec_ack
+                0x00000000       0x20 build/stm32/dc/obj/firmware_can_canproto.o
+ .text.cp_dec_presp
+                0x00000000       0x24 build/stm32/dc/obj/firmware_can_canproto.o
+ .text.cp_dec_info
+                0x00000000       0x24 build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_macro   0x00000000      0xade build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_macro   0x00000000      0x34e build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_macro   0x00000000      0x112 build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_macro   0x00000000       0x60 build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_macro   0x00000000       0x2a build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_macro   0x00000000       0x5c build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_macro   0x00000000       0x3c build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_macro   0x00000000       0x34 build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_macro   0x00000000      0x190 build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_macro   0x00000000       0x57 build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_macro   0x00000000      0x370 build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_macro   0x00000000       0x16 build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_macro   0x00000000       0x4a build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_macro   0x00000000       0x34 build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_macro   0x00000000       0x10 build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_macro   0x00000000       0x52 build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_macro   0x00000000      0x1de build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_macro   0x00000000       0xec build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_macro   0x00000000       0x16 build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_macro   0x00000000       0x3c build/stm32/dc/obj/firmware_can_canproto.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_mc_ident.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_mc_ident.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_mc_ident.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_mc_ident.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_mc_ident.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_mc_ident.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_mc_ident.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_mc_ident.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_mc_ident.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_mc_ident.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_mc_ident.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_mc_ident.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_mc_ident.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_mc_ident.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_mc_ident.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_mc_ident.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_mc_ident.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_mc_ident.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_mc_ident.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_mc_ident.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_mc_ident.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_mc_ident.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_mc_ident.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_mc_ident.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_mc_ident.o
+ .text          0x00000000        0x0 build/stm32/dc/obj/firmware_mc_ident.o
+ .data          0x00000000        0x0 build/stm32/dc/obj/firmware_mc_ident.o
+ .bss           0x00000000        0x0 build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_macro   0x00000000      0xade build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_macro   0x00000000       0x60 build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_macro   0x00000000       0x2a build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_macro   0x00000000       0x5c build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_macro   0x00000000       0x3c build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_macro   0x00000000       0x34 build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_macro   0x00000000      0x190 build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_macro   0x00000000       0x57 build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_macro   0x00000000      0x370 build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_macro   0x00000000       0x16 build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_macro   0x00000000       0x4a build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_macro   0x00000000       0x34 build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_macro   0x00000000       0x10 build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_macro   0x00000000       0x52 build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_macro   0x00000000      0x1de build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_macro   0x00000000       0xec build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_macro   0x00000000       0x3c build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_macro   0x00000000       0x16 build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_macro   0x00000000      0x34e build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_macro   0x00000000       0x28 build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_macro   0x00000000       0x34 build/stm32/dc/obj/firmware_mc_ident.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_motor_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_motor_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_motor_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_motor_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_motor_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_motor_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_motor_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_motor_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_motor_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_motor_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_motor_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_motor_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_motor_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_motor_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_motor_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_motor_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_motor_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_motor_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_motor_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_motor_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_motor_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_motor_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_motor_ctrl.o
+ .text          0x00000000        0x0 build/stm32/dc/obj/firmware_motor_ctrl.o
+ .data          0x00000000        0x0 build/stm32/dc/obj/firmware_motor_ctrl.o
+ .bss           0x00000000        0x0 build/stm32/dc/obj/firmware_motor_ctrl.o
+ .text.mc_set_velocity
+                0x00000000       0x28 build/stm32/dc/obj/firmware_motor_ctrl.o
+ .text.mc_set_current
+                0x00000000       0x28 build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_macro   0x00000000      0xade build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_macro   0x00000000      0x34e build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_macro   0x00000000       0x28 build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_macro   0x00000000       0x34 build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_macro   0x00000000       0x60 build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_macro   0x00000000       0x2a build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_macro   0x00000000       0x5c build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_macro   0x00000000       0x3c build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_macro   0x00000000       0x34 build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_macro   0x00000000      0x190 build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_macro   0x00000000       0x57 build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_macro   0x00000000      0x370 build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_macro   0x00000000       0x16 build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_macro   0x00000000       0x4a build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_macro   0x00000000       0x34 build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_macro   0x00000000       0x10 build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_macro   0x00000000       0x52 build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_macro   0x00000000      0x1de build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_macro   0x00000000       0xec build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_macro   0x00000000       0x16 build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_macro   0x00000000       0x3c build/stm32/dc/obj/firmware_motor_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_node_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_node_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_node_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_node_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_node_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_node_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_node_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_node_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_node_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_node_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_node_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_node_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_node_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_node_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_node_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_node_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_node_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_node_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_node_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_node_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_node_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_node_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_node_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_node_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_node_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_node_sys.o
+ .text          0x00000000        0x0 build/stm32/dc/obj/firmware_node_sys.o
+ .data          0x00000000        0x0 build/stm32/dc/obj/firmware_node_sys.o
+ .bss           0x00000000        0x0 build/stm32/dc/obj/firmware_node_sys.o
+ .text.nsys_snapshot
+                0x00000000        0xc build/stm32/dc/obj/firmware_node_sys.o
+ .rodata.NSYS_N_PERSIST_STEP
+                0x00000000        0x4 build/stm32/dc/obj/firmware_node_sys.o
+ .rodata.NSYS_PERSIST_STEP
+                0x00000000       0x16 build/stm32/dc/obj/firmware_node_sys.o
+ .debug_macro   0x00000000      0xade build/stm32/dc/obj/firmware_node_sys.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_node_sys.o
+ .debug_macro   0x00000000      0x190 build/stm32/dc/obj/firmware_node_sys.o
+ .debug_macro   0x00000000      0x34e build/stm32/dc/obj/firmware_node_sys.o
+ .debug_macro   0x00000000      0x118 build/stm32/dc/obj/firmware_node_sys.o
+ .debug_macro   0x00000000       0x28 build/stm32/dc/obj/firmware_node_sys.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_node_sys.o
+ .debug_macro   0x00000000       0x60 build/stm32/dc/obj/firmware_node_sys.o
+ .debug_macro   0x00000000       0x2a build/stm32/dc/obj/firmware_node_sys.o
+ .debug_macro   0x00000000       0x5c build/stm32/dc/obj/firmware_node_sys.o
+ .debug_macro   0x00000000       0x3c build/stm32/dc/obj/firmware_node_sys.o
+ .debug_macro   0x00000000       0x34 build/stm32/dc/obj/firmware_node_sys.o
+ .debug_macro   0x00000000       0x57 build/stm32/dc/obj/firmware_node_sys.o
+ .debug_macro   0x00000000      0x370 build/stm32/dc/obj/firmware_node_sys.o
+ .debug_macro   0x00000000       0x16 build/stm32/dc/obj/firmware_node_sys.o
+ .debug_macro   0x00000000       0x4a build/stm32/dc/obj/firmware_node_sys.o
+ .debug_macro   0x00000000       0x34 build/stm32/dc/obj/firmware_node_sys.o
+ .debug_macro   0x00000000       0x10 build/stm32/dc/obj/firmware_node_sys.o
+ .debug_macro   0x00000000       0x52 build/stm32/dc/obj/firmware_node_sys.o
+ .debug_macro   0x00000000      0x1de build/stm32/dc/obj/firmware_node_sys.o
+ .debug_macro   0x00000000       0xec build/stm32/dc/obj/firmware_node_sys.o
+ .debug_macro   0x00000000       0x16 build/stm32/dc/obj/firmware_node_sys.o
+ .debug_macro   0x00000000       0x3c build/stm32/dc/obj/firmware_node_sys.o
+ .debug_macro   0x00000000       0x16 build/stm32/dc/obj/firmware_node_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_param_store.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_param_store.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_param_store.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_param_store.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_param_store.o
+ .text          0x00000000        0x0 build/stm32/dc/obj/firmware_param_store.o
+ .data          0x00000000        0x0 build/stm32/dc/obj/firmware_param_store.o
+ .bss           0x00000000        0x0 build/stm32/dc/obj/firmware_param_store.o
+ .debug_macro   0x00000000      0xade build/stm32/dc/obj/firmware_param_store.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_param_store.o
+ .debug_macro   0x00000000      0x34e build/stm32/dc/obj/firmware_param_store.o
+ .debug_macro   0x00000000      0x190 build/stm32/dc/obj/firmware_param_store.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .text          0x00000000        0x0 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .data          0x00000000        0x0 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .bss           0x00000000        0x0 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .text.sc_default_config
+                0x00000000       0x84 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .text.sc_init  0x00000000       0xc0 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .text.sc_reconfigure
+                0x00000000       0x48 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .text.sc_backlash_setup
+                0x00000000       0x40 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .text.sc_get_position
+                0x00000000       0x1c build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .text.sc_is_moving
+                0x00000000       0x3c build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .text.sc_enable
+                0x00000000       0x64 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .text.sc_disable
+                0x00000000        0xc build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .text.sc_external_fault
+                0x00000000       0x14 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .text.sc_clear_faults
+                0x00000000        0xc build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .text.sc_set_position
+                0x00000000       0x2c build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .text.sc_set_stream
+                0x00000000       0x4c build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .text.sc_quick_stop
+                0x00000000       0x50 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .text.sc_pos_tick_next
+                0x00000000        0xc build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .text.sc_output_encoder_update
+                0x00000000       0xa8 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .text.sc_isr   0x00000000      0x290 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_info    0x00000000     0x1156 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_abbrev  0x00000000      0x369 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_loclists
+                0x00000000      0x7f8 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_aranges
+                0x00000000       0x98 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_rnglists
+                0x00000000      0x139 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_macro   0x00000000      0x12b build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_macro   0x00000000      0xade build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_macro   0x00000000      0x34e build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_macro   0x00000000       0x2e build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_macro   0x00000000       0x60 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_macro   0x00000000       0x2a build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_macro   0x00000000       0x5c build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_macro   0x00000000       0x3c build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_macro   0x00000000       0x34 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_macro   0x00000000      0x190 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_macro   0x00000000       0x57 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_macro   0x00000000      0x370 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_macro   0x00000000       0x16 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_macro   0x00000000       0x4a build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_macro   0x00000000       0x34 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_macro   0x00000000       0x10 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_macro   0x00000000       0x52 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_macro   0x00000000      0x1de build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_macro   0x00000000       0xec build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_macro   0x00000000       0x16 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_macro   0x00000000       0x3c build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_line    0x00000000      0xb81 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_str     0x00000000     0x7510 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .comment       0x00000000       0x27 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .debug_frame   0x00000000      0x198 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .ARM.attributes
+                0x00000000       0x34 build/stm32/dc/obj/firmware_stepper_ctrl.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .text          0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .data          0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .bss           0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_macro   0x00000000      0xade build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_macro   0x00000000      0x190 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_macro   0x00000000      0x34e build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_macro   0x00000000      0x118 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_macro   0x00000000       0x28 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_macro   0x00000000       0x28 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_macro   0x00000000       0x3a build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .text          0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .data          0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .bss           0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .text.port_dev_type
+                0x00000000        0x4 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .text.port_isr_overrun
+                0x00000000        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000      0xade build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000       0x60 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000       0x2a build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000       0x5c build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000       0x3c build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000       0x34 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000      0x190 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000       0x57 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000      0x370 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000       0x16 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000       0x4a build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000       0x34 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000       0x10 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000       0x52 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000      0x1de build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000       0xec build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000      0x34e build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000      0x112 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000       0x28 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000       0x28 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000       0x34 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000       0x2e build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000       0x2f build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000       0x1c build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000       0xfb build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000     0x1011 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000      0x11f build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000    0x15e97 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000       0x6d build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000      0x136 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000       0x46 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000       0x28 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000       0x3a build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00000000       0x10 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .text          0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .data          0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .bss           0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .debug_macro   0x00000000      0xade build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .debug_macro   0x00000000      0x34e build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .debug_macro   0x00000000      0x118 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .debug_macro   0x00000000       0x2e build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .debug_macro   0x00000000       0x2f build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .debug_macro   0x00000000       0x1c build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .debug_macro   0x00000000       0xfb build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .debug_macro   0x00000000     0x1011 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .debug_macro   0x00000000      0x11f build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .debug_macro   0x00000000    0x15e97 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .debug_macro   0x00000000       0x6d build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .debug_macro   0x00000000      0x136 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .text          0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .data          0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .bss           0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .debug_macro   0x00000000      0xade build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .debug_macro   0x00000000      0x34e build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .debug_macro   0x00000000       0x46 build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .debug_macro   0x00000000       0x2e build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .debug_macro   0x00000000       0x2f build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .debug_macro   0x00000000       0x1c build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .debug_macro   0x00000000       0xfb build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .debug_macro   0x00000000     0x1011 build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .debug_macro   0x00000000      0x11f build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .debug_macro   0x00000000    0x15e97 build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .debug_macro   0x00000000       0x6d build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .debug_macro   0x00000000      0x136 build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .debug_macro   0x00000000       0x10 build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .text          0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .data          0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .bss           0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .debug_macro   0x00000000      0xade build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .debug_macro   0x00000000      0x34e build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .debug_macro   0x00000000       0x28 build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .debug_macro   0x00000000       0x2e build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .debug_macro   0x00000000       0x2f build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .debug_macro   0x00000000       0x1c build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .debug_macro   0x00000000       0xfb build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .debug_macro   0x00000000     0x1011 build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .debug_macro   0x00000000      0x11f build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .debug_macro   0x00000000    0x15e97 build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .debug_macro   0x00000000       0x6d build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .text          0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .data          0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .bss           0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .debug_macro   0x00000000      0xade build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .debug_macro   0x00000000      0x34e build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .debug_macro   0x00000000       0x2e build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .debug_macro   0x00000000       0x2f build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .debug_macro   0x00000000       0x1c build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .debug_macro   0x00000000       0xfb build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .debug_macro   0x00000000     0x1011 build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .debug_macro   0x00000000      0x11f build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .debug_macro   0x00000000    0x15e97 build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .debug_macro   0x00000000       0x6d build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .text          0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .data          0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .bss           0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .debug_info    0x00000000       0x69 build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .debug_abbrev  0x00000000       0x28 build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .debug_aranges
+                0x00000000       0x18 build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .debug_macro   0x00000000       0xd6 build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .debug_macro   0x00000000      0xade build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .debug_macro   0x00000000      0x34e build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .debug_macro   0x00000000       0x10 build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .debug_macro   0x00000000       0x2e build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .debug_macro   0x00000000       0x2f build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .debug_macro   0x00000000       0x1c build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .debug_macro   0x00000000       0xfb build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .debug_macro   0x00000000     0x1011 build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .debug_macro   0x00000000      0x11f build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .debug_macro   0x00000000    0x15e97 build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .debug_macro   0x00000000       0x6d build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .debug_macro   0x00000000      0x136 build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .debug_macro   0x00000000       0x10 build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .debug_macro   0x00000000       0x4c build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .debug_line    0x00000000      0x1e4 build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .debug_str     0x00000000    0x885bf build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .comment       0x00000000       0x27 build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .ARM.attributes
+                0x00000000       0x34 build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_as5047.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_as5047.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_as5047.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_as5047.o
+ .text          0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_lib_as5047.o
+ .data          0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_lib_as5047.o
+ .bss           0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_lib_as5047.o
+ .text.as5047_cmd_read
+                0x00000000       0x20 build/stm32/dc/obj/firmware_stm32_lib_as5047.o
+ .text.as5047_parity_ok
+                0x00000000       0x1c build/stm32/dc/obj/firmware_stm32_lib_as5047.o
+ .debug_macro   0x00000000      0xade build/stm32/dc/obj/firmware_stm32_lib_as5047.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_stm32_lib_as5047.o
+ .debug_macro   0x00000000      0x34e build/stm32/dc/obj/firmware_stm32_lib_as5047.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .text          0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .data          0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .bss           0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .debug_macro   0x00000000      0xade build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .debug_macro   0x00000000      0x34e build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .debug_macro   0x00000000       0x60 build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .debug_macro   0x00000000       0x2a build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .debug_macro   0x00000000       0x5c build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .debug_macro   0x00000000       0x3c build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .debug_macro   0x00000000       0x34 build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .debug_macro   0x00000000      0x190 build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .debug_macro   0x00000000       0x57 build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .debug_macro   0x00000000      0x370 build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .debug_macro   0x00000000       0x16 build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .debug_macro   0x00000000       0x4a build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .debug_macro   0x00000000       0x34 build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .debug_macro   0x00000000       0x10 build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .debug_macro   0x00000000       0x52 build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .debug_macro   0x00000000      0x1de build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .debug_macro   0x00000000       0xec build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_periph_calc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_periph_calc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_periph_calc.o
+ .text          0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_lib_periph_calc.o
+ .data          0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_lib_periph_calc.o
+ .bss           0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_lib_periph_calc.o
+ .text.usart_brr
+                0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_periph_calc.o
+ .debug_macro   0x00000000      0xade build/stm32/dc/obj/firmware_stm32_lib_periph_calc.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_stm32_lib_periph_calc.o
+ .debug_macro   0x00000000      0x34e build/stm32/dc/obj/firmware_stm32_lib_periph_calc.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_step_plan.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_step_plan.o
+ .text          0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_lib_step_plan.o
+ .data          0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_lib_step_plan.o
+ .bss           0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_lib_step_plan.o
+ .text.step_plan
+                0x00000000       0x74 build/stm32/dc/obj/firmware_stm32_lib_step_plan.o
+ .debug_info    0x00000000      0x1a4 build/stm32/dc/obj/firmware_stm32_lib_step_plan.o
+ .debug_abbrev  0x00000000       0xdc build/stm32/dc/obj/firmware_stm32_lib_step_plan.o
+ .debug_loclists
+                0x00000000      0x24b build/stm32/dc/obj/firmware_stm32_lib_step_plan.o
+ .debug_aranges
+                0x00000000       0x20 build/stm32/dc/obj/firmware_stm32_lib_step_plan.o
+ .debug_rnglists
+                0x00000000       0x13 build/stm32/dc/obj/firmware_stm32_lib_step_plan.o
+ .debug_macro   0x00000000       0x2a build/stm32/dc/obj/firmware_stm32_lib_step_plan.o
+ .debug_macro   0x00000000      0xade build/stm32/dc/obj/firmware_stm32_lib_step_plan.o
+ .debug_macro   0x00000000      0x34e build/stm32/dc/obj/firmware_stm32_lib_step_plan.o
+ .debug_line    0x00000000      0x12f build/stm32/dc/obj/firmware_stm32_lib_step_plan.o
+ .debug_str     0x00000000     0x39bf build/stm32/dc/obj/firmware_stm32_lib_step_plan.o
+ .comment       0x00000000       0x27 build/stm32/dc/obj/firmware_stm32_lib_step_plan.o
+ .debug_frame   0x00000000       0x34 build/stm32/dc/obj/firmware_stm32_lib_step_plan.o
+ .ARM.attributes
+                0x00000000       0x34 build/stm32/dc/obj/firmware_stm32_lib_step_plan.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .text          0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .data          0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .bss           0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .text.tmc_crc8
+                0x00000000       0x3c build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .text.tmc_write_frame
+                0x00000000       0x50 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .text.tmc_read_req
+                0x00000000       0x40 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .text.tmc_parse_reply
+                0x00000000       0x5c build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .text.tmc_current
+                0x00000000       0xe0 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .text.tmc_mres
+                0x00000000       0x2c build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .text.tmc_chopconf
+                0x00000000       0x14 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .text.tmc_ihold_irun
+                0x00000000       0x18 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_info    0x00000000      0x629 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_abbrev  0x00000000      0x213 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_loclists
+                0x00000000      0x4d0 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_aranges
+                0x00000000       0x58 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_rnglists
+                0x00000000       0xce build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_macro   0x00000000       0xf4 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_macro   0x00000000      0xade build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_macro   0x00000000      0x34e build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_macro   0x00000000       0x46 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_macro   0x00000000       0x60 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_macro   0x00000000       0x2a build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_macro   0x00000000       0x5c build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_macro   0x00000000       0x3c build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_macro   0x00000000       0x34 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_macro   0x00000000      0x190 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_macro   0x00000000       0x57 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_macro   0x00000000      0x370 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_macro   0x00000000       0x16 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_macro   0x00000000       0x4a build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_macro   0x00000000       0x34 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_macro   0x00000000       0x10 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_macro   0x00000000       0x52 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_macro   0x00000000      0x1de build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_macro   0x00000000       0xec build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_line    0x00000000      0x61b build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_str     0x00000000     0x70b7 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .comment       0x00000000       0x27 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .debug_frame   0x00000000       0xe4 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .ARM.attributes
+                0x00000000       0x34 build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .text          0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .data          0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .bss           0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .debug_macro   0x00000000      0xade build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .debug_macro   0x00000000      0x34e build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .debug_macro   0x00000000       0x2e build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .debug_macro   0x00000000       0x2f build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .debug_macro   0x00000000       0x1c build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .debug_macro   0x00000000       0xfb build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .debug_macro   0x00000000     0x1011 build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .debug_macro   0x00000000      0x11f build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .debug_macro   0x00000000    0x15e97 build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .debug_macro   0x00000000       0x6d build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .group         0x00000000        0xc build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .text          0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .data          0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .bss           0x00000000        0x0 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .debug_macro   0x00000000      0xade build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .debug_macro   0x00000000      0x34e build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .debug_macro   0x00000000       0x2e build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .debug_macro   0x00000000       0x2f build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .debug_macro   0x00000000       0x1c build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .debug_macro   0x00000000       0x22 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .debug_macro   0x00000000       0xfb build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .debug_macro   0x00000000     0x1011 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .debug_macro   0x00000000      0x11f build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .debug_macro   0x00000000    0x15e97 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .debug_macro   0x00000000       0x6d build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .debug_macro   0x00000000      0x118 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_lround.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_lround.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fmin.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fmin.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_log.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_log.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fmax.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fmax.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_nan.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_nan.o)
+ .text          0x00000000       0x94 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_floor.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_floor.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_floor.o)
+ .debug_info    0x00000000      0x18a /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_floor.o)
+ .debug_abbrev  0x00000000       0xf9 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_floor.o)
+ .debug_loclists
+                0x00000000      0x132 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_floor.o)
+ .debug_aranges
+                0x00000000       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_floor.o)
+ .debug_rnglists
+                0x00000000       0x13 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_floor.o)
+ .debug_line    0x00000000      0x23a /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_floor.o)
+ .debug_str     0x00000000      0x1e6 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_floor.o)
+ .comment       0x00000000       0x27 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_floor.o)
+ .debug_frame   0x00000000       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_floor.o)
+ .ARM.attributes
+                0x00000000       0x34 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_floor.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fpclassify.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fpclassify.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_log.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_log.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+ .ARM.extab     0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_dvmd_tls.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_dvmd_tls.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memset.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memset.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-errno.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-errno.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memcpy.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memcpy.o)
+ .ARM.extab     0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memcpy.o)
+ .eh_frame      0x00000000       0x2c /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memcpy.o)
+ .text          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-impure.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-impure.o)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH_VEC        0x08000000         0x00004000         xr
+FLASH_PAR        0x08004000         0x00008000         r
+FLASH            0x0800c000         0x000f4000         xr
+RAM              0x20000000         0x00020000         xrw
+CCMRAM           0x10000000         0x00010000         rw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD build/stm32/dc/obj/firmware_axis_dc.o
+LOAD build/stm32/dc/obj/firmware_axis_param.o
+LOAD build/stm32/dc/obj/firmware_axis_stepper.o
+LOAD build/stm32/dc/obj/firmware_backlash.o
+LOAD build/stm32/dc/obj/firmware_can_can_node.o
+LOAD build/stm32/dc/obj/firmware_can_canproto.o
+LOAD build/stm32/dc/obj/firmware_mc_ident.o
+LOAD build/stm32/dc/obj/firmware_motor_ctrl.o
+LOAD build/stm32/dc/obj/firmware_node_sys.o
+LOAD build/stm32/dc/obj/firmware_param_store.o
+LOAD build/stm32/dc/obj/firmware_stepper_ctrl.o
+LOAD build/stm32/dc/obj/firmware_stm32_app_node_main.o
+LOAD build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+LOAD build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+LOAD build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+LOAD build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+LOAD build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+LOAD build/stm32/dc/obj/firmware_stm32_drv_power_step.o
+LOAD build/stm32/dc/obj/firmware_stm32_lib_as5047.o
+LOAD build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+LOAD build/stm32/dc/obj/firmware_stm32_lib_periph_calc.o
+LOAD build/stm32/dc/obj/firmware_stm32_lib_step_plan.o
+LOAD build/stm32/dc/obj/firmware_stm32_lib_tmc2209.o
+LOAD build/stm32/dc/obj/firmware_stm32_sys_startup.o
+LOAD build/stm32/dc/obj/firmware_stm32_sys_sys.o
+LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a
+START GROUP
+LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a
+LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a
+END GROUP
+START GROUP
+LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a
+LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a
+LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libnosys.a
+END GROUP
+START GROUP
+LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a
+LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a
+LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libnosys.a
+END GROUP
+                0x00002000                        _stack_size = 0x2000
+                0x10010000                        _estack = (ORIGIN (CCMRAM) + LENGTH (CCMRAM))
+                0x1000e000                        _sstack = (_estack - _stack_size)
+                0x08004000                        __param_a = ORIGIN (FLASH_PAR)
+                0x08008000                        __param_b = (ORIGIN (FLASH_PAR) + 0x4000)
+
+.isr_vector     0x08000000      0x188
+                0x08000000                        . = ALIGN (0x4)
+ *(.isr_vector)
+ .isr_vector    0x08000000      0x188 build/stm32/dc/obj/firmware_stm32_sys_startup.o
+                0x08000000                g_vectors
+                0x08000188                        . = ALIGN (0x4)
+
+.text           0x0800c000     0x8730
+                0x0800c000                        . = ALIGN (0x4)
+ *(.text)
+ .text          0x0800c000       0x68 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_lround.o)
+                0x0800c000                lroundf
+ .text          0x0800c068       0x3c /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fmin.o)
+                0x0800c068                fminf
+ .text          0x0800c0a4       0x60 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_log.o)
+                0x0800c0a4                logf
+ .text          0x0800c104       0x3c /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fmax.o)
+                0x0800c104                fmaxf
+ .text          0x0800c140        0xc /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_nan.o)
+                0x0800c140                nanf
+ .text          0x0800c14c       0x38 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fpclassify.o)
+                0x0800c14c                __fpclassifyf
+ .text          0x0800c184      0x1f4 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_log.o)
+                0x0800c184                __ieee754_logf
+ .text          0x0800c378       0x30 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o)
+                0x0800c378                __aeabi_uldivmod
+ .text          0x0800c3a8      0x2bc /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+                0x0800c3a8                __udivmoddi4
+ .text          0x0800c664        0x4 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_dvmd_tls.o)
+                0x0800c664                __aeabi_ldiv0
+                0x0800c664                __aeabi_idiv0
+ .text          0x0800c668       0xa4 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memset.o)
+                0x0800c668                memset
+ .text          0x0800c70c        0xc /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-errno.o)
+                0x0800c70c                __errno
+ .text          0x0800c718      0x134 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memcpy.o)
+                0x0800c718                memcpy
+ *(.text*)
+ .text.dc_is_enabled
+                0x0800c84c        0xc build/stm32/dc/obj/firmware_axis_dc.o
+ .text.dc_is_moving
+                0x0800c858       0x40 build/stm32/dc/obj/firmware_axis_dc.o
+ .text.dc_current
+                0x0800c898        0x8 build/stm32/dc/obj/firmware_axis_dc.o
+ .text.dc_fault
+                0x0800c8a0        0x8 build/stm32/dc/obj/firmware_axis_dc.o
+ .text.dc_ident_start
+                0x0800c8a8        0x8 build/stm32/dc/obj/firmware_axis_dc.o
+ .text.dc_get_param
+                0x0800c8b0      0x280 build/stm32/dc/obj/firmware_axis_dc.o
+ .text.dc_set_param
+                0x0800cb30      0x338 build/stm32/dc/obj/firmware_axis_dc.o
+ .text.dc_position
+                0x0800ce68        0x4 build/stm32/dc/obj/firmware_axis_dc.o
+ .text.dc_clear_fault
+                0x0800ce6c        0x4 build/stm32/dc/obj/firmware_axis_dc.o
+ .text.dc_quick_stop
+                0x0800ce70        0x4 build/stm32/dc/obj/firmware_axis_dc.o
+ .text.dc_move_to
+                0x0800ce74        0xc build/stm32/dc/obj/firmware_axis_dc.o
+ .text.dc_stream
+                0x0800ce80        0x4 build/stm32/dc/obj/firmware_axis_dc.o
+ .text.dc_disable
+                0x0800ce84        0x4 build/stm32/dc/obj/firmware_axis_dc.o
+ .text.dc_enable
+                0x0800ce88       0x1c build/stm32/dc/obj/firmware_axis_dc.o
+ .text.axis_dc_bind
+                0x0800cea4       0x84 build/stm32/dc/obj/firmware_axis_dc.o
+                0x0800cea4                axis_dc_bind
+ .text.ap_find  0x0800cf28       0x30 build/stm32/dc/obj/firmware_axis_param.o
+                0x0800cf28                ap_find
+ .text.ap_round
+                0x0800cf58       0x44 build/stm32/dc/obj/firmware_axis_param.o
+                0x0800cf58                ap_round
+ .text.ap_get   0x0800cf9c       0x78 build/stm32/dc/obj/firmware_axis_param.o
+                0x0800cf9c                ap_get
+ .text.ap_put   0x0800d014       0x40 build/stm32/dc/obj/firmware_axis_param.o
+                0x0800d014                ap_put
+ .text.keep_threshold
+                0x0800d054       0x8c build/stm32/dc/obj/firmware_backlash.o
+ .text.bl_init  0x0800d0e0       0xa4 build/stm32/dc/obj/firmware_backlash.o
+                0x0800d0e0                bl_init
+ .text.bl_set_load
+                0x0800d184       0x60 build/stm32/dc/obj/firmware_backlash.o
+                0x0800d184                bl_set_load
+ .text.bl_reset
+                0x0800d1e4       0x30 build/stm32/dc/obj/firmware_backlash.o
+                0x0800d1e4                bl_reset
+ .text.bl_step  0x0800d214      0xb80 build/stm32/dc/obj/firmware_backlash.o
+                0x0800d214                bl_step
+ .text.cn_init  0x0800dd94       0x2c build/stm32/dc/obj/firmware_can_can_node.o
+                0x0800dd94                cn_init
+ .text.cn_set_ext_cmd
+                0x0800ddc0        0x8 build/stm32/dc/obj/firmware_can_can_node.o
+                0x0800ddc0                cn_set_ext_cmd
+ .text.cn_state
+                0x0800ddc8       0x3c build/stm32/dc/obj/firmware_can_can_node.o
+                0x0800ddc8                cn_state
+ .text.send_info
+                0x0800de04       0x4c build/stm32/dc/obj/firmware_can_can_node.o
+ .text.cn_ack   0x0800de50       0x28 build/stm32/dc/obj/firmware_can_can_node.o
+                0x0800de50                cn_ack
+ .text.cn_rx    0x0800de78      0x548 build/stm32/dc/obj/firmware_can_can_node.o
+                0x0800de78                cn_rx
+ .text.cn_tick_1ms
+                0x0800e3c0      0x13c build/stm32/dc/obj/firmware_can_can_node.o
+                0x0800e3c0                cn_tick_1ms
+ .text.cp_enc_status
+                0x0800e4fc       0x44 build/stm32/dc/obj/firmware_can_canproto.o
+                0x0800e4fc                cp_enc_status
+ .text.cp_enc_ack
+                0x0800e540       0x24 build/stm32/dc/obj/firmware_can_canproto.o
+                0x0800e540                cp_enc_ack
+ .text.cp_enc_presp
+                0x0800e564       0x34 build/stm32/dc/obj/firmware_can_canproto.o
+                0x0800e564                cp_enc_presp
+ .text.cp_enc_info
+                0x0800e598       0x38 build/stm32/dc/obj/firmware_can_canproto.o
+                0x0800e598                cp_enc_info
+ .text.cp_dec_estop
+                0x0800e5d0       0x18 build/stm32/dc/obj/firmware_can_canproto.o
+                0x0800e5d0                cp_dec_estop
+ .text.cp_dec_stream
+                0x0800e5e8       0x58 build/stm32/dc/obj/firmware_can_canproto.o
+                0x0800e5e8                cp_dec_stream
+ .text.cp_dec_cmd
+                0x0800e640       0x4c build/stm32/dc/obj/firmware_can_canproto.o
+                0x0800e640                cp_dec_cmd
+ .text.cp_dec_preq
+                0x0800e68c       0x48 build/stm32/dc/obj/firmware_can_canproto.o
+                0x0800e68c                cp_dec_preq
+ .text.cp_rad_to_cdeg
+                0x0800e6d4       0x10 build/stm32/dc/obj/firmware_can_canproto.o
+                0x0800e6d4                cp_rad_to_cdeg
+ .text.cp_cdeg_to_rad
+                0x0800e6e4       0x18 build/stm32/dc/obj/firmware_can_canproto.o
+                0x0800e6e4                cp_cdeg_to_rad
+ .text.count_levels
+                0x0800e6fc       0x84 build/stm32/dc/obj/firmware_mc_ident.o
+ .text.window_eval
+                0x0800e780      0x45c build/stm32/dc/obj/firmware_mc_ident.o
+ .text.ls_solve
+                0x0800ebdc      0x268 build/stm32/dc/obj/firmware_mc_ident.o
+ .text.level_open
+                0x0800ee44       0x78 build/stm32/dc/obj/firmware_mc_ident.o
+ .text.excursion
+                0x0800eebc       0x64 build/stm32/dc/obj/firmware_mc_ident.o
+ .text.l_solve.constprop.0
+                0x0800ef20      0x374 build/stm32/dc/obj/firmware_mc_ident.o
+ .text.mci_stop
+                0x0800f294       0x34 build/stm32/dc/obj/firmware_mc_ident.o
+                0x0800f294                mci_stop
+ .text.mc_ident_start
+                0x0800f2c8      0x160 build/stm32/dc/obj/firmware_mc_ident.o
+                0x0800f2c8                mc_ident_start
+ .text.mci_isr  0x0800f428     0x1658 build/stm32/dc/obj/firmware_mc_ident.o
+                0x0800f428                mci_isr
+ .text.mc_default_config
+                0x08010a80       0xe0 build/stm32/dc/obj/firmware_motor_ctrl.o
+                0x08010a80                mc_default_config
+ .text.mc_backlash_setup
+                0x08010b60       0x90 build/stm32/dc/obj/firmware_motor_ctrl.o
+                0x08010b60                mc_backlash_setup
+ .text.mc_compute_gains
+                0x08010bf0       0x9c build/stm32/dc/obj/firmware_motor_ctrl.o
+                0x08010bf0                mc_compute_gains
+ .text.mc_init  0x08010c8c       0xd4 build/stm32/dc/obj/firmware_motor_ctrl.o
+                0x08010c8c                mc_init
+ .text.mc_reconfigure
+                0x08010d60       0xc4 build/stm32/dc/obj/firmware_motor_ctrl.o
+                0x08010d60                mc_reconfigure
+ .text.mc_get_position
+                0x08010e24       0x18 build/stm32/dc/obj/firmware_motor_ctrl.o
+                0x08010e24                mc_get_position
+ .text.mc_enable
+                0x08010e3c       0xd0 build/stm32/dc/obj/firmware_motor_ctrl.o
+                0x08010e3c                mc_enable
+ .text.mc_disable
+                0x08010f0c       0x2c build/stm32/dc/obj/firmware_motor_ctrl.o
+                0x08010f0c                mc_disable
+ .text.mc_external_fault
+                0x08010f38       0x3c build/stm32/dc/obj/firmware_motor_ctrl.o
+                0x08010f38                mc_external_fault
+ .text.mc_clear_faults
+                0x08010f74        0xc build/stm32/dc/obj/firmware_motor_ctrl.o
+                0x08010f74                mc_clear_faults
+ .text.mc_set_position
+                0x08010f80       0x30 build/stm32/dc/obj/firmware_motor_ctrl.o
+                0x08010f80                mc_set_position
+ .text.mc_set_stream
+                0x08010fb0       0x3c build/stm32/dc/obj/firmware_motor_ctrl.o
+                0x08010fb0                mc_set_stream
+ .text.mc_quick_stop
+                0x08010fec       0x54 build/stm32/dc/obj/firmware_motor_ctrl.o
+                0x08010fec                mc_quick_stop
+ .text.mc_output_encoder_update
+                0x08011040       0x98 build/stm32/dc/obj/firmware_motor_ctrl.o
+                0x08011040                mc_output_encoder_update
+ .text.mc_pos_tick_next
+                0x080110d8        0xc build/stm32/dc/obj/firmware_motor_ctrl.o
+                0x080110d8                mc_pos_tick_next
+ .text.mc_isr   0x080110e4      0x700 build/stm32/dc/obj/firmware_motor_ctrl.o
+                0x080110e4                mc_isr
+ .text.o_enable
+                0x080117e4       0x6c build/stm32/dc/obj/firmware_node_sys.o
+ .text.o_move_to
+                0x08011850       0x14 build/stm32/dc/obj/firmware_node_sys.o
+ .text.o_clear_fault
+                0x08011864       0x20 build/stm32/dc/obj/firmware_node_sys.o
+ .text.o_is_enabled
+                0x08011884       0x10 build/stm32/dc/obj/firmware_node_sys.o
+ .text.o_is_moving
+                0x08011894        0x8 build/stm32/dc/obj/firmware_node_sys.o
+ .text.o_position
+                0x0801189c        0x8 build/stm32/dc/obj/firmware_node_sys.o
+ .text.o_current
+                0x080118a4        0x8 build/stm32/dc/obj/firmware_node_sys.o
+ .text.o_fault  0x080118ac        0x8 build/stm32/dc/obj/firmware_node_sys.o
+ .text.o_set_param
+                0x080118b4       0xa0 build/stm32/dc/obj/firmware_node_sys.o
+ .text.o_get_param
+                0x08011954      0x144 build/stm32/dc/obj/firmware_node_sys.o
+ .text.go_off   0x08011a98       0x2c build/stm32/dc/obj/firmware_node_sys.o
+ .text.o_disable
+                0x08011ac4       0x54 build/stm32/dc/obj/firmware_node_sys.o
+ .text.o_stream
+                0x08011b18       0x14 build/stm32/dc/obj/firmware_node_sys.o
+ .text.o_quick_stop
+                0x08011b2c       0x2c build/stm32/dc/obj/firmware_node_sys.o
+ .text.nsys_snapshot.part.0
+                0x08011b58       0x6c build/stm32/dc/obj/firmware_node_sys.o
+ .text.on_cmd   0x08011bc4      0x13c build/stm32/dc/obj/firmware_node_sys.o
+ .text.nsys_init
+                0x08011d00       0xdc build/stm32/dc/obj/firmware_node_sys.o
+                0x08011d00                nsys_init
+ .text.nsys_axis
+                0x08011ddc        0x4 build/stm32/dc/obj/firmware_node_sys.o
+                0x08011ddc                nsys_axis
+ .text.nsys_attach
+                0x08011de0       0x10 build/stm32/dc/obj/firmware_node_sys.o
+                0x08011de0                nsys_attach
+ .text.nsys_load
+                0x08011df0       0xe4 build/stm32/dc/obj/firmware_node_sys.o
+                0x08011df0                nsys_load
+ .text.nsys_node_id
+                0x08011ed4        0x8 build/stm32/dc/obj/firmware_node_sys.o
+                0x08011ed4                nsys_node_id
+ .text.nsys_set_boot_info
+                0x08011edc        0x8 build/stm32/dc/obj/firmware_node_sys.o
+                0x08011edc                nsys_set_boot_info
+ .text.nsys_set_flag
+                0x08011ee4       0x18 build/stm32/dc/obj/firmware_node_sys.o
+                0x08011ee4                nsys_set_flag
+ .text.nsys_tick_1ms
+                0x08011efc      0x23c build/stm32/dc/obj/firmware_node_sys.o
+                0x08011efc                nsys_tick_1ms
+ .text.nsys_brake_release
+                0x08012138        0x8 build/stm32/dc/obj/firmware_node_sys.o
+                0x08012138                nsys_brake_release
+ .text.nsys_save_take
+                0x08012140       0x2c build/stm32/dc/obj/firmware_node_sys.o
+                0x08012140                nsys_save_take
+ .text.nsys_save_done
+                0x0801216c       0x50 build/stm32/dc/obj/firmware_node_sys.o
+                0x0801216c                nsys_save_done
+ .text.nsys_reboot_due
+                0x080121bc       0x1c build/stm32/dc/obj/firmware_node_sys.o
+                0x080121bc                nsys_reboot_due
+ .text.rec_crc  0x080121d8       0x98 build/stm32/dc/obj/firmware_param_store.o
+ .text.write_at
+                0x08012270      0x110 build/stm32/dc/obj/firmware_param_store.o
+ .text.scan     0x08012380      0x1d8 build/stm32/dc/obj/firmware_param_store.o
+ .text.ps_crc32
+                0x08012558       0x40 build/stm32/dc/obj/firmware_param_store.o
+                0x08012558                ps_crc32
+ .text.ps_open  0x08012598       0x30 build/stm32/dc/obj/firmware_param_store.o
+                0x08012598                ps_open
+ .text.ps_data  0x080125c8       0x28 build/stm32/dc/obj/firmware_param_store.o
+                0x080125c8                ps_data
+ .text.ps_save  0x080125f0      0x104 build/stm32/dc/obj/firmware_param_store.o
+                0x080125f0                ps_save
+ .text.ps_prepare_spare
+                0x080126f4       0xe8 build/stm32/dc/obj/firmware_param_store.o
+                0x080126f4                ps_prepare_spare
+ .text.cn_send  0x080127dc        0x8 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .text.read_param
+                0x080127e4       0x58 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .text.node_tick_1ms
+                0x0801283c       0x48 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+                0x0801283c                node_tick_1ms
+ .text.node_brake_release
+                0x08012884        0xc build/stm32/dc/obj/firmware_stm32_app_node_main.o
+                0x08012884                node_brake_release
+ .text.node_set_flag
+                0x08012890       0x10 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+                0x08012890                node_set_flag
+ .text.startup.main
+                0x080128a0      0x2c8 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+                0x080128a0                main
+ .text.port_gpio_safe
+                0x08012b68      0x150 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+                0x08012b68                port_gpio_safe
+ .text.port_emergency_off
+                0x08012cb8       0x28 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+                0x08012cb8                port_emergency_off
+ .text.port_core_init
+                0x08012ce0       0x44 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+                0x08012ce0                port_core_init
+ .text.port_inner_axis
+                0x08012d24        0x8 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+                0x08012d24                port_inner_axis
+ .text.port_ext_fault
+                0x08012d2c        0xc build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+                0x08012d2c                port_ext_fault
+ .text.port_clear_hw
+                0x08012d38       0x1c build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+                0x08012d38                port_clear_hw
+ .text.port_start
+                0x08012d54       0x10 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+                0x08012d54                port_start
+ .text.port_background
+                0x08012d64        0x4 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+                0x08012d64                port_background
+ .text.port_isr_load
+                0x08012d68       0x34 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+                0x08012d68                port_isr_load
+ .text.port_enc_errors
+                0x08012d9c       0x18 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+                0x08012d9c                port_enc_errors
+ .text.ADC_IRQHandler
+                0x08012db4      0x314 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+                0x08012db4                ADC_IRQHandler
+ .text.filters  0x080130c8       0x84 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .text.enter_init
+                0x0801314c       0x5c build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .text.pins_and_clock
+                0x080131a8       0xbc build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .text.can_selftest
+                0x08013264       0xd8 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+                0x08013264                can_selftest
+ .text.can_init
+                0x0801333c       0xa0 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+                0x0801333c                can_init
+ .text.can_send
+                0x080133dc       0x60 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+                0x080133dc                can_send
+ .text.can_recv
+                0x0801343c       0x50 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+                0x0801343c                can_recv
+ .text.CAN1_TX_IRQHandler
+                0x0801348c       0xcc build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+                0x0801348c                CAN1_TX_IRQHandler
+ .text.CAN1_RX0_IRQHandler
+                0x08013558      0x100 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+                0x08013558                CAN1_RX0_IRQHandler
+ .text.CAN1_SCE_IRQHandler
+                0x08013658       0x20 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+                0x08013658                CAN1_SCE_IRQHandler
+ .text.can_get_stats
+                0x08013678       0x28 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+                0x08013678                can_get_stats
+ .text.can_err_word
+                0x080136a0       0x34 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+                0x080136a0                can_err_word
+ .text.enc_init
+                0x080136d4      0x120 build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+                0x080136d4                enc_init
+ .text.enc_read
+                0x080137f4       0xc8 build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+                0x080137f4                enc_read
+ .text.enc_state
+                0x080138bc        0x8 build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+                0x080138bc                enc_state
+ .text.st_erase
+                0x080138c4        0xc build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .text.st_program
+                0x080138d0       0x2c build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .text.flash_store_init
+                0x080138fc       0x30 build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+                0x080138fc                flash_store_init
+ .text.power_dc_init
+                0x0801392c      0x30c build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+                0x0801392c                power_dc_init
+ .text.bridge_set
+                0x08013c38       0xa0 build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+                0x08013c38                bridge_set
+ .text.bridge_off
+                0x08013cd8       0x18 build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+                0x08013cd8                bridge_off
+ .text.TIM1_BRK_TIM9_IRQHandler
+                0x08013cf0       0x20 build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+                0x08013cf0                TIM1_BRK_TIM9_IRQHandler
+ .text.bridge_brk_latched
+                0x08013d10        0xc build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+                0x08013d10                bridge_brk_latched
+ .text.bridge_brk_active
+                0x08013d1c       0x14 build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+                0x08013d1c                bridge_brk_active
+ .text.bridge_brk_clear
+                0x08013d30       0x18 build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+                0x08013d30                bridge_brk_clear
+ .text.as5047_init
+                0x08013d48       0x18 build/stm32/dc/obj/firmware_stm32_lib_as5047.o
+                0x08013d48                as5047_init
+ .text.as5047_frames
+                0x08013d60       0x68 build/stm32/dc/obj/firmware_stm32_lib_as5047.o
+                0x08013d60                as5047_frames
+ .text.as5047_result
+                0x08013dc8      0x13c build/stm32/dc/obj/firmware_stm32_lib_as5047.o
+                0x08013dc8                as5047_result
+ .text.ntc_temp
+                0x08013f04       0xa0 build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+                0x08013f04                ntc_temp
+ .text.bxcan_timing
+                0x08013fa4      0x104 build/stm32/dc/obj/firmware_stm32_lib_periph_calc.o
+                0x08013fa4                bxcan_timing
+ .text.bxcan_btr
+                0x080140a8       0x20 build/stm32/dc/obj/firmware_stm32_lib_periph_calc.o
+                0x080140a8                bxcan_btr
+ .text.adc_jsqr
+                0x080140c8       0x34 build/stm32/dc/obj/firmware_stm32_lib_periph_calc.o
+                0x080140c8                adc_jsqr
+ .text.Default_Handler
+                0x080140fc       0x14 build/stm32/dc/obj/firmware_stm32_sys_startup.o
+                0x080140fc                RTC_Alarm_IRQHandler
+                0x080140fc                EXTI2_IRQHandler
+                0x080140fc                TIM8_CC_IRQHandler
+                0x080140fc                DebugMon_Handler
+                0x080140fc                TIM1_CC_IRQHandler
+                0x080140fc                DMA2_Stream5_IRQHandler
+                0x080140fc                DMA1_Stream5_IRQHandler
+                0x080140fc                SysTick_Handler
+                0x080140fc                PVD_IRQHandler
+                0x080140fc                SDIO_IRQHandler
+                0x080140fc                TAMP_STAMP_IRQHandler
+                0x080140fc                PendSV_Handler
+                0x080140fc                CAN2_RX1_IRQHandler
+                0x080140fc                EXTI3_IRQHandler
+                0x080140fc                TIM8_TRG_COM_TIM14_IRQHandler
+                0x080140fc                TIM1_UP_TIM10_IRQHandler
+                0x080140fc                TIM8_UP_TIM13_IRQHandler
+                0x080140fc                I2C3_ER_IRQHandler
+                0x080140fc                EXTI0_IRQHandler
+                0x080140fc                I2C2_EV_IRQHandler
+                0x080140fc                DMA1_Stream2_IRQHandler
+                0x080140fc                FPU_IRQHandler
+                0x080140fc                OTG_HS_WKUP_IRQHandler
+                0x080140fc                CAN2_SCE_IRQHandler
+                0x080140fc                DMA2_Stream2_IRQHandler
+                0x080140fc                SPI1_IRQHandler
+                0x080140fc                TIM6_DAC_IRQHandler
+                0x080140fc                DCMI_IRQHandler
+                0x080140fc                CAN2_RX0_IRQHandler
+                0x080140fc                DMA2_Stream3_IRQHandler
+                0x080140fc                USART6_IRQHandler
+                0x080140fc                USART3_IRQHandler
+                0x080140fc                CAN1_RX1_IRQHandler
+                0x080140fc                UART5_IRQHandler
+                0x080140fc                DMA2_Stream0_IRQHandler
+                0x080140fc                TIM4_IRQHandler
+                0x080140fc                I2C1_EV_IRQHandler
+                0x080140fc                DMA1_Stream6_IRQHandler
+                0x080140fc                DMA1_Stream1_IRQHandler
+                0x080140fc                UART4_IRQHandler
+                0x080140fc                TIM3_IRQHandler
+                0x080140fc                RCC_IRQHandler
+                0x080140fc                TIM8_BRK_TIM12_IRQHandler
+                0x080140fc                Default_Handler
+                0x080140fc                EXTI15_10_IRQHandler
+                0x080140fc                DMA1_Stream7_IRQHandler
+                0x080140fc                TIM7_IRQHandler
+                0x080140fc                CAN2_TX_IRQHandler
+                0x080140fc                TIM5_IRQHandler
+                0x080140fc                DMA2_Stream7_IRQHandler
+                0x080140fc                I2C3_EV_IRQHandler
+                0x080140fc                EXTI9_5_IRQHandler
+                0x080140fc                RTC_WKUP_IRQHandler
+                0x080140fc                ETH_WKUP_IRQHandler
+                0x080140fc                SPI2_IRQHandler
+                0x080140fc                OTG_HS_EP1_IN_IRQHandler
+                0x080140fc                DMA1_Stream0_IRQHandler
+                0x080140fc                SVC_Handler
+                0x080140fc                EXTI4_IRQHandler
+                0x080140fc                RNG_IRQHandler
+                0x080140fc                FSMC_IRQHandler
+                0x080140fc                ETH_IRQHandler
+                0x080140fc                OTG_HS_EP1_OUT_IRQHandler
+                0x080140fc                WWDG_IRQHandler
+                0x080140fc                TIM2_IRQHandler
+                0x080140fc                OTG_FS_WKUP_IRQHandler
+                0x080140fc                TIM1_TRG_COM_TIM11_IRQHandler
+                0x080140fc                OTG_HS_IRQHandler
+                0x080140fc                EXTI1_IRQHandler
+                0x080140fc                USART2_IRQHandler
+                0x080140fc                I2C2_ER_IRQHandler
+                0x080140fc                DMA2_Stream1_IRQHandler
+                0x080140fc                FLASH_IRQHandler
+                0x080140fc                DMA2_Stream4_IRQHandler
+                0x080140fc                USART1_IRQHandler
+                0x080140fc                OTG_FS_IRQHandler
+                0x080140fc                SPI3_IRQHandler
+                0x080140fc                DMA1_Stream4_IRQHandler
+                0x080140fc                I2C1_ER_IRQHandler
+                0x080140fc                DMA2_Stream6_IRQHandler
+                0x080140fc                DMA1_Stream3_IRQHandler
+ .text.Reset_Handler
+                0x08014110       0x24 build/stm32/dc/obj/firmware_stm32_sys_startup.o
+                0x08014110                Reset_Handler
+ .text.reset_c  0x08014134       0x80 build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .text.__NVIC_SystemReset
+                0x080141b4       0x24 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .text.sys_clock_init
+                0x080141d8       0xe4 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+                0x080141d8                sys_clock_init
+ .text.sys_reset_cause
+                0x080142bc       0x98 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+                0x080142bc                sys_reset_cause
+ .text.crash_c  0x08014354       0x50 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+                0x08014354                crash_c
+ .text.HardFault_Handler
+                0x080143a4       0x14 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+                0x080143a4                HardFault_Handler
+ .text.MemManage_Handler
+                0x080143b8       0x14 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+                0x080143b8                MemManage_Handler
+ .text.BusFault_Handler
+                0x080143cc       0x14 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+                0x080143cc                BusFault_Handler
+ .text.UsageFault_Handler
+                0x080143e0       0x14 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+                0x080143e0                UsageFault_Handler
+ .text.nmi_c    0x080143f4       0x1c build/stm32/dc/obj/firmware_stm32_sys_sys.o
+                0x080143f4                nmi_c
+ .text.NMI_Handler
+                0x08014410       0x14 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+                0x08014410                NMI_Handler
+ .text.sys_iwdg_start
+                0x08014424       0x50 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+                0x08014424                sys_iwdg_start
+ .text.sys_dwt_init
+                0x08014474       0x28 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+                0x08014474                sys_dwt_init
+ .text.sys_delay_cycles
+                0x0801449c       0x14 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+                0x0801449c                sys_delay_cycles
+ .text.sys_stack_free
+                0x080144b0       0x30 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+                0x080144b0                sys_stack_free
+ .text.sys_stack_free.__stub
+                0x080144e0        0x8 linker stubs
+ *(.glue_7)
+ .glue_7        0x080144e8        0x0 linker stubs
+ *(.glue_7t)
+ .glue_7t       0x080144e8        0x0 linker stubs
+ *(.eh_frame)
+ *(.init)
+ *(.fini)
+                0x080144e8                        . = ALIGN (0x4)
+ *(.rodata)
+ .rodata        0x080144e8       0x10 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .rodata        0x080144f8        0x8 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .rodata        0x08014500        0x3 build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ *(.rodata*)
+ *fill*         0x08014503        0x1 
+ .rodata.DC_PAR
+                0x08014504      0x170 build/stm32/dc/obj/firmware_axis_dc.o
+ .rodata.LEVELS
+                0x08014674       0x18 build/stm32/dc/obj/firmware_mc_ident.o
+ .rodata.NSYS_N_PERSIST_DC
+                0x0801468c        0x4 build/stm32/dc/obj/firmware_node_sys.o
+                0x0801468c                NSYS_N_PERSIST_DC
+ .rodata.NSYS_PERSIST_DC
+                0x08014690       0x24 build/stm32/dc/obj/firmware_node_sys.o
+                0x08014690                NSYS_PERSIST_DC
+ .rodata.CRC_NIB
+                0x080146b4       0x40 build/stm32/dc/obj/firmware_param_store.o
+ .rodata.nc.0   0x080146f4       0x24 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .rodata.NTC    0x08014718       0x14 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .rodata.str1.4
+                0x0801472c        0x1 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_log.o)
+                0x08014730                        . = ALIGN (0x4)
+ *fill*         0x0801472d        0x3 
+                0x08014730                        _etext = .
+
+.vfp11_veneer   0x08014730        0x0
+ .vfp11_veneer  0x08014730        0x0 linker stubs
+
+.v4_bx          0x08014730        0x0
+ .v4_bx         0x08014730        0x0 linker stubs
+
+.iplt           0x08014730        0x0
+ .iplt          0x08014730        0x0 build/stm32/dc/obj/firmware_axis_dc.o
+
+.ARM.extab
+ *(.ARM.extab* .gnu.linkonce.armextab.*)
+
+.ARM.exidx      0x08014730        0x8
+                0x08014730                        __exidx_start = .
+ *(.ARM.exidx*)
+ .ARM.exidx     0x08014730        0x8 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+ .ARM.exidx     0x08014738        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memcpy.o)
+                                  0x8 (size before relaxing)
+                0x08014738                        __exidx_end = .
+
+.rel.dyn        0x08014738        0x0
+ .rel.iplt      0x08014738        0x0 build/stm32/dc/obj/firmware_axis_dc.o
+
+.preinit_array
+ *(.preinit_array*)
+
+.init_array
+ *(SORT_BY_NAME(.init_array.*))
+ *(.init_array*)
+
+.fini_array
+ *(SORT_BY_NAME(.fini_array.*))
+ *(.fini_array*)
+                0x08014738                        _sidata = LOADADDR (.data)
+
+.data           0x20000000      0x280 load address 0x08014738
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sdata = .
+ *(.ramfunc)
+ .ramfunc       0x20000000      0x228 build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+                0x20000000                flash_erase_sector
+                0x200000b0                flash_program
+                0x2000018c                flash_ensure_bor3
+ *(.ramfunc*)
+ *(.data)
+ .data          0x20000228       0x50 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-impure.o)
+                0x20000228                _impure_ptr
+                0x2000022c                _impure_data
+ *(.data*)
+ .data.i_off    0x20000278        0x4 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .data.SystemCoreClock
+                0x2000027c        0x4 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+                0x2000027c                SystemCoreClock
+                0x20000280                        . = ALIGN (0x4)
+                0x20000280                        _edata = .
+
+.igot.plt       0x20000280        0x0 load address 0x080149b8
+ .igot.plt      0x20000280        0x0 build/stm32/dc/obj/firmware_axis_dc.o
+
+.bss            0x20000280      0xe6c load address 0x080149b8
+                0x20000280                        . = ALIGN (0x4)
+                0x20000280                        _sbss = .
+ *(.bss)
+ *(.bss*)
+ .bss.g_stack_free
+                0x20000280        0x4 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .bss.g_ms      0x20000284        0x4 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .bss.g_fl      0x20000288       0x18 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .bss.g_ps      0x200002a0       0x2c build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .bss.g_ns      0x200002cc      0x3d4 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .bss.g_cn      0x200006a0       0x6c build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .bss.g_hb      0x2000070c        0x4 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+                0x2000070c                g_hb
+ .bss.isr_over  0x20000710        0x4 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .bss.isr_max   0x20000714        0x4 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .bss.gate_reset
+                0x20000718        0x1 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ *fill*         0x20000719        0x3 
+ .bss.off_ms    0x2000071c        0x4 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .bss.enc_fail  0x20000720        0x1 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .bss.ntc_init  0x20000721        0x1 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ *fill*         0x20000722        0x2 
+ .bss.ntc_f     0x20000724        0x4 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .bss.isense_ok
+                0x20000728        0x1 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .bss.cal_done  0x20000729        0x1 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ *fill*         0x2000072a        0x2 
+ .bss.cal_n     0x2000072c        0x4 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .bss.cal_acc   0x20000730        0x4 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .bss.g_ax      0x20000734       0x40 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .bss.g_mc      0x20000774      0x628 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .bss.st        0x20000d9c       0x18 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .bss.tx_t      0x20000db4        0x4 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .bss.tx_h      0x20000db8        0x4 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .bss.rx_t      0x20000dbc        0x4 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .bss.rx_h      0x20000dc0        0x4 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .bss.txq       0x20000dc4      0x180 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .bss.rxq       0x20000f44      0x180 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .bss.g_as      0x200010c4       0x24 build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .bss.brk_latched
+                0x200010e8        0x1 build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ *(COMMON)
+                0x200010ec                        . = ALIGN (0x4)
+ *fill*         0x200010e9        0x3 
+                0x200010ec                        _ebss = .
+
+.noinit         0x200010ec       0x2c load address 0x080149b8
+                0x200010ec                        . = ALIGN (0x4)
+ *(.noinit)
+ .noinit        0x200010ec       0x2c build/stm32/dc/obj/firmware_stm32_sys_sys.o
+                0x200010ec                g_crash
+ *(.noinit*)
+                0x20001118                        . = ALIGN (0x4)
+
+.stack          0x10000000     0x2000
+                0x10000000                        . = ALIGN (0x8)
+                0x10002000                        . = (. + _stack_size)
+ *fill*         0x10000000     0x2000 
+OUTPUT(build/stm32/dc/node_dc.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x00000000    0x19a84
+ .debug_info    0x00000000     0x1d29 build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_info    0x00001d29      0x373 build/stm32/dc/obj/firmware_axis_param.o
+ .debug_info    0x0000209c      0xd46 build/stm32/dc/obj/firmware_backlash.o
+ .debug_info    0x00002de2     0x187d build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_info    0x0000465f     0x1104 build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_info    0x00005763     0x401a build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_info    0x0000977d     0x20e1 build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_info    0x0000b85e     0x19ef build/stm32/dc/obj/firmware_node_sys.o
+ .debug_info    0x0000d24d      0xfc8 build/stm32/dc/obj/firmware_param_store.o
+ .debug_info    0x0000e215     0x1abc build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_info    0x0000fcd1     0x25c6 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_info    0x00012297     0x18e0 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .debug_info    0x00013b77      0xa3f build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .debug_info    0x000145b6      0x6d9 build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .debug_info    0x00014c8f     0x14ba build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .debug_info    0x00016149      0x4b7 build/stm32/dc/obj/firmware_stm32_lib_as5047.o
+ .debug_info    0x00016600      0x1b4 build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .debug_info    0x000167b4      0x349 build/stm32/dc/obj/firmware_stm32_lib_periph_calc.o
+ .debug_info    0x00016afd      0x45b build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .debug_info    0x00016f58      0xb19 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .debug_info    0x00017a71      0x15d /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_lround.o)
+ .debug_info    0x00017bce       0xff /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fmin.o)
+ .debug_info    0x00017ccd      0x148 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_log.o)
+ .debug_info    0x00017e15       0xff /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fmax.o)
+ .debug_info    0x00017f14       0xc9 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_nan.o)
+ .debug_info    0x00017fdd      0x119 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fpclassify.o)
+ .debug_info    0x000180f6      0x2d5 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_log.o)
+ .debug_info    0x000183cb       0x24 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o)
+ .debug_info    0x000183ef      0x6f5 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+ .debug_info    0x00018ae4       0x3c /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_dvmd_tls.o)
+ .debug_info    0x00018b20      0x135 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memset.o)
+ .debug_info    0x00018c55      0x6f1 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-errno.o)
+ .debug_info    0x00019346       0x33 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memcpy.o)
+ .debug_info    0x00019379      0x70b /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-impure.o)
+
+.debug_abbrev   0x00000000     0x495a
+ .debug_abbrev  0x00000000      0x30a build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_abbrev  0x0000030a      0x1c8 build/stm32/dc/obj/firmware_axis_param.o
+ .debug_abbrev  0x000004d2      0x328 build/stm32/dc/obj/firmware_backlash.o
+ .debug_abbrev  0x000007fa      0x47b build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_abbrev  0x00000c75      0x2b8 build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_abbrev  0x00000f2d      0x530 build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_abbrev  0x0000145d      0x4c6 build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_abbrev  0x00001923      0x4d2 build/stm32/dc/obj/firmware_node_sys.o
+ .debug_abbrev  0x00001df5      0x2fd build/stm32/dc/obj/firmware_param_store.o
+ .debug_abbrev  0x000020f2      0x41e build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_abbrev  0x00002510      0x3f5 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_abbrev  0x00002905      0x3f0 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .debug_abbrev  0x00002cf5      0x2d7 build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .debug_abbrev  0x00002fcc      0x2f4 build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .debug_abbrev  0x000032c0      0x35b build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .debug_abbrev  0x0000361b      0x200 build/stm32/dc/obj/firmware_stm32_lib_as5047.o
+ .debug_abbrev  0x0000381b       0xef build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .debug_abbrev  0x0000390a      0x131 build/stm32/dc/obj/firmware_stm32_lib_periph_calc.o
+ .debug_abbrev  0x00003a3b      0x21b build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .debug_abbrev  0x00003c56      0x2af build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .debug_abbrev  0x00003f05       0xc7 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_lround.o)
+ .debug_abbrev  0x00003fcc       0x96 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fmin.o)
+ .debug_abbrev  0x00004062       0xf1 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_log.o)
+ .debug_abbrev  0x00004153       0x96 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fmax.o)
+ .debug_abbrev  0x000041e9       0x77 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_nan.o)
+ .debug_abbrev  0x00004260       0xc4 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fpclassify.o)
+ .debug_abbrev  0x00004324      0x10c /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_log.o)
+ .debug_abbrev  0x00004430       0x14 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o)
+ .debug_abbrev  0x00004444      0x16a /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+ .debug_abbrev  0x000045ae       0x26 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_dvmd_tls.o)
+ .debug_abbrev  0x000045d4       0xb7 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memset.o)
+ .debug_abbrev  0x0000468b      0x15e /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-errno.o)
+ .debug_abbrev  0x000047e9       0x28 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memcpy.o)
+ .debug_abbrev  0x00004811      0x149 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-impure.o)
+
+.debug_loclists
+                0x00000000     0xb204
+ .debug_loclists
+                0x00000000      0x502 build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_loclists
+                0x00000502      0x1e1 build/stm32/dc/obj/firmware_axis_param.o
+ .debug_loclists
+                0x000006e3      0xac6 build/stm32/dc/obj/firmware_backlash.o
+ .debug_loclists
+                0x000011a9      0xd10 build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_loclists
+                0x00001eb9      0x90e build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_loclists
+                0x000027c7     0x2c05 build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_loclists
+                0x000053cc      0xe9f build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_loclists
+                0x0000626b      0xe02 build/stm32/dc/obj/firmware_node_sys.o
+ .debug_loclists
+                0x0000706d      0xbdb build/stm32/dc/obj/firmware_param_store.o
+ .debug_loclists
+                0x00007c48      0x340 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_loclists
+                0x00007f88      0x4a7 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_loclists
+                0x0000842f      0x67e build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .debug_loclists
+                0x00008aad      0x2d7 build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .debug_loclists
+                0x00008d84      0x2c0 build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .debug_loclists
+                0x00009044      0x4ed build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .debug_loclists
+                0x00009531      0x51f build/stm32/dc/obj/firmware_stm32_lib_as5047.o
+ .debug_loclists
+                0x00009a50      0x1b7 build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .debug_loclists
+                0x00009c07      0x334 build/stm32/dc/obj/firmware_stm32_lib_periph_calc.o
+ .debug_loclists
+                0x00009f3b       0xa2 build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .debug_loclists
+                0x00009fdd      0x120 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .debug_loclists
+                0x0000a0fd       0xe5 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_lround.o)
+ .debug_loclists
+                0x0000a1e2       0x4a /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fmin.o)
+ .debug_loclists
+                0x0000a22c       0x4e /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_log.o)
+ .debug_loclists
+                0x0000a27a       0x4a /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fmax.o)
+ .debug_loclists
+                0x0000a2c4       0x37 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fpclassify.o)
+ .debug_loclists
+                0x0000a2fb      0x363 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_log.o)
+ .debug_loclists
+                0x0000a65e      0x9e4 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+ .debug_loclists
+                0x0000b042      0x1c2 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memset.o)
+
+.debug_aranges  0x00000000      0x970
+ .debug_aranges
+                0x00000000       0x90 build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_aranges
+                0x00000090       0x38 build/stm32/dc/obj/firmware_axis_param.o
+ .debug_aranges
+                0x000000c8       0x40 build/stm32/dc/obj/firmware_backlash.o
+ .debug_aranges
+                0x00000108       0x50 build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_aranges
+                0x00000158       0xa8 build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_aranges
+                0x00000200       0x60 build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_aranges
+                0x00000260       0xa8 build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_aranges
+                0x00000308      0x100 build/stm32/dc/obj/firmware_node_sys.o
+ .debug_aranges
+                0x00000408       0x58 build/stm32/dc/obj/firmware_param_store.o
+ .debug_aranges
+                0x00000460       0x48 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_aranges
+                0x000004a8       0x80 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_aranges
+                0x00000528       0x78 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .debug_aranges
+                0x000005a0       0x30 build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .debug_aranges
+                0x000005d0       0x48 build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .debug_aranges
+                0x00000618       0x50 build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .debug_aranges
+                0x00000668       0x40 build/stm32/dc/obj/firmware_stm32_lib_as5047.o
+ .debug_aranges
+                0x000006a8       0x20 build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .debug_aranges
+                0x000006c8       0x38 build/stm32/dc/obj/firmware_stm32_lib_periph_calc.o
+ .debug_aranges
+                0x00000700       0x30 build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .debug_aranges
+                0x00000730       0x88 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .debug_aranges
+                0x000007b8       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_lround.o)
+ .debug_aranges
+                0x000007d8       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fmin.o)
+ .debug_aranges
+                0x000007f8       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_log.o)
+ .debug_aranges
+                0x00000818       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fmax.o)
+ .debug_aranges
+                0x00000838       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_nan.o)
+ .debug_aranges
+                0x00000858       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fpclassify.o)
+ .debug_aranges
+                0x00000878       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_log.o)
+ .debug_aranges
+                0x00000898       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o)
+ .debug_aranges
+                0x000008b8       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+ .debug_aranges
+                0x000008d8       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_dvmd_tls.o)
+ .debug_aranges
+                0x000008f8       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memset.o)
+ .debug_aranges
+                0x00000918       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-errno.o)
+ .debug_aranges
+                0x00000938       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memcpy.o)
+ .debug_aranges
+                0x00000958       0x18 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-impure.o)
+
+.debug_rnglists
+                0x00000000     0x1a48
+ .debug_rnglists
+                0x00000000       0x7d build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_rnglists
+                0x0000007d       0x55 build/stm32/dc/obj/firmware_axis_param.o
+ .debug_rnglists
+                0x000000d2      0x1aa build/stm32/dc/obj/firmware_backlash.o
+ .debug_rnglists
+                0x0000027c      0x18d build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_rnglists
+                0x00000409      0x1f9 build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_rnglists
+                0x00000602      0x86d build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_rnglists
+                0x00000e6f      0x1d1 build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_rnglists
+                0x00001040      0x15c build/stm32/dc/obj/firmware_node_sys.o
+ .debug_rnglists
+                0x0000119c       0xc2 build/stm32/dc/obj/firmware_param_store.o
+ .debug_rnglists
+                0x0000125e       0x97 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_rnglists
+                0x000012f5      0x168 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_rnglists
+                0x0000145d      0x17c build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .debug_rnglists
+                0x000015d9       0x58 build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .debug_rnglists
+                0x00001631       0xab build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .debug_rnglists
+                0x000016dc       0x82 build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .debug_rnglists
+                0x0000175e       0xfd build/stm32/dc/obj/firmware_stm32_lib_as5047.o
+ .debug_rnglists
+                0x0000185b       0x14 build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .debug_rnglists
+                0x0000186f       0x55 build/stm32/dc/obj/firmware_stm32_lib_periph_calc.o
+ .debug_rnglists
+                0x000018c4       0x2f build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .debug_rnglists
+                0x000018f3       0x7e build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .debug_rnglists
+                0x00001971       0x13 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_lround.o)
+ .debug_rnglists
+                0x00001984       0x13 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fpclassify.o)
+ .debug_rnglists
+                0x00001997       0x2d /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_log.o)
+ .debug_rnglists
+                0x000019c4       0x84 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+
+.debug_macro    0x00000000    0x1a4a4
+ .debug_macro   0x00000000      0x15e build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_macro   0x0000015e      0xade build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_macro   0x00000c3c       0x22 build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_macro   0x00000c5e      0x34e build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_macro   0x00000fac      0x112 build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_macro   0x000010be       0x28 build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_macro   0x000010e6       0x28 build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_macro   0x0000110e       0x34 build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_macro   0x00001142       0x22 build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_macro   0x00001164       0x60 build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_macro   0x000011c4       0x2a build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_macro   0x000011ee       0x5c build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_macro   0x0000124a       0x3c build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_macro   0x00001286       0x34 build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_macro   0x000012ba      0x190 build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_macro   0x0000144a       0x57 build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_macro   0x000014a1      0x370 build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_macro   0x00001811       0x16 build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_macro   0x00001827       0x4a build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_macro   0x00001871       0x34 build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_macro   0x000018a5       0x10 build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_macro   0x000018b5       0x52 build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_macro   0x00001907      0x1de build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_macro   0x00001ae5       0xec build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_macro   0x00001bd1       0x16 build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_macro   0x00001be7      0x11e build/stm32/dc/obj/firmware_axis_param.o
+ .debug_macro   0x00001d05       0x16 build/stm32/dc/obj/firmware_axis_param.o
+ .debug_macro   0x00001d1b       0x3c build/stm32/dc/obj/firmware_axis_param.o
+ .debug_macro   0x00001d57      0x118 build/stm32/dc/obj/firmware_axis_param.o
+ .debug_macro   0x00001e6f      0x112 build/stm32/dc/obj/firmware_backlash.o
+ .debug_macro   0x00001f81      0x120 build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_macro   0x000020a1      0x111 build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_macro   0x000021b2      0x1aa build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_macro   0x0000235c       0x16 build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_macro   0x00002372       0x22 build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_macro   0x00002394      0x134 build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_macro   0x000024c8      0x143 build/stm32/dc/obj/firmware_node_sys.o
+ .debug_macro   0x0000260b       0x28 build/stm32/dc/obj/firmware_node_sys.o
+ .debug_macro   0x00002633       0x3a build/stm32/dc/obj/firmware_node_sys.o
+ .debug_macro   0x0000266d       0x41 build/stm32/dc/obj/firmware_param_store.o
+ .debug_macro   0x000026ae       0x22 build/stm32/dc/obj/firmware_param_store.o
+ .debug_macro   0x000026d0      0x11c build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_macro   0x000027ec       0x2e build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_macro   0x0000281a       0x2f build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_macro   0x00002849       0x1c build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_macro   0x00002865       0x22 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_macro   0x00002887       0xfb build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_macro   0x00002982     0x1011 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_macro   0x00003993      0x11f build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_macro   0x00003ab2    0x15e97 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_macro   0x00019949       0x6d build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_macro   0x000199b6      0x136 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_macro   0x00019aec       0x46 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_macro   0x00019b32       0x10 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_macro   0x00019b42      0x231 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_macro   0x00019d73       0xd0 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .debug_macro   0x00019e43       0xc9 build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .debug_macro   0x00019f0c       0xd5 build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .debug_macro   0x00019fe1       0xb5 build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .debug_macro   0x0001a096      0x13c build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .debug_macro   0x0001a1d2       0x32 build/stm32/dc/obj/firmware_stm32_lib_as5047.o
+ .debug_macro   0x0001a204       0x40 build/stm32/dc/obj/firmware_stm32_lib_as5047.o
+ .debug_macro   0x0001a244       0xef build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .debug_macro   0x0001a333       0x2d build/stm32/dc/obj/firmware_stm32_lib_periph_calc.o
+ .debug_macro   0x0001a360       0x8b build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .debug_macro   0x0001a3eb       0xb9 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+
+.debug_line     0x00000000     0xf522
+ .debug_line    0x00000000      0x94e build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_line    0x0000094e      0x342 build/stm32/dc/obj/firmware_axis_param.o
+ .debug_line    0x00000c90     0x111d build/stm32/dc/obj/firmware_backlash.o
+ .debug_line    0x00001dad      0xd4a build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_line    0x00002af7      0xb18 build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_line    0x0000360f     0x30e6 build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_line    0x000066f5     0x13e1 build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_line    0x00007ad6     0x12a1 build/stm32/dc/obj/firmware_node_sys.o
+ .debug_line    0x00008d77      0xa9d build/stm32/dc/obj/firmware_param_store.o
+ .debug_line    0x00009814      0x7a0 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_line    0x00009fb4      0xc89 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_line    0x0000ac3d      0xbde build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .debug_line    0x0000b81b      0x4ff build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .debug_line    0x0000bd1a      0x687 build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .debug_line    0x0000c3a1      0x902 build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .debug_line    0x0000cca3      0x542 build/stm32/dc/obj/firmware_stm32_lib_as5047.o
+ .debug_line    0x0000d1e5      0x21e build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .debug_line    0x0000d403      0x2bc build/stm32/dc/obj/firmware_stm32_lib_periph_calc.o
+ .debug_line    0x0000d6bf      0x2b0 build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .debug_line    0x0000d96f      0x710 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .debug_line    0x0000e07f      0x1ba /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_lround.o)
+ .debug_line    0x0000e239       0xe0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fmin.o)
+ .debug_line    0x0000e319      0x187 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_log.o)
+ .debug_line    0x0000e4a0       0xe0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fmax.o)
+ .debug_line    0x0000e580       0xaf /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_nan.o)
+ .debug_line    0x0000e62f      0x14c /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fpclassify.o)
+ .debug_line    0x0000e77b      0x339 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_log.o)
+ .debug_line    0x0000eab4       0x4e /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o)
+ .debug_line    0x0000eb02      0x574 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+ .debug_line    0x0000f076       0x4a /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_dvmd_tls.o)
+ .debug_line    0x0000f0c0      0x1b6 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memset.o)
+ .debug_line    0x0000f276      0x10c /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-errno.o)
+ .debug_line    0x0000f382       0xb9 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memcpy.o)
+ .debug_line    0x0000f43b       0xe7 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-impure.o)
+
+.debug_str      0x00000000    0x90154
+ .debug_str     0x00000000    0x90154 build/stm32/dc/obj/firmware_axis_dc.o
+                               0x8450 (size before relaxing)
+ .debug_str     0x00090154     0x73a4 build/stm32/dc/obj/firmware_axis_param.o
+ .debug_str     0x00090154     0x7155 build/stm32/dc/obj/firmware_backlash.o
+ .debug_str     0x00090154     0x7ca3 build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_str     0x00090154     0x75d6 build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_str     0x00090154     0x7b33 build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_str     0x00090154     0x7a1e build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_str     0x00090154     0x809d build/stm32/dc/obj/firmware_node_sys.o
+ .debug_str     0x00090154     0x3e53 build/stm32/dc/obj/firmware_param_store.o
+ .debug_str     0x00090154    0x89bce build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_str     0x00090154    0x8d0c6 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_str     0x00090154    0x8923b build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .debug_str     0x00090154    0x88837 build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .debug_str     0x00090154    0x882b4 build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .debug_str     0x00090154    0x88d06 build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .debug_str     0x00090154     0x3b7e build/stm32/dc/obj/firmware_stm32_lib_as5047.o
+ .debug_str     0x00090154     0x6ed7 build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .debug_str     0x00090154     0x3a48 build/stm32/dc/obj/firmware_stm32_lib_periph_calc.o
+ .debug_str     0x00090154    0x88121 build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .debug_str     0x00090154    0x88956 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .debug_str     0x00090154      0x204 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_lround.o)
+ .debug_str     0x00090154      0x1b5 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fmin.o)
+ .debug_str     0x00090154      0x1b2 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_log.o)
+ .debug_str     0x00090154      0x1b5 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fmax.o)
+ .debug_str     0x00090154      0x1ac /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_nan.o)
+ .debug_str     0x00090154      0x1e6 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fpclassify.o)
+ .debug_str     0x00090154      0x1fe /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_log.o)
+ .debug_str     0x00090154       0xa3 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o)
+ .debug_str     0x00090154      0x685 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+ .debug_str     0x00090154       0xc3 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_dvmd_tls.o)
+ .debug_str     0x00090154      0x1ad /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memset.o)
+ .debug_str     0x00090154      0x4b6 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-errno.o)
+ .debug_str     0x00090154       0xac /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memcpy.o)
+ .debug_str     0x00090154      0x4bc /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-impure.o)
+
+.comment        0x00000000       0x26
+ .comment       0x00000000       0x26 build/stm32/dc/obj/firmware_axis_dc.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026       0x27 build/stm32/dc/obj/firmware_axis_param.o
+ .comment       0x00000026       0x27 build/stm32/dc/obj/firmware_backlash.o
+ .comment       0x00000026       0x27 build/stm32/dc/obj/firmware_can_can_node.o
+ .comment       0x00000026       0x27 build/stm32/dc/obj/firmware_can_canproto.o
+ .comment       0x00000026       0x27 build/stm32/dc/obj/firmware_mc_ident.o
+ .comment       0x00000026       0x27 build/stm32/dc/obj/firmware_motor_ctrl.o
+ .comment       0x00000026       0x27 build/stm32/dc/obj/firmware_node_sys.o
+ .comment       0x00000026       0x27 build/stm32/dc/obj/firmware_param_store.o
+ .comment       0x00000026       0x27 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .comment       0x00000026       0x27 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .comment       0x00000026       0x27 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .comment       0x00000026       0x27 build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .comment       0x00000026       0x27 build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .comment       0x00000026       0x27 build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .comment       0x00000026       0x27 build/stm32/dc/obj/firmware_stm32_lib_as5047.o
+ .comment       0x00000026       0x27 build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .comment       0x00000026       0x27 build/stm32/dc/obj/firmware_stm32_lib_periph_calc.o
+ .comment       0x00000026       0x27 build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .comment       0x00000026       0x27 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .comment       0x00000026       0x27 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_lround.o)
+ .comment       0x00000026       0x27 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fmin.o)
+ .comment       0x00000026       0x27 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_log.o)
+ .comment       0x00000026       0x27 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fmax.o)
+ .comment       0x00000026       0x27 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_nan.o)
+ .comment       0x00000026       0x27 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fpclassify.o)
+ .comment       0x00000026       0x27 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_log.o)
+ .comment       0x00000026       0x27 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+ .comment       0x00000026       0x27 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memset.o)
+ .comment       0x00000026       0x27 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-errno.o)
+ .comment       0x00000026       0x27 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-impure.o)
+
+.ARM.attributes
+                0x00000000       0x32
+ .ARM.attributes
+                0x00000000       0x34 build/stm32/dc/obj/firmware_axis_dc.o
+ .ARM.attributes
+                0x00000034       0x34 build/stm32/dc/obj/firmware_axis_param.o
+ .ARM.attributes
+                0x00000068       0x34 build/stm32/dc/obj/firmware_backlash.o
+ .ARM.attributes
+                0x0000009c       0x34 build/stm32/dc/obj/firmware_can_can_node.o
+ .ARM.attributes
+                0x000000d0       0x34 build/stm32/dc/obj/firmware_can_canproto.o
+ .ARM.attributes
+                0x00000104       0x34 build/stm32/dc/obj/firmware_mc_ident.o
+ .ARM.attributes
+                0x00000138       0x34 build/stm32/dc/obj/firmware_motor_ctrl.o
+ .ARM.attributes
+                0x0000016c       0x34 build/stm32/dc/obj/firmware_node_sys.o
+ .ARM.attributes
+                0x000001a0       0x34 build/stm32/dc/obj/firmware_param_store.o
+ .ARM.attributes
+                0x000001d4       0x34 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .ARM.attributes
+                0x00000208       0x34 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .ARM.attributes
+                0x0000023c       0x34 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .ARM.attributes
+                0x00000270       0x34 build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .ARM.attributes
+                0x000002a4       0x34 build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .ARM.attributes
+                0x000002d8       0x34 build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .ARM.attributes
+                0x0000030c       0x34 build/stm32/dc/obj/firmware_stm32_lib_as5047.o
+ .ARM.attributes
+                0x00000340       0x34 build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .ARM.attributes
+                0x00000374       0x34 build/stm32/dc/obj/firmware_stm32_lib_periph_calc.o
+ .ARM.attributes
+                0x000003a8       0x34 build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .ARM.attributes
+                0x000003dc       0x34 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .ARM.attributes
+                0x00000410       0x34 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_lround.o)
+ .ARM.attributes
+                0x00000444       0x34 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fmin.o)
+ .ARM.attributes
+                0x00000478       0x34 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_log.o)
+ .ARM.attributes
+                0x000004ac       0x34 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fmax.o)
+ .ARM.attributes
+                0x000004e0       0x34 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_nan.o)
+ .ARM.attributes
+                0x00000514       0x34 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fpclassify.o)
+ .ARM.attributes
+                0x00000548       0x34 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_log.o)
+ .ARM.attributes
+                0x0000057c       0x22 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o)
+ .ARM.attributes
+                0x0000059e       0x34 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+ .ARM.attributes
+                0x000005d2       0x22 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_dvmd_tls.o)
+ .ARM.attributes
+                0x000005f4       0x34 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memset.o)
+ .ARM.attributes
+                0x00000628       0x34 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-errno.o)
+ .ARM.attributes
+                0x0000065c       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memcpy.o)
+ .ARM.attributes
+                0x0000067c       0x34 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-impure.o)
+
+.debug_frame    0x00000000     0x17b4
+ .debug_frame   0x00000000      0x144 build/stm32/dc/obj/firmware_axis_dc.o
+ .debug_frame   0x00000144       0x68 build/stm32/dc/obj/firmware_axis_param.o
+ .debug_frame   0x000001ac      0x140 build/stm32/dc/obj/firmware_backlash.o
+ .debug_frame   0x000002ec      0x124 build/stm32/dc/obj/firmware_can_can_node.o
+ .debug_frame   0x00000410      0x140 build/stm32/dc/obj/firmware_can_canproto.o
+ .debug_frame   0x00000550      0x240 build/stm32/dc/obj/firmware_mc_ident.o
+ .debug_frame   0x00000790      0x21c build/stm32/dc/obj/firmware_motor_ctrl.o
+ .debug_frame   0x000009ac      0x304 build/stm32/dc/obj/firmware_node_sys.o
+ .debug_frame   0x00000cb0      0x13c build/stm32/dc/obj/firmware_param_store.o
+ .debug_frame   0x00000dec       0xb0 build/stm32/dc/obj/firmware_stm32_app_node_main.o
+ .debug_frame   0x00000e9c      0x154 build/stm32/dc/obj/firmware_stm32_app_port_dc.o
+ .debug_frame   0x00000ff0      0x178 build/stm32/dc/obj/firmware_stm32_drv_can_bx.o
+ .debug_frame   0x00001168       0x6c build/stm32/dc/obj/firmware_stm32_drv_enc_spi.o
+ .debug_frame   0x000011d4       0xac build/stm32/dc/obj/firmware_stm32_drv_flash_f4.o
+ .debug_frame   0x00001280       0x94 build/stm32/dc/obj/firmware_stm32_drv_power_dc.o
+ .debug_frame   0x00001314       0x80 build/stm32/dc/obj/firmware_stm32_lib_as5047.o
+ .debug_frame   0x00001394       0x48 build/stm32/dc/obj/firmware_stm32_lib_ntc.o
+ .debug_frame   0x000013dc       0x6c build/stm32/dc/obj/firmware_stm32_lib_periph_calc.o
+ .debug_frame   0x00001448       0x48 build/stm32/dc/obj/firmware_stm32_sys_startup.o
+ .debug_frame   0x00001490      0x128 build/stm32/dc/obj/firmware_stm32_sys_sys.o
+ .debug_frame   0x000015b8       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_lround.o)
+ .debug_frame   0x000015d8       0x44 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fmin.o)
+ .debug_frame   0x0000161c       0x48 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_log.o)
+ .debug_frame   0x00001664       0x44 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fmax.o)
+ .debug_frame   0x000016a8       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_nan.o)
+ .debug_frame   0x000016c8       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fpclassify.o)
+ .debug_frame   0x000016e8       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_log.o)
+ .debug_frame   0x00001708       0x2c /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o)
+ .debug_frame   0x00001734       0x34 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_udivmoddi4.o)
+ .debug_frame   0x00001768       0x2c /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memset.o)
+ .debug_frame   0x00001794       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-errno.o)
+
+.debug_line_str
+                0x00000000      0x13c
+ .debug_line_str
+                0x00000000      0x13c /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_aeabi_uldivmod.o)
+                                 0x97 (size before relaxing)
+ .debug_line_str
+                0x0000013c       0x9b /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard/libgcc.a(_dvmd_tls.o)
+ .debug_line_str
+                0x0000013c       0x99 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memcpy.o)

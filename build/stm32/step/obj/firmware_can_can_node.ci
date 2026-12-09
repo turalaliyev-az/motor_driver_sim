@@ -1,0 +1,93 @@
+graph: { title: "firmware/can/can_node.c"
+node: { title: "cn_init" label: "cn_init\nfirmware/can/can_node.c:8:6\n24 bytes (static)" }
+node: { title: "memset" label: "__builtin_memset\n<built-in>" shape : ellipse }
+edge: { sourcename: "cn_init" targetname: "memset" }
+node: { title: "cn_set_ext_cmd" label: "cn_set_ext_cmd\nfirmware/can/can_node.c:20:6\n0 bytes (static)" }
+node: { title: "cn_state" label: "cn_state\nfirmware/can/can_node.c:26:9\n16 bytes (static)" }
+node: { title: "__indirect_call" label: "Indirect Call Placeholder" shape : ellipse }
+edge: { sourcename: "cn_state" targetname: "__indirect_call" label: "firmware/can/can_node.c:30:9" }
+edge: { sourcename: "cn_state" targetname: "__indirect_call" label: "firmware/can/can_node.c:33:9" }
+edge: { sourcename: "cn_state" targetname: "__indirect_call" label: "firmware/can/can_node.c:39:9" }
+node: { title: "firmware/can/can_node.c:send_info" label: "send_info\nfirmware/can/can_node.c:66:13\n40 bytes (static)" }
+edge: { sourcename: "firmware/can/can_node.c:send_info" targetname: "cn_state" label: "firmware/can/can_node.c:72:19" }
+edge: { sourcename: "firmware/can/can_node.c:send_info" targetname: "__indirect_call" label: "firmware/can/can_node.c:73:19" }
+edge: { sourcename: "firmware/can/can_node.c:send_info" targetname: "__indirect_call" label: "firmware/can/can_node.c:74:19" }
+node: { title: "cp_rad_to_cdeg" label: "cp_rad_to_cdeg\nfirmware/can/canproto.h:302:9" shape : ellipse }
+edge: { sourcename: "firmware/can/can_node.c:send_info" targetname: "cp_rad_to_cdeg" label: "firmware/can/can_node.c:74:19" }
+node: { title: "cp_enc_info" label: "cp_enc_info\nfirmware/can/canproto.h:289:6" shape : ellipse }
+edge: { sourcename: "firmware/can/can_node.c:send_info" targetname: "cp_enc_info" label: "firmware/can/can_node.c:77:5" }
+edge: { sourcename: "firmware/can/can_node.c:send_info" targetname: "__indirect_call" label: "firmware/can/can_node.c:78:5" }
+node: { title: "cn_ack" label: "cn_ack\nfirmware/can/can_node.c:89:6\n24 bytes (static)" }
+node: { title: "cp_enc_ack" label: "cp_enc_ack\nfirmware/can/canproto.h:286:6" shape : ellipse }
+edge: { sourcename: "cn_ack" targetname: "cp_enc_ack" label: "firmware/can/can_node.c:85:5" }
+edge: { sourcename: "cn_ack" targetname: "__indirect_call" label: "firmware/can/can_node.c:86:5" }
+node: { title: "cn_rx" label: "cn_rx\nfirmware/can/can_node.c:328:6\n72 bytes (static)" }
+node: { title: "cp_dec_estop" label: "cp_dec_estop\nfirmware/can/canproto.h:292:6" shape : ellipse }
+edge: { sourcename: "cn_rx" targetname: "cp_dec_estop" label: "firmware/can/can_node.c:314:10" }
+edge: { sourcename: "cn_rx" targetname: "cp_enc_ack" label: "firmware/can/can_node.c:85:5" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:86:5" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:322:9" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:320:34" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:324:9" }
+node: { title: "cp_dec_stream" label: "cp_dec_stream\nfirmware/can/canproto.h:293:6" shape : ellipse }
+edge: { sourcename: "cn_rx" targetname: "cp_dec_stream" label: "firmware/can/can_node.c:102:10" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:121:9" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:121:34" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:128:37" }
+edge: { sourcename: "cn_rx" targetname: "cp_rad_to_cdeg" label: "firmware/can/can_node.c:129:37" }
+node: { title: "cp_cdeg_to_rad" label: "cp_cdeg_to_rad\nfirmware/can/canproto.h:303:9" shape : ellipse }
+edge: { sourcename: "cn_rx" targetname: "cp_cdeg_to_rad" label: "firmware/can/can_node.c:164:29" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:48:27" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:55:20" }
+edge: { sourcename: "cn_rx" targetname: "cp_rad_to_cdeg" label: "firmware/can/can_node.c:55:20" }
+node: { title: "lroundf" label: "lroundf\n/usr/include/newlib/math.h:408:17" shape : ellipse }
+edge: { sourcename: "cn_rx" targetname: "lroundf" label: "firmware/can/can_node.c:56:29" }
+edge: { sourcename: "cn_rx" targetname: "cn_state" label: "firmware/can/can_node.c:58:20" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:59:20" }
+node: { title: "cp_enc_status" label: "cp_enc_status\nfirmware/can/canproto.h:284:6" shape : ellipse }
+edge: { sourcename: "cn_rx" targetname: "cp_enc_status" label: "firmware/can/can_node.c:62:5" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:63:5" }
+node: { title: "cp_dec_cmd" label: "cp_dec_cmd\nfirmware/can/canproto.h:295:6" shape : ellipse }
+edge: { sourcename: "cn_rx" targetname: "cp_dec_cmd" label: "firmware/can/can_node.c:188:10" }
+edge: { sourcename: "cn_rx" targetname: "cp_enc_ack" label: "firmware/can/can_node.c:85:5" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:86:5" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:200:20" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:202:21" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:205:18" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:207:25" }
+edge: { sourcename: "cn_rx" targetname: "cp_enc_ack" label: "firmware/can/can_node.c:85:5" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:86:5" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:217:9" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:220:14" }
+edge: { sourcename: "cn_rx" targetname: "cp_cdeg_to_rad" label: "firmware/can/can_node.c:224:18" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:224:18" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:231:13" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:232:13" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:236:9" }
+edge: { sourcename: "cn_rx" targetname: "firmware/can/can_node.c:send_info" label: "firmware/can/can_node.c:240:9" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:243:36" }
+edge: { sourcename: "cn_rx" targetname: "cp_enc_ack" label: "firmware/can/can_node.c:85:5" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:86:5" }
+node: { title: "cp_dec_preq" label: "cp_dec_preq\nfirmware/can/canproto.h:297:6" shape : ellipse }
+edge: { sourcename: "cn_rx" targetname: "cp_dec_preq" label: "firmware/can/can_node.c:256:10" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:294:14" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:297:18" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:300:19" }
+node: { title: "cp_enc_presp" label: "cp_enc_presp\nfirmware/can/canproto.h:288:6" shape : ellipse }
+edge: { sourcename: "cn_rx" targetname: "cp_enc_presp" label: "firmware/can/can_node.c:306:5" }
+edge: { sourcename: "cn_rx" targetname: "__indirect_call" label: "firmware/can/can_node.c:307:5" }
+node: { title: "cn_tick_1ms" label: "cn_tick_1ms\nfirmware/can/can_node.c:355:6\n32 bytes (static)" }
+edge: { sourcename: "cn_tick_1ms" targetname: "__indirect_call" label: "firmware/can/can_node.c:361:13" }
+edge: { sourcename: "cn_tick_1ms" targetname: "cp_enc_ack" label: "firmware/can/can_node.c:85:5" }
+edge: { sourcename: "cn_tick_1ms" targetname: "__indirect_call" label: "firmware/can/can_node.c:86:5" }
+edge: { sourcename: "cn_tick_1ms" targetname: "__indirect_call" label: "firmware/can/can_node.c:364:20" }
+edge: { sourcename: "cn_tick_1ms" targetname: "cp_enc_ack" label: "firmware/can/can_node.c:85:5" }
+edge: { sourcename: "cn_tick_1ms" targetname: "__indirect_call" label: "firmware/can/can_node.c:86:5" }
+edge: { sourcename: "cn_tick_1ms" targetname: "cp_enc_ack" label: "firmware/can/can_node.c:85:5" }
+edge: { sourcename: "cn_tick_1ms" targetname: "__indirect_call" label: "firmware/can/can_node.c:86:5" }
+edge: { sourcename: "cn_tick_1ms" targetname: "firmware/can/can_node.c:send_info" label: "firmware/can/can_node.c:373:9" }
+edge: { sourcename: "cn_tick_1ms" targetname: "__indirect_call" label: "firmware/can/can_node.c:380:10" }
+edge: { sourcename: "cn_tick_1ms" targetname: "__indirect_call" label: "firmware/can/can_node.c:380:35" }
+edge: { sourcename: "cn_tick_1ms" targetname: "__indirect_call" label: "firmware/can/can_node.c:396:9" }
+edge: { sourcename: "cn_tick_1ms" targetname: "__indirect_call" label: "firmware/can/can_node.c:404:5" }
+}

@@ -1,0 +1,4 @@
+firmware/axis_param.c:10:19:ap_find	4	static
+firmware/axis_param.c:20:9:ap_round	0	static
+firmware/axis_param.c:37:9:ap_get	0	static
+firmware/axis_param.c:44:6:ap_put	16	static

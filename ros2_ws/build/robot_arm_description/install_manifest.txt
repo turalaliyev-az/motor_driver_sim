@@ -2,6 +2,7 @@
 /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/share/robot_arm_description/urdf/robot_arm.xacro
 /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/share/robot_arm_description/urdf/depth_camera.xacro
 /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/share/robot_arm_description/urdf/robot_arm.ros2_control.xacro
+/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/share/robot_arm_description/urdf/depth_camera_arm.xacro
 /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/share/robot_arm_description/launch/display.launch.py
 /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/share/robot_arm_description/rviz/display.rviz
 /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_description/share/ament_index/resource_index/package_run_dependencies/robot_arm_description

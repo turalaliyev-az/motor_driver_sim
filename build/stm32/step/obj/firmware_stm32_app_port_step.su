@@ -1,0 +1,13 @@
+firmware/stm32/app/port_step.c:60:6:port_gpio_safe	4	static
+firmware/stm32/app/port_step.c:70:6:port_emergency_off	0	static
+firmware/stm32/app/port_step.c:76:6:port_core_init	96	static
+firmware/stm32/app/port_step.c:86:18:port_inner_axis	0	static
+firmware/stm32/app/port_step.c:87:18:port_dev_type	0	static
+firmware/stm32/app/port_step.c:89:6:port_ext_fault	0	static
+firmware/stm32/app/port_step.c:95:6:port_clear_hw	0	static
+firmware/stm32/app/port_step.c:101:6:port_start	0	static
+firmware/stm32/app/port_step.c:106:10:port_isr_load	0	static
+firmware/stm32/app/port_step.c:111:10:port_isr_overrun	0	static
+firmware/stm32/app/port_step.c:113:10:port_enc_errors	8	static
+firmware/stm32/app/port_step.c:145:6:port_background	48	static
+firmware/stm32/app/port_step.c:245:6:TIM6_DAC_IRQHandler	64	static

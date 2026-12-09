@@ -9,9 +9,11 @@ setup.py
 ../../build/robot_arm_manipulation/robot_arm_manipulation.egg-info/top_level.txt
 ../../build/robot_arm_manipulation/robot_arm_manipulation.egg-info/zip-safe
 config/scene.yaml
+config/scene_hard.yaml
 launch/pick_place.launch.py
 resource/robot_arm_manipulation
 robot_arm_manipulation/__init__.py
+robot_arm_manipulation/collision.py
 robot_arm_manipulation/kinematics.py
 robot_arm_manipulation/lie.py
 robot_arm_manipulation/motion.py
@@ -22,3 +24,4 @@ robot_arm_manipulation/scene.py
 robot_arm_manipulation/world_sim.py
 rviz/pick_place.rviz
 test/test_kinematics.py
+test/test_planning.py

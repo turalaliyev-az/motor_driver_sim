@@ -36,14 +36,24 @@ typedef struct {
     uint8_t (*fault)(void *ctx);    /* 0 = yoxdur */
     bool    (*set_param)(void *ctx, uint8_t id, int32_t value);
     bool    (*get_param)(void *ctx, uint8_t id, int32_t *value);
+    /* CP_CMD_IDENT (node_sys çağırır): söndürülmüş oynaqda identifikasiyanı başlat; bitəndə is_enabled()
+     * false olur. NULL = dəstəklənmir (step) */
+    bool    (*ident_start)(void *ctx);
 } cn_axis_t;
 
 typedef void (*cp_send_fn)(void *user, const cp_frame_t *f);
+
+/* Platforma komandaları (CP_CMD_SAVE, CP_CMD_REBOOT ...): can_node özü bilmədiyi op-ları bura ötürür.
+ * Qaytarır: CP_OK / CP_ERR_* (ACK dərhal göndərilir) və ya CN_ACK_DEFERRED — onda ACK-ı icra
+ * bitəndə çağıran özü cn_ack() ilə göndərir (eyni kontekstdən). */
+typedef uint8_t (*cn_cmd_fn)(void *ctx, uint8_t op);
+#define CN_ACK_DEFERRED 0xFFu
 
 #define CN_EXTRAP_PERIODS     2u /* default; CP_PAR_EXTRAP ilə 1..20 */
 #define CN_DEFAULT_STATUS_DIV 2u
 #define CN_DEFAULT_MAX_JUMP   200 /* cdeg = 2° */
 #define CN_INFO_PERIOD_MS     1000u
+#define CN_ENABLE_TIMEOUT_MS  2000u /* gecikən ENABLE (tormoz açılır): bu müddətdə aktivləşməsə ERR_STATE */
 
 typedef struct {
     uint8_t          node_id;
@@ -69,6 +79,14 @@ typedef struct {
     uint32_t ms;
     uint32_t info_next_ms;
 
+    /* ENABLE-ın ACK-ı oynaq həqiqətən aktiv olanda göndərilir (tormozlu oynaqda enable() dərhal qayıdır,
+     * is_enabled() isə tormoz açılandan sonra true olur): "ENABLE OK" = stream-i izləməyə hazırdır */
+    bool     en_pending;
+    uint16_t en_wait;
+
+    cn_cmd_fn ext_cmd; /* NULL = platforma komandaları yoxdur */
+    void     *ext_ctx;
+
     /* statistika */
     uint32_t n_stream, n_dup, n_lost, n_bad, n_timeout, n_rejected;
 } cn_node_t;
@@ -77,6 +95,8 @@ void    cn_init(cn_node_t *n, uint8_t node_id, const cn_axis_t *axis, cp_send_fn
 void    cn_rx(cn_node_t *n, const cp_frame_t *f);
 void    cn_tick_1ms(cn_node_t *n);
 uint8_t cn_state(const cn_node_t *n);
+void    cn_set_ext_cmd(cn_node_t *n, cn_cmd_fn fn, void *ctx);
+void    cn_ack(const cn_node_t *n, uint8_t op, uint8_t result); /* gecikdirilmiş ACK */
 
 #ifdef __cplusplus
 }

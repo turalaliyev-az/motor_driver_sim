@@ -1018,6 +1018,7 @@ set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/robot_arm_can_uninstall.dir/DependInfo.cmake"
   "CMakeFiles/robot_arm_can.dir/DependInfo.cmake"
   "CMakeFiles/node_emu.dir/DependInfo.cmake"
+  "CMakeFiles/node_tool.dir/DependInfo.cmake"
   "CMakeFiles/master_demo.dir/DependInfo.cmake"
   "CMakeFiles/can_monitor.dir/DependInfo.cmake"
   )

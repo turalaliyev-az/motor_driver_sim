@@ -45,6 +45,9 @@ class PerceptionConfig:
     roi_max: tuple = (0.88, 0.48, 0.20)
     base_radius: float = 0.20       # robotun bazası ətrafı (m)
     plane_tol: float = 0.004        # RANSAC inlier məsafəsi
+    plane_max_tilt: float = 25.0    # dərəcə: müstəvi namizədi masadan bu qədər meyl edə bilər.
+                                    # Hündür maneələrin şaquli üzləri masadan daha çox piksel tutanda
+                                    # RANSAC-ı aldatmasın deyə (qravitasiya prioru).
     ransac_iters: int = 150
     min_height: float = 0.008       # müstəvidən bu qədər yuxarı = əşya
     cluster_radius: float = 0.012
@@ -53,8 +56,9 @@ class PerceptionConfig:
     stride: int = 1
 
 
-def fit_plane_ransac(P, tol, iters, rng):
+def fit_plane_ransac(P, tol, iters, rng, max_tilt_deg=25.0):
     inl_best = None
+    cos_min = np.cos(np.radians(max_tilt_deg))
     N = len(P)
     for _ in range(iters):
         a, b, c = P[rng.choice(N, 3, replace=False)]
@@ -63,9 +67,15 @@ def fit_plane_ransac(P, tol, iters, rng):
         if nn < 1e-9:
             continue
         n /= nn
+        if n[2] < 0:
+            n = -n
+        if n[2] < cos_min:
+            continue  # şaquliyə yaxın müstəvi (divar üzü) — masa deyil
         inl = np.abs((P - a) @ n) < tol
         if inl_best is None or inl.sum() > inl_best.sum():
             inl_best = inl
+    if inl_best is None:
+        return None
     # SVD dəqiqləşdirmə: inlier-lərin ən kiçik məxsusi vektoru
     Q = P[inl_best]
     c = Q.mean(axis=0)
@@ -136,7 +146,10 @@ def detect_objects(depth, intr, T_world_opt, cfg: PerceptionConfig = PerceptionC
     if len(P) < 100:
         return [], info
 
-    n, d, inl = fit_plane_ransac(P, cfg.plane_tol, cfg.ransac_iters, rng)
+    n, d, inl = fit_plane_ransac(P, cfg.plane_tol, cfg.ransac_iters, rng, cfg.plane_max_tilt)
+    if n is None:
+        info.update(n_plane=0)
+        return [], info
     h = P @ n + d
     info.update(plane_n=n, plane_d=d, n_plane=int(inl.sum()),
                 plane_rms=float(np.sqrt(np.mean(h[inl] ** 2))))

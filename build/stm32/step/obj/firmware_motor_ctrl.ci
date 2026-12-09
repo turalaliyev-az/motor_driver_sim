@@ -1,0 +1,52 @@
+graph: { title: "firmware/motor_ctrl.c"
+node: { title: "mc_default_config" label: "mc_default_config\nfirmware/motor_ctrl.c:44:6\n16 bytes (static)" }
+node: { title: "memset" label: "__builtin_memset\n<built-in>" shape : ellipse }
+edge: { sourcename: "mc_default_config" targetname: "memset" }
+node: { title: "mc_backlash_setup" label: "mc_backlash_setup\nfirmware/motor_ctrl.c:142:6\n16 bytes (static)" }
+node: { title: "bl_init" label: "bl_init\nfirmware/backlash.h:139:6" shape : ellipse }
+edge: { sourcename: "mc_backlash_setup" targetname: "bl_init" label: "firmware/motor_ctrl.c:145:5" }
+node: { title: "bl_set_load" label: "bl_set_load\nfirmware/backlash.h:143:6" shape : ellipse }
+edge: { sourcename: "mc_backlash_setup" targetname: "bl_set_load" label: "firmware/motor_ctrl.c:150:5" }
+node: { title: "fmaxf" label: "fmaxf\n/usr/include/newlib/math.h:413:14" shape : ellipse }
+edge: { sourcename: "mc_backlash_setup" targetname: "fmaxf" label: "firmware/motor_ctrl.c:153:23" }
+node: { title: "mc_compute_gains" label: "mc_compute_gains\nfirmware/motor_ctrl.c:161:6\n0 bytes (static)" }
+node: { title: "mc_init" label: "mc_init\nfirmware/motor_ctrl.c:88:6\n16 bytes (static)" }
+edge: { sourcename: "mc_init" targetname: "memset" }
+node: { title: "memcpy" label: "__builtin_memcpy\n<built-in>" shape : ellipse }
+edge: { sourcename: "mc_init" targetname: "memcpy" }
+edge: { sourcename: "mc_init" targetname: "mc_compute_gains" label: "firmware/motor_ctrl.c:111:5" }
+edge: { sourcename: "mc_init" targetname: "mc_backlash_setup" label: "firmware/motor_ctrl.c:112:5" }
+node: { title: "mc_reconfigure" label: "mc_reconfigure\nfirmware/motor_ctrl.c:115:6\n224 bytes (static)" }
+edge: { sourcename: "mc_reconfigure" targetname: "memcpy" }
+edge: { sourcename: "mc_reconfigure" targetname: "mc_init" label: "firmware/motor_ctrl.c:132:5" }
+node: { title: "mc_get_position" label: "mc_get_position\nfirmware/motor_ctrl.c:185:7\n0 bytes (static)" }
+node: { title: "mc_enable" label: "mc_enable\nfirmware/motor_ctrl.c:193:6\n16 bytes (static)" }
+node: { title: "mci_stop" label: "mci_stop\nfirmware/motor_ctrl.h:212:7" shape : ellipse }
+edge: { sourcename: "mc_enable" targetname: "mci_stop" label: "firmware/motor_ctrl.c:32:5" }
+node: { title: "bl_reset" label: "bl_reset\nfirmware/backlash.h:145:6" shape : ellipse }
+edge: { sourcename: "mc_enable" targetname: "bl_reset" label: "firmware/motor_ctrl.c:211:5" }
+node: { title: "mc_disable" label: "mc_disable\nfirmware/motor_ctrl.c:224:6\n8 bytes (static)" }
+edge: { sourcename: "mc_disable" targetname: "mci_stop" label: "firmware/motor_ctrl.c:226:5" }
+node: { title: "mc_external_fault" label: "mc_external_fault\nfirmware/motor_ctrl.c:237:6\n16 bytes (static)" }
+edge: { sourcename: "mc_external_fault" targetname: "mci_stop" label: "firmware/motor_ctrl.c:32:5" }
+node: { title: "mc_clear_faults" label: "mc_clear_faults\nfirmware/motor_ctrl.c:244:6\n0 bytes (static)" }
+node: { title: "mc_set_position" label: "mc_set_position\nfirmware/motor_ctrl.c:251:6\n0 bytes (static)" }
+node: { title: "mc_set_stream" label: "mc_set_stream\nfirmware/motor_ctrl.c:264:6\n0 bytes (static)" }
+node: { title: "mc_quick_stop" label: "mc_quick_stop\nfirmware/motor_ctrl.c:279:6\n0 bytes (static)" }
+node: { title: "mc_set_velocity" label: "mc_set_velocity\nfirmware/motor_ctrl.c:293:6\n0 bytes (static)" }
+node: { title: "mc_set_current" label: "mc_set_current\nfirmware/motor_ctrl.c:298:6\n0 bytes (static)" }
+node: { title: "mc_output_encoder_update" label: "mc_output_encoder_update\nfirmware/motor_ctrl.c:305:6\n8 bytes (static)" }
+node: { title: "mc_pos_tick_next" label: "mc_pos_tick_next\nfirmware/motor_ctrl.c:327:6\n0 bytes (static)" }
+node: { title: "mc_isr" label: "mc_isr\nfirmware/motor_ctrl.c:433:7\n32 bytes (static)" }
+edge: { sourcename: "mc_isr" targetname: "mci_stop" label: "firmware/motor_ctrl.c:32:5" }
+edge: { sourcename: "mc_isr" targetname: "mci_stop" label: "firmware/motor_ctrl.c:32:5" }
+edge: { sourcename: "mc_isr" targetname: "mci_stop" label: "firmware/motor_ctrl.c:32:5" }
+node: { title: "mci_isr" label: "mci_isr\nfirmware/motor_ctrl.h:211:7" shape : ellipse }
+edge: { sourcename: "mc_isr" targetname: "mci_isr" label: "firmware/motor_ctrl.c:478:16" }
+edge: { sourcename: "mc_isr" targetname: "mci_stop" label: "firmware/motor_ctrl.c:32:5" }
+edge: { sourcename: "mc_isr" targetname: "mci_stop" label: "firmware/motor_ctrl.c:32:5" }
+node: { title: "bl_step" label: "bl_step\nfirmware/backlash.h:150:7" shape : ellipse }
+edge: { sourcename: "mc_isr" targetname: "bl_step" label: "firmware/motor_ctrl.c:378:39" }
+edge: { sourcename: "mc_isr" targetname: "bl_step" label: "firmware/motor_ctrl.c:383:25" }
+edge: { sourcename: "mc_isr" targetname: "mci_stop" label: "firmware/motor_ctrl.c:32:5" }
+}

@@ -20,6 +20,7 @@ CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/motor_ctr
  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
  /home/tural/motor_driver_sim/firmware/backlash.h \
+ /home/tural/motor_driver_sim/firmware/mc_ident.h \
  /home/tural/motor_driver_sim/firmware/traj.h /usr/include/math.h \
  /usr/include/x86_64-linux-gnu/bits/math-vector.h \
  /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \

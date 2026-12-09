@@ -1,0 +1,10 @@
+graph: { title: "firmware/stm32/drv/flash_f4.c"
+node: { title: "flash_erase_sector" label: "flash_erase_sector\nfirmware/stm32/drv/flash_f4.c:40:14\n4 bytes (static)" }
+node: { title: "firmware/stm32/drv/flash_f4.c:st_erase" label: "st_erase\nfirmware/stm32/drv/flash_f4.c:100:13\n0 bytes (static)" }
+edge: { sourcename: "firmware/stm32/drv/flash_f4.c:st_erase" targetname: "flash_erase_sector" label: "firmware/stm32/drv/flash_f4.c:103:12" }
+node: { title: "flash_program" label: "flash_program\nfirmware/stm32/drv/flash_f4.c:56:14\n36 bytes (static)" }
+node: { title: "firmware/stm32/drv/flash_f4.c:st_program" label: "st_program\nfirmware/stm32/drv/flash_f4.c:106:13\n8 bytes (static)" }
+edge: { sourcename: "firmware/stm32/drv/flash_f4.c:st_program" targetname: "flash_program" label: "firmware/stm32/drv/flash_f4.c:110:12" }
+node: { title: "flash_ensure_bor3" label: "flash_ensure_bor3\nfirmware/stm32/drv/flash_f4.c:78:14\n0 bytes (static)" }
+node: { title: "flash_store_init" label: "flash_store_init\nfirmware/stm32/drv/flash_f4.c:113:6\n8 bytes (static)" }
+}

@@ -1,0 +1,8 @@
+firmware/stm32/lib/tmc2209.c:5:9:tmc_crc8	8	static
+firmware/stm32/lib/tmc2209.c:22:6:tmc_write_frame	12	static
+firmware/stm32/lib/tmc2209.c:34:6:tmc_read_req	12	static
+firmware/stm32/lib/tmc2209.c:42:6:tmc_parse_reply	16	static
+firmware/stm32/lib/tmc2209.c:57:7:tmc_current	32	static
+firmware/stm32/lib/tmc2209.c:82:9:tmc_mres	0	static
+firmware/stm32/lib/tmc2209.c:92:10:tmc_chopconf	0	static
+firmware/stm32/lib/tmc2209.c:99:10:tmc_ihold_irun	0	static

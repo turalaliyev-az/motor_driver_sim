@@ -17,6 +17,12 @@ void cn_init(cn_node_t *n, uint8_t node_id, const cn_axis_t *axis, cp_send_fn se
     n->extrap_periods = CN_EXTRAP_PERIODS;
 }
 
+void cn_set_ext_cmd(cn_node_t *n, cn_cmd_fn fn, void *ctx)
+{
+    n->ext_cmd = fn;
+    n->ext_ctx = ctx;
+}
+
 uint8_t cn_state(const cn_node_t *n)
 {
     const cn_axis_t *a = n->axis;
@@ -78,6 +84,11 @@ static void send_ack(const cn_node_t *n, uint8_t op, uint8_t result)
     cp_frame_t     f;
     cp_enc_ack(&f, n->node_id, &ack);
     n->send(n->user, &f);
+}
+
+void cn_ack(const cn_node_t *n, uint8_t op, uint8_t result)
+{
+    send_ack(n, op, result);
 }
 
 /* ------------------------------------------------------------------------- */
@@ -162,6 +173,14 @@ static void on_stream(cn_node_t *n, const cp_frame_t *f)
     }
 }
 
+static void cancel_enable(cn_node_t *n)
+{
+    if (n->en_pending) {
+        n->en_pending = false;
+        send_ack(n, CP_CMD_ENABLE, CP_ERR_STATE);
+    }
+}
+
 static void on_cmd(cn_node_t *n, const cp_frame_t *f)
 {
     const cn_axis_t *a = n->axis;
@@ -185,10 +204,15 @@ static void on_cmd(cn_node_t *n, const cp_frame_t *f)
             n->flags     = 0u;
             if (!a->enable(a->ctx)) {
                 r = CP_ERR_STATE;
+            } else if (!a->is_enabled(a->ctx)) {
+                n->en_pending = true; /* ACK cn_tick_1ms-də, oynaq aktiv olanda */
+                n->en_wait    = 0u;
+                return;
             }
         }
         break;
     case CP_CMD_DISABLE:
+        cancel_enable(n);
         n->streaming = false;
         a->disable(a->ctx);
         break;
@@ -216,7 +240,10 @@ static void on_cmd(cn_node_t *n, const cp_frame_t *f)
         send_info(n);
         break;
     default:
-        r = CP_ERR_UNSUPPORTED;
+        r = (n->ext_cmd != NULL) ? n->ext_cmd(n->ext_ctx, c.op) : (uint8_t)CP_ERR_UNSUPPORTED;
+        if (r == CN_ACK_DEFERRED) {
+            return; /* ACK-ı platforma icra bitəndə göndərəcək */
+        }
         break;
     }
     send_ack(n, c.op, r);
@@ -289,9 +316,11 @@ static void on_estop(cn_node_t *n, const cp_frame_t *f)
         return;
     }
     n->streaming = false;
-    if (mode == CP_ESTOP_OFF) {
+    cancel_enable(n);
+    if (mode == CP_ESTOP_OFF || !a->is_enabled(a->ctx)) {
+        /* aktiv deyil: aktivləşmə (tormoz açılır) və ya identifikasiya gedirsə də dayansın */
         a->disable(a->ctx);
-    } else if (a->is_enabled(a->ctx)) {
+    } else {
         a->quick_stop(a->ctx);
     }
 }
@@ -328,6 +357,18 @@ void cn_tick_1ms(cn_node_t *n)
     const cn_axis_t *a = n->axis;
 
     n->ms++;
+    if (n->en_pending) {
+        if (a->is_enabled(a->ctx)) {
+            n->en_pending = false;
+            send_ack(n, CP_CMD_ENABLE, CP_OK);
+        } else if (a->fault(a->ctx) != 0u) {
+            n->en_pending = false;
+            send_ack(n, CP_CMD_ENABLE, CP_ERR_FAULT);
+        } else if (++n->en_wait >= CN_ENABLE_TIMEOUT_MS) {
+            n->en_pending = false;
+            send_ack(n, CP_CMD_ENABLE, CP_ERR_STATE);
+        }
+    }
     if ((int32_t)(n->ms - n->info_next_ms) >= 0) {
         send_info(n);
         n->info_next_ms = n->ms + CN_INFO_PERIOD_MS;

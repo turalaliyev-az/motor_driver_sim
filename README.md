@@ -23,7 +23,7 @@ Real MCU olmadan da hər şey işləyir: firmware-in **eyni C kodu** PC-də moto
 
 1. [Qovluqlar](#qovluqlar)
 2. [Tez başlanğıc](#tez-başlanğıc)
-3. [Node səviyyəsi: oynağın idarə olunması](#node-səviyyəsi-oynağın-idarə-olunması)
+3. [Node səviyyəsi: oynağın idarə olunması](#node-səviyyəsi-oynağın-idarə-olunması) (və [lövhə firmware-i](#lövhə-firmware-i-stm32f407))
 4. [Reduktor boşluğunun kompensasiyası](#reduktor-boşluğunun-kompensasiyası)
 5. [Master: Lie qrupları ilə kinematika və Kartezian hərəkət](#master-lie-qrupları-ilə-kinematika-və-kartezian-hərəkət)
 6. [Gazebo rəqəmsal əkizi](#gazebo-rəqəmsal-əkizi)
@@ -36,14 +36,14 @@ Real MCU olmadan da hər şey işləyir: firmware-in **eyni C kodu** PC-də moto
 
 | Qovluq | Məzmun |
 |---|---|
-| `firmware/` | Sürücü lövhəsinin portativ C kodu: `motor_ctrl` (DC), `stepper_ctrl`, `backlash`, `axis_*` (CAN ilə əlaqə), `stm32/` (aparat portu) |
+| `firmware/` | Sürücü lövhəsinin portativ C kodu: `motor_ctrl` (DC), `stepper_ctrl`, `backlash`, `axis_*` (CAN ilə əlaqə), `node_sys` (tormoz, qorumalar, SAVE/REBOOT), `param_store` (flash), `stm32/` (STM32F407 lövhələri, registr səviyyəsində) |
 | `firmware/can/` | CAN protokolu: `canproto` (kodlama), `can_node` (node tərəfi), `can_master` (master tərəfi) |
 | `firmware/kin/` | Master-in kinematikası, float32: `lie` (SO(3)/SE(3)), `kin` (FK, Yakobian, IK, servo), `cart` (Kartezian hərəkət), `arm_model` |
-| `host/` | PC proqramları: `node_emu` (virtual node-lar), `master_demo` (ROS-suz master), `node_hw` (node = firmware + fizika), `canif` (udp/vcan/can) |
-| `sim/` | Motor və reduktor modelləri (`plant.c`, `stepper_plant.c`), testlər (`test_can`, `test_kin`, `test_bl`), brauzer oynadıcıları |
-| `tools/` | `gz_truth_eval.py` (Gazebo-da həqiqi dəqiqlik), `gen_kin_ref.py`, `can_up.sh`, `bench_kin.py` |
+| `host/` | PC proqramları: `node_emu` (virtual node-lar), `master_demo` (ROS-suz master), `node_tool` (lövhələrin quraşdırılması və diaqnostikası), `node_hw` (node = firmware + fizika), `canif` (udp/vcan/can) |
+| `sim/` | Motor və reduktor modelləri (`plant.c`, `stepper_plant.c`), testlər (`test_can`, `test_kin`, `test_bl`, `test_platform`), brauzer oynadıcıları |
+| `tools/` | `gz_truth_eval.py` (Gazebo-da həqiqi dəqiqlik), `gen_kin_ref.py`, `can_up.sh`, `bench_kin.py`, `stack_report.py` (STM32 stek analizi), `test_node_tool.sh` |
 | `ros2_ws/src/` | ROS 2 paketləri: `robot_arm_description`, `robot_arm_can`, `robot_arm_bringup`, `robot_arm_manipulation`, `robot_arm_gazebo` |
-| `docs/` | `PROTOCOL.md` (CAN), `ROS2.md`, `MANIPULATION.md` (Lie riyaziyyatı, Kartezian rejim, pick-and-place) |
+| `docs/` | `PROTOCOL.md` (CAN), `EMBEDDED.md` (STM32 lövhələri, ilk işə salma), `ROS2.md`, `MANIPULATION.md` (Lie riyaziyyatı, Kartezian rejim, pick-and-place) |
 | `out/` | Simulyasiya nəticələri və brauzer oynadıcıları (`out/cart_viewer/index.html`) |
 
 ## Tez başlanğıc
@@ -51,9 +51,11 @@ Real MCU olmadan da hər şey işləyir: firmware-in **eyni C kodu** PC-də moto
 ### ROS-suz (yalnız `gcc`, `python3`, `numpy`)
 
 ```bash
-make test           # test_can (58), test_kin (4123), test_bl (33) — hamısı keçməlidir
-make host           # build/node_emu, build/master_demo
+make test           # test_can (58), test_kin (4123), test_bl (67), test_platform (127), test_ident (71) — hamısı keçməlidir
+make host           # build/node_emu, build/master_demo, build/node_tool
+make test-tool      # node_tool-u node_emu-ya qarşı yoxlayır (49 yoxlama, ~20 s, real vaxt)
 make arm            # firmware-i Cortex-M4F üçün yığır (arm-none-eabi-gcc), obyektlərin ölçüsünü göstərir
+make stm32          # tam lövhə firmware-i: build/stm32/{dc,step}/node_*.{elf,hex} + stek analizi
 
 # 6 virtual sürücü + Kartezian proqram (real vaxtda, CAN çərçivələri UDP ilə):
 ./build/node_emu -i udp &
@@ -159,6 +161,45 @@ J5-in reduktor xətasını görmür. İkili döngüdə (J6) çıxış encoderi e
 
 STREAM 500 Hz (3 oynaq bir çərçivədə), STATUS hər 2-ci STREAM-ə cavab, watchdog 3 period. Bus yükü 28%.
 Ətraflı: [docs/PROTOCOL.md](docs/PROTOCOL.md).
+
+### Lövhə firmware-i (STM32F407)
+
+`firmware/stm32/` yuxarıdakı nüvələri real lövhəyə bağlayır: HAL-sız, registr səviyyəsində, iki lövhə eyni
+mənbədən (`make stm32`: DC — H-körpü + INA240 + iki encoder; STEP — TMC2209). Nüvə ilə `can_node` arasında
+`node_sys` qatı var: tormoz ardıcıllığı (ENABLE-da tormoz açılandan sonra ACK, DISABLE-da motor yükü saxlayarkən
+tormoz bağlanır), temperatur / Vbus / sürücü qorumaları, platforma parametrləri və parametrlərin flash-a yazılması
+(A/B log, qida kəsilməsinə davamlı). Təhlükəsizlik: gate driver nFAULT aparatla körpünü söndürür (TIM1 BKIN),
+IWDG 10 ms, hər fault istisnası güc çıxışlarını söndürüb PC-ni qeyd edir (`CRASH_PC`), reset səbəbi CAN-dan oxunur.
+
+Virtual lövhələr (`node_emu`, Gazebo) eyni `node_sys` + `param_store` kodunu işlədir (flash RAM-da və ya `-s` ilə
+faylda), ona görə servis aləti `node_tool` (scan, info, set, save, set-id, backup/restore, ident) real aparatdan
+əvvəl uçdan-uca sınanır. Pin xəritəsi, açılış ardıcıllığı, təhlükəsizlik zənciri, ilk işə salma addımları və nəyin real
+aparat tələb etdiyi: [docs/EMBEDDED.md](docs/EMBEDDED.md).
+
+### Oynağın identifikasiyası (`firmware/mc_ident.c`)
+
+Gainlər R, L, Kt, J-dən hesablanır, amma real oynaqda bunların yarısı məlum deyil: yükün ətaləti, reduktorun
+sürtünməsi, boşluq, encoderin istiqaməti. DC node-u bunları **özü ölçür** (CAN komandası `IDENT`, ~1.5 s, oynaq
+±15° hərəkət edir), nəticələr ID_* parametrlərindədir:
+
+```bash
+node_tool -i can0 ident 3                  # ölç və konfiqurasiya ilə müqayisə et
+node_tool -i can0 ident 3 --apply --save   # r, l, kt, j_load, motor_dir, out_dir, backlash yaz + flash
+```
+
+| Faza | Nə edilir | Nə alınır |
+|---|---|---|
+| Ofset | 0 V, ≥ 50 ms, rotor tərpənməməlidir | cərəyan sensorunun qalıq sıfırı |
+| L | ±V kvadrat dalğa (8 ISR yarımperiod), rotor dayanıqlı; sinxron ortalama, ZOH ilə dəqiq diskret model | L, R-in ilk təxmini |
+| Səviyyələr | 6 sabit gərginlik (±0.4, −1.0, +1.0, −0.7 pay), hər biri sabit sürətə çatana qədər | elektrik: R, Ke(=Kt), ölü vaxt; mexanika: Tc, b, Tg (pəncərələrdən), J (keçidlərin impulsundan); reduksiya, boşluq, istiqamətlər (orta mövqelərdən) |
+
+Hamısı ISR-in içində, portativ C-də (Cortex-M4F-də 9.1 KB). Sondakı hesablama beş ISR tikinə bölünüb ki, 50 µs-lik
+büdcəni aşmasın (real lövhədə `ISR_LOAD` ilə təsdiqlənməlidir).
+Simulyasiyada (8 ssenari: səhv istiqamətlər, ağır yük, qravitasiya, ölü vaxt + səs-küy, çıxış encoderi yoxdur,
+3° yol, 25 kHz; hər biri 12 toxumla) ən pis xətalar: R, L ±4%, Kt ±0.5%, **J ±1.5%**, Tc ±4%, reduksiya ±0.3%,
+boşluq ±1%. Səhvlər əvvəlcə tapılıb düzəldilib: məsələn sabit pəncərənin ilk alt-blokunda keçidin eksponensial
+quyruğu qalırdı — J −3%, özlü sürtünmə 2.3× sürüşürdü; indi o alt-blok keçidə aid edilir və təcil orta
+mövqelərin ikinci fərqindən alınır (encoder kvantına davamlı).
 
 ## Reduktor boşluğunun kompensasiyası
 
@@ -279,6 +320,10 @@ irəli atar (yalançı siqnal). b̂ həqiqi boşluqdan 2 dəfə böyük olsa da,
 |---|---|---|---|
 | `0x15` | `BACKLASH` | 0.01° | 0 = söndürülüb. Yazmaq yalnız söndürülmüş oynaqda. Oxumaq öyrənilən b̂-ni qaytarır |
 | `0x16` | `BL_LEARN` | ‰ | öyrənmə əmsalı 0..1000 (çıxış encoderi lazımdır) |
+| `0x1F` | `BL_FRIC` | mA | öyrənilmiş sürtünmə f̂ (oxu/yaz) |
+| `0x41` | `BL_KEEP` | mA | öyrənilmiş "saxla" həddi (0 = hələ öyrənilməyib) |
+
+Dördü də `SAVE` ilə flash-a yazılır: növbəti açılışda kompensasiya öyrənilmiş b̂, f̂ və hədlə "isti" başlayır.
 
 Node-un default konfiqurasiyasında kompensasiya söndürülüb (`backlash = 0`): onu node konfiqurasiyası və ya
 `CP_PAR_BACKLASH` yandırır. `node_emu` və Gazebo plagini reduktorun pasport qiymətini yazır (`-B` /
@@ -405,7 +450,7 @@ avtomatikdir: həqiqi oynaqların komandaya ən yaxşı oturduğu sürüşmə ax
 
 ### Nəticələr: kompensasiya ilə və onsuz
 
-**1. Tək oynaq, oflayn (`make test` → `test_bl`, 33 yoxlama).** Firmware + motor/reduktor modeli, 10 µs addım,
+**1. Tək oynaq, oflayn (`make test` → `test_bl` [1]–[8]).** Firmware + motor/reduktor modeli, 10 µs addım,
 dönüşlü trayektoriya (12.6 s, 7 dönüş). Oynağın izləmə xətası, maks (rms):
 
 | Hal | Kompensasiya | Kompensasiyasız |
@@ -467,15 +512,19 @@ Hər variant 3 dəfə işlədilib (aralıq göstərilir):
 - Həqiqi xəta (Gazebo) ölçülən xətadan (`node_emu`) böyükdür: elastiklik, qravitasiya ilə əyilmə və J5
   encoderlərə görünmür. Real robotda gözlənilən dəqiqlik Gazebo rəqəmlərinə yaxındır.
 
-**Bütün testlər:** `make test` → `test_can` 58, `test_kin` 4123, `test_bl` 33 keçir. `make arm` (Cortex-M4F) yığılır,
-`backlash.o` 3.4 KB flash. `colcon build` beş paketin hamısını yığır.
+**Bütün testlər:** `make test` → `test_can` 58, `test_kin` 4123, `test_bl` 67, `test_platform` 127, `test_ident` 71
+keçir; `make test-tool` 49. `make arm` (Cortex-M4F) yığılır, `backlash.o` 3.4 KB, `mc_ident.o` 9.1 KB flash.
+`make stm32` iki lövhənin tam firmware-ini `-Werror` ilə yığır (DC 34.8 KB, STEP 24.3 KB), stekin ən pis halı
+2360 B / 8 KB; `make stm32-check`
+(cppcheck) təmizdir. `colcon build` beş paketin hamısını yığır.
 
 ## Məhdudiyyətlər və açıq məsələlər
 
 - **Zəif qravitasiyada öyrənmə qiyməti.** Daimi yük sürtünmə ilə müqayisə olunanda (bilək; ağır oynaqda 2–7.5 Nm)
   "saxla" həddi yoxlama ilə öyrənilənə qədər 1–2 çevirmə səhv olur. Hər biri 0.2–0.5° pik verir (oflayn:
   1.2 kg·m², 5 Nm: 0.29° / kompensasiyasız 0.04°; 0.4 kg·m², 2 Nm: 0.48° / 0.06°). Öyrənilən hədd enable/disable
-  dövründə saxlanılır, amma enerji kəsiləndə itir. Onu flash-a və ya CAN parametrinə yazmaq növbəti addımdır.
+  dövründə saxlanılır və `BL_KEEP` / `BL_FRIC` parametrləri ilə `SAVE` edilərsə enerji kəsiləndə də qalır;
+  yeni lövhədə isə bu qiymət ilk çevirmələrdə öyrənilir.
 - **Səhv saxlama yoxlanmır, sonradan aşkar edilir.** Ağır yük cərəyan həddində də geri qalır, ona görə "saxla"
   qərarını dönüş anında yoxlamaq olmur. Səhv saxlama `m` ilə növbəti dönüşdə aşkar edilir: bir dəfə b qədər pik.
 - **b̂₀ çox böyük verilsə** (məs. 1.6°, həqiqi 1.0°), ilk dönüşlərdə kompensasiya yükü itələyir. Öyrənmə bunu bir
@@ -490,7 +539,16 @@ Hər variant 3 dəfə işlədilib (aralıq göstərilir):
   aktivləşəndən sonra yox olur.
 - **Fizika modeli:** motorun istilik modeli, encoderin qeyri-xəttiliyi, CAN bit xətaları və reduktorun
   burulma histerezisi modeldə yoxdur. Real MCU-da işləmə vaxtı (ISR yükü) ölçülməyib, yalnız instruksiya sayı
-  ilə təxmin edilib.
+  ilə təxmin edilib; firmware onu özü ölçür (`ISR_LOAD`, `node_tool info`).
+- **Registr səviyyəsindəki kod real lövhədə sınanmayıb:** `firmware/stm32/drv/` və `app/port_*.c` kompilyasiya
+  olunur, cppcheck və stek analizindən keçir, saf hissələri (bit vaxtı, AS5047P, TMC2209, step planlayıcısı, flash
+  log) PC-də test olunub, amma saat, PWM ölü vaxtı, BKIN, ADC vaxtı, CAN, SPI, UART və flash yazısı yalnız real
+  aparatda təsdiqlənə bilər. Bunun üçün addım-addım siyahı: [docs/EMBEDDED.md](docs/EMBEDDED.md#i̇lk-işə-salma-addım-addım).
+- **İdentifikasiya qravitasiyasız pozada aparılmalıdır.** Qravitasiya sürtünmədən böyükdürsə oynaq düşür (`MOVED`,
+  ident dayanır) və ya dişlər bir tərəfdə qalır (boşluq görünmür). Çıxış encoderi olmayan oynaqda reduksiya və
+  boşluq ölçülmür, boşluq keçidi yalnız cərəyan pilləsindən tanınır. URDF-in müsbət istiqaməti ölçülə bilməz
+  (yalnız encoderin motorla uzlaşması): `move` ilə yoxlanır. Sürtünmə modeli Coulomb + özlüdür; cogging, Stribeck
+  və temperaturla R-in dəyişməsi real motorda əlavə xəta verəcək.
 - **UDP rejimi** eyni maşında bir sistem üçündür. Eyni portda iki launch (və ya unudulmuş `node_emu`) bir bus-a
   düşür və nəticələri pozur. Lazım olsa `can_interface:=udp:47101`.
 - RViz və Gazebo GUI konfiqurasiyaları ekransız (headless) yoxlanıb: mövzular, TF-lər və markerlər yayımlanır,
@@ -499,6 +557,8 @@ Hər variant 3 dəfə işlədilib (aralıq göstərilir):
 ## Ətraflı sənədlər
 
 - [docs/PROTOCOL.md](docs/PROTOCOL.md): CAN protokolu, mesajlar, parametrlər, etibarlılıq qaydaları, bus yükü.
+- [docs/EMBEDDED.md](docs/EMBEDDED.md): STM32 lövhələri: qatlar, prioritetlər, pinlər və aparat tələbləri, açılış,
+  təhlükəsizlik zənciri, flash, diaqnostika, `node_tool`, ilk işə salma addımları.
 - [docs/ROS2.md](docs/ROS2.md): ROS 2 paketləri, launch faylları, ros2_control, MoveIt, Gazebo.
 - [docs/MANIPULATION.md](docs/MANIPULATION.md): Lie qrupları, Yakobianlar, BCH, Kartezian rejim, qavrayış, pick-and-place.
 - Kodun özündə hər modulun başında (məs. `firmware/backlash.h`, `can_nodes_system.cpp`) alqoritm izah olunub.

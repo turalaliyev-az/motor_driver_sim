@@ -135,12 +135,12 @@ CMakeFiles/robot_arm_gazebo_uninstall.dir/clean:
 CMakeFiles/robot_arm_gz_nodes.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_arm_gz_nodes.dir/build.make CMakeFiles/robot_arm_gz_nodes.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_arm_gz_nodes.dir/build.make CMakeFiles/robot_arm_gz_nodes.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_gazebo/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10,11,12,13 "Built target robot_arm_gz_nodes"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_gazebo/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17 "Built target robot_arm_gz_nodes"
 .PHONY : CMakeFiles/robot_arm_gz_nodes.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/robot_arm_gz_nodes.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_gazebo/CMakeFiles 13
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_gazebo/CMakeFiles 17
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/robot_arm_gz_nodes.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_gazebo/CMakeFiles 0
 .PHONY : CMakeFiles/robot_arm_gz_nodes.dir/rule

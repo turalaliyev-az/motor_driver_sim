@@ -33,7 +33,8 @@ endif()
 add_library(robot_arm_gz_nodes SHARED
   src/can_nodes_system.cpp
   ${HOST}/node_hw.c ${HOST}/canif.c
-  ${FW}/motor_ctrl.c ${FW}/stepper_ctrl.c ${FW}/backlash.c ${FW}/axis_dc.c ${FW}/axis_stepper.c
+  ${FW}/motor_ctrl.c ${FW}/mc_ident.c ${FW}/stepper_ctrl.c ${FW}/backlash.c ${FW}/axis_dc.c ${FW}/axis_stepper.c ${FW}/axis_param.c
+  ${FW}/node_sys.c ${FW}/param_store.c
   ${FW}/can/canproto.c ${FW}/can/can_node.c
   ${SIM}/plant.c ${SIM}/stepper_plant.c)
 target_include_directories(robot_arm_gz_nodes PRIVATE ${FW} ${FW}/can ${HOST} ${SIM})

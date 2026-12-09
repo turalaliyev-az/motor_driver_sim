@@ -1,0 +1,68 @@
+graph: { title: "firmware/mc_ident.c"
+node: { title: "firmware/mc_ident.c:count_levels" label: "count_levels\nfirmware/mc_ident.c:424:13\n12 bytes (static)" }
+node: { title: "firmware/mc_ident.c:window_eval" label: "window_eval\nfirmware/mc_ident.c:260:13\n128 bytes (static)" }
+node: { title: "fmaxf" label: "fmaxf\n/usr/include/newlib/math.h:413:14" shape : ellipse }
+edge: { sourcename: "firmware/mc_ident.c:window_eval" targetname: "fmaxf" label: "firmware/mc_ident.c:302:18" }
+edge: { sourcename: "firmware/mc_ident.c:window_eval" targetname: "fmaxf" label: "firmware/mc_ident.c:311:16" }
+node: { title: "firmware/mc_ident.c:ls_solve" label: "ls_solve\nfirmware/mc_ident.c:57:13\n160 bytes (static)" }
+node: { title: "firmware/mc_ident.c:level_open" label: "level_open\nfirmware/mc_ident.c:217:13\n24 bytes (static)" }
+node: { title: "memset" label: "__builtin_memset\n<built-in>" shape : ellipse }
+edge: { sourcename: "firmware/mc_ident.c:level_open" targetname: "memset" }
+edge: { sourcename: "firmware/mc_ident.c:level_open" targetname: "memset" }
+node: { title: "firmware/mc_ident.c:excursion" label: "excursion\nfirmware/mc_ident.c:654:14\n8 bytes (static)" }
+edge: { sourcename: "firmware/mc_ident.c:excursion" targetname: "fmaxf" label: "firmware/mc_ident.c:660:73" }
+node: { title: "firmware/mc_ident.c:l_solve.constprop.0" label: "l_solve.constprop\nfirmware/mc_ident.c:753:16\n400 bytes (static)" }
+node: { title: "fminf" label: "fminf\n/usr/include/newlib/math.h:414:14" shape : ellipse }
+edge: { sourcename: "firmware/mc_ident.c:l_solve.constprop.0" targetname: "fminf" label: "firmware/mc_ident.c:764:16" }
+edge: { sourcename: "firmware/mc_ident.c:l_solve.constprop.0" targetname: "fmaxf" label: "firmware/mc_ident.c:765:16" }
+edge: { sourcename: "firmware/mc_ident.c:l_solve.constprop.0" targetname: "fmaxf" label: "firmware/mc_ident.c:767:22" }
+edge: { sourcename: "firmware/mc_ident.c:l_solve.constprop.0" targetname: "memset" }
+edge: { sourcename: "firmware/mc_ident.c:l_solve.constprop.0" targetname: "memset" }
+edge: { sourcename: "firmware/mc_ident.c:l_solve.constprop.0" targetname: "firmware/mc_ident.c:ls_solve" label: "firmware/mc_ident.c:785:29" }
+edge: { sourcename: "firmware/mc_ident.c:l_solve.constprop.0" targetname: "firmware/mc_ident.c:ls_solve" label: "firmware/mc_ident.c:788:30" }
+node: { title: "logf" label: "logf\n/usr/include/newlib/math.h:392:14" shape : ellipse }
+edge: { sourcename: "firmware/mc_ident.c:l_solve.constprop.0" targetname: "logf" label: "firmware/mc_ident.c:799:18" }
+node: { title: "mci_stop" label: "mci_stop\nfirmware/mc_ident.c:133:6\n0 bytes (static)" }
+node: { title: "mc_ident_start" label: "mc_ident_start\nfirmware/mc_ident.c:162:6\n24 bytes (static)" }
+edge: { sourcename: "mc_ident_start" targetname: "memset" }
+node: { title: "mci_isr" label: "mci_isr\nfirmware/mc_ident.c:826:7\n304 bytes (static)" }
+edge: { sourcename: "mci_isr" targetname: "fmaxf" label: "firmware/mc_ident.c:660:73" }
+edge: { sourcename: "mci_isr" targetname: "fmaxf" label: "firmware/mc_ident.c:817:18" }
+edge: { sourcename: "mci_isr" targetname: "firmware/mc_ident.c:excursion" label: "firmware/mc_ident.c:821:12" }
+edge: { sourcename: "mci_isr" targetname: "fminf" label: "firmware/mc_ident.c:858:70" }
+edge: { sourcename: "mci_isr" targetname: "fminf" label: "firmware/mc_ident.c:859:31" }
+edge: { sourcename: "mci_isr" targetname: "fmaxf" label: "firmware/mc_ident.c:860:31" }
+edge: { sourcename: "mci_isr" targetname: "fminf" label: "firmware/mc_ident.c:876:23" }
+edge: { sourcename: "mci_isr" targetname: "fmaxf" label: "firmware/mc_ident.c:877:23" }
+edge: { sourcename: "mci_isr" targetname: "firmware/mc_ident.c:l_solve.constprop.0" label: "firmware/mc_ident.c:890:31" }
+edge: { sourcename: "mci_isr" targetname: "memset" }
+edge: { sourcename: "mci_isr" targetname: "firmware/mc_ident.c:level_open" label: "firmware/mc_ident.c:248:5" }
+edge: { sourcename: "mci_isr" targetname: "memset" }
+edge: { sourcename: "mci_isr" targetname: "memset" }
+edge: { sourcename: "mci_isr" targetname: "memset" }
+edge: { sourcename: "mci_isr" targetname: "memset" }
+edge: { sourcename: "mci_isr" targetname: "firmware/mc_ident.c:window_eval" label: "firmware/mc_ident.c:347:10" }
+edge: { sourcename: "mci_isr" targetname: "firmware/mc_ident.c:excursion" label: "firmware/mc_ident.c:670:24" }
+edge: { sourcename: "mci_isr" targetname: "firmware/mc_ident.c:window_eval" label: "firmware/mc_ident.c:679:12" }
+edge: { sourcename: "mci_isr" targetname: "fmaxf" label: "firmware/mc_ident.c:710:33" }
+edge: { sourcename: "mci_isr" targetname: "fmaxf" label: "firmware/mc_ident.c:708:33" }
+edge: { sourcename: "mci_isr" targetname: "fminf" label: "firmware/mc_ident.c:717:33" }
+edge: { sourcename: "mci_isr" targetname: "firmware/mc_ident.c:level_open" label: "firmware/mc_ident.c:733:5" }
+edge: { sourcename: "mci_isr" targetname: "fminf" label: "firmware/mc_ident.c:936:62" }
+edge: { sourcename: "mci_isr" targetname: "fminf" label: "firmware/mc_ident.c:947:44" }
+edge: { sourcename: "mci_isr" targetname: "memset" }
+edge: { sourcename: "mci_isr" targetname: "firmware/mc_ident.c:level_open" label: "firmware/mc_ident.c:248:5" }
+edge: { sourcename: "mci_isr" targetname: "firmware/mc_ident.c:ls_solve" label: "firmware/mc_ident.c:401:29" }
+edge: { sourcename: "mci_isr" targetname: "firmware/mc_ident.c:count_levels" label: "firmware/mc_ident.c:454:5" }
+edge: { sourcename: "mci_isr" targetname: "memset" }
+edge: { sourcename: "mci_isr" targetname: "memset" }
+edge: { sourcename: "mci_isr" targetname: "firmware/mc_ident.c:ls_solve" label: "firmware/mc_ident.c:475:30" }
+edge: { sourcename: "mci_isr" targetname: "firmware/mc_ident.c:ls_solve" label: "firmware/mc_ident.c:479:16" }
+edge: { sourcename: "mci_isr" targetname: "firmware/mc_ident.c:count_levels" label: "firmware/mc_ident.c:516:5" }
+edge: { sourcename: "mci_isr" targetname: "memset" }
+edge: { sourcename: "mci_isr" targetname: "firmware/mc_ident.c:ls_solve" label: "firmware/mc_ident.c:540:38" }
+edge: { sourcename: "mci_isr" targetname: "fmaxf" label: "firmware/mc_ident.c:542:31" }
+edge: { sourcename: "mci_isr" targetname: "fmaxf" label: "firmware/mc_ident.c:562:35" }
+edge: { sourcename: "mci_isr" targetname: "fminf" label: "firmware/mc_ident.c:973:24" }
+edge: { sourcename: "mci_isr" targetname: "fmaxf" label: "firmware/mc_ident.c:973:24" }
+}

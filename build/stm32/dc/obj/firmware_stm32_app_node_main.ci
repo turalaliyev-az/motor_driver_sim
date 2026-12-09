@@ -1,0 +1,97 @@
+graph: { title: "firmware/stm32/app/node_main.c"
+node: { title: "firmware/stm32/app/node_main.c:cn_send" label: "cn_send\nfirmware/stm32/app/node_main.c:31:13\n0 bytes (static)" }
+node: { title: "can_send" label: "can_send\nfirmware/stm32/drv/can_bx.h:30:6" shape : ellipse }
+edge: { sourcename: "firmware/stm32/app/node_main.c:cn_send" targetname: "can_send" label: "firmware/stm32/app/node_main.c:34:11" }
+node: { title: "firmware/stm32/app/node_main.c:read_param" label: "read_param\nfirmware/stm32/app/node_main.c:59:13\n32 bytes (static)" }
+node: { title: "port_isr_load" label: "port_isr_load\nfirmware/stm32/app/node.h:35:18" shape : ellipse }
+edge: { sourcename: "firmware/stm32/app/node_main.c:read_param" targetname: "port_isr_load" label: "firmware/stm32/app/node_main.c:64:43" }
+node: { title: "can_err_word" label: "can_err_word\nfirmware/stm32/drv/can_bx.h:33:10" shape : ellipse }
+edge: { sourcename: "firmware/stm32/app/node_main.c:read_param" targetname: "can_err_word" label: "firmware/stm32/app/node_main.c:65:43" }
+node: { title: "can_get_stats" label: "can_get_stats\nfirmware/stm32/drv/can_bx.h:32:6" shape : ellipse }
+edge: { sourcename: "firmware/stm32/app/node_main.c:read_param" targetname: "can_get_stats" label: "firmware/stm32/app/node_main.c:67:9" }
+node: { title: "port_enc_errors" label: "port_enc_errors\nfirmware/stm32/app/node.h:37:18" shape : ellipse }
+edge: { sourcename: "firmware/stm32/app/node_main.c:read_param" targetname: "port_enc_errors" label: "firmware/stm32/app/node_main.c:71:43" }
+node: { title: "node_tick_1ms" label: "node_tick_1ms\nfirmware/stm32/app/node_main.c:37:6\n32 bytes (static)" }
+node: { title: "cn_rx" label: "cn_rx\nfirmware/can/can_node.h:95:9" shape : ellipse }
+edge: { sourcename: "node_tick_1ms" targetname: "cn_rx" label: "firmware/stm32/app/node_main.c:42:9" }
+node: { title: "cn_tick_1ms" label: "cn_tick_1ms\nfirmware/can/can_node.h:96:9" shape : ellipse }
+edge: { sourcename: "node_tick_1ms" targetname: "cn_tick_1ms" label: "firmware/stm32/app/node_main.c:44:5" }
+node: { title: "nsys_tick_1ms" label: "nsys_tick_1ms\nfirmware/node_sys.h:134:6" shape : ellipse }
+edge: { sourcename: "node_tick_1ms" targetname: "nsys_tick_1ms" label: "firmware/stm32/app/node_main.c:45:5" }
+node: { title: "can_recv" label: "can_recv\nfirmware/stm32/drv/can_bx.h:31:6" shape : ellipse }
+edge: { sourcename: "node_tick_1ms" targetname: "can_recv" label: "firmware/stm32/app/node_main.c:41:38" }
+node: { title: "node_brake_release" label: "node_brake_release\nfirmware/stm32/app/node_main.c:49:6\n0 bytes (static)" }
+node: { title: "nsys_brake_release" label: "nsys_brake_release\nfirmware/node_sys.h:135:6" shape : ellipse }
+edge: { sourcename: "node_brake_release" targetname: "nsys_brake_release" label: "firmware/stm32/app/node_main.c:51:12" }
+node: { title: "node_set_flag" label: "node_set_flag\nfirmware/stm32/app/node_main.c:54:6\n0 bytes (static)" }
+node: { title: "nsys_set_flag" label: "nsys_set_flag\nfirmware/node_sys.h:131:9" shape : ellipse }
+edge: { sourcename: "node_set_flag" targetname: "nsys_set_flag" label: "firmware/stm32/app/node_main.c:56:5" }
+node: { title: "main" label: "main\nfirmware/stm32/app/node_main.c:76:5\n136 bytes (static)" }
+node: { title: "port_gpio_safe" label: "port_gpio_safe\nfirmware/stm32/app/node.h:27:18" shape : ellipse }
+edge: { sourcename: "main" targetname: "port_gpio_safe" label: "firmware/stm32/app/node_main.c:78:5" }
+node: { title: "sys_clock_init" label: "sys_clock_init\nfirmware/stm32/sys/sys.h:14:10" shape : ellipse }
+edge: { sourcename: "main" targetname: "sys_clock_init" label: "firmware/stm32/app/node_main.c:79:22" }
+node: { title: "sys_dwt_init" label: "sys_dwt_init\nfirmware/stm32/sys/sys.h:36:6" shape : ellipse }
+edge: { sourcename: "main" targetname: "sys_dwt_init" label: "firmware/stm32/app/node_main.c:80:5" }
+node: { title: "sys_reset_cause" label: "sys_reset_cause\nfirmware/stm32/sys/sys.h:17:10" shape : ellipse }
+edge: { sourcename: "main" targetname: "sys_reset_cause" label: "firmware/stm32/app/node_main.c:83:31" }
+node: { title: "sys_iwdg_start" label: "sys_iwdg_start\nfirmware/stm32/sys/sys.h:32:6" shape : ellipse }
+edge: { sourcename: "main" targetname: "sys_iwdg_start" label: "firmware/stm32/app/node_main.c:84:5" }
+node: { title: "flash_ensure_bor3" label: "flash_ensure_bor3\nfirmware/stm32/drv/flash_f4.h:21:6" shape : ellipse }
+edge: { sourcename: "main" targetname: "flash_ensure_bor3" label: "firmware/stm32/app/node_main.c:85:11" }
+node: { title: "port_core_init" label: "port_core_init\nfirmware/stm32/app/node.h:28:18" shape : ellipse }
+edge: { sourcename: "main" targetname: "port_core_init" label: "firmware/stm32/app/node_main.c:93:5" }
+node: { title: "port_inner_axis" label: "port_inner_axis\nfirmware/stm32/app/node.h:29:18" shape : ellipse }
+edge: { sourcename: "main" targetname: "port_inner_axis" label: "firmware/stm32/app/node_main.c:118:5" }
+node: { title: "nsys_init" label: "nsys_init\nfirmware/node_sys.h:123:18" shape : ellipse }
+edge: { sourcename: "main" targetname: "nsys_init" label: "firmware/stm32/app/node_main.c:118:5" }
+node: { title: "flash_store_init" label: "flash_store_init\nfirmware/stm32/drv/flash_f4.h:24:6" shape : ellipse }
+edge: { sourcename: "main" targetname: "flash_store_init" label: "firmware/stm32/app/node_main.c:120:5" }
+node: { title: "ps_open" label: "ps_open\nfirmware/param_store.h:65:6" shape : ellipse }
+edge: { sourcename: "main" targetname: "ps_open" label: "firmware/stm32/app/node_main.c:121:11" }
+node: { title: "ps_data" label: "ps_data\nfirmware/param_store.h:67:17" shape : ellipse }
+edge: { sourcename: "main" targetname: "ps_data" label: "firmware/stm32/app/node_main.c:123:31" }
+node: { title: "nsys_load" label: "nsys_load\nfirmware/node_sys.h:128:9" shape : ellipse }
+edge: { sourcename: "main" targetname: "nsys_load" label: "firmware/stm32/app/node_main.c:124:11" }
+node: { title: "ps_prepare_spare" label: "ps_prepare_spare\nfirmware/param_store.h:71:6" shape : ellipse }
+edge: { sourcename: "main" targetname: "ps_prepare_spare" label: "firmware/stm32/app/node_main.c:126:10" }
+edge: { sourcename: "main" targetname: "nsys_set_flag" label: "firmware/stm32/app/node_main.c:127:9" }
+node: { title: "nsys_set_boot_info" label: "nsys_set_boot_info\nfirmware/node_sys.h:130:9" shape : ellipse }
+edge: { sourcename: "main" targetname: "nsys_set_boot_info" label: "firmware/stm32/app/node_main.c:129:5" }
+edge: { sourcename: "main" targetname: "nsys_set_flag" label: "firmware/stm32/app/node_main.c:130:5" }
+node: { title: "can_selftest" label: "can_selftest\nfirmware/stm32/drv/can_bx.h:27:6" shape : ellipse }
+edge: { sourcename: "main" targetname: "can_selftest" label: "firmware/stm32/app/node_main.c:134:48" }
+edge: { sourcename: "main" targetname: "nsys_set_flag" label: "firmware/stm32/app/node_main.c:134:5" }
+node: { title: "nsys_node_id" label: "nsys_node_id\nfirmware/node_sys.h:129:9" shape : ellipse }
+edge: { sourcename: "main" targetname: "nsys_node_id" label: "firmware/stm32/app/node_main.c:136:29" }
+node: { title: "can_init" label: "can_init\nfirmware/stm32/drv/can_bx.h:29:6" shape : ellipse }
+edge: { sourcename: "main" targetname: "can_init" label: "firmware/stm32/app/node_main.c:139:11" }
+node: { title: "nsys_axis" label: "nsys_axis\nfirmware/node_sys.h:124:18" shape : ellipse }
+edge: { sourcename: "main" targetname: "nsys_axis" label: "firmware/stm32/app/node_main.c:140:5" }
+node: { title: "cn_init" label: "cn_init\nfirmware/can/can_node.h:94:9" shape : ellipse }
+edge: { sourcename: "main" targetname: "cn_init" label: "firmware/stm32/app/node_main.c:140:5" }
+node: { title: "nsys_attach" label: "nsys_attach\nfirmware/node_sys.h:125:18" shape : ellipse }
+edge: { sourcename: "main" targetname: "nsys_attach" label: "firmware/stm32/app/node_main.c:141:5" }
+node: { title: "enc_init" label: "enc_init\nfirmware/stm32/drv/enc_spi.h:14:6" shape : ellipse }
+edge: { sourcename: "main" targetname: "enc_init" label: "firmware/stm32/app/node_main.c:145:5" }
+node: { title: "port_start" label: "port_start\nfirmware/stm32/app/node.h:33:18" shape : ellipse }
+edge: { sourcename: "main" targetname: "port_start" label: "firmware/stm32/app/node_main.c:146:5" }
+node: { title: "nsys_save_take" label: "nsys_save_take\nfirmware/node_sys.h:138:6" shape : ellipse }
+edge: { sourcename: "main" targetname: "nsys_save_take" label: "firmware/stm32/app/node_main.c:160:13" }
+node: { title: "ps_save" label: "ps_save\nfirmware/param_store.h:69:6" shape : ellipse }
+edge: { sourcename: "main" targetname: "ps_save" label: "firmware/stm32/app/node_main.c:161:13" }
+node: { title: "nsys_save_done" label: "nsys_save_done\nfirmware/node_sys.h:139:6" shape : ellipse }
+edge: { sourcename: "main" targetname: "nsys_save_done" label: "firmware/stm32/app/node_main.c:161:13" }
+node: { title: "nsys_reboot_due" label: "nsys_reboot_due\nfirmware/node_sys.h:140:6" shape : ellipse }
+edge: { sourcename: "main" targetname: "nsys_reboot_due" label: "firmware/stm32/app/node_main.c:163:13" }
+node: { title: "port_emergency_off" label: "port_emergency_off\nfirmware/stm32/sys/sys.h:29:6" shape : ellipse }
+edge: { sourcename: "main" targetname: "port_emergency_off" label: "firmware/stm32/app/node_main.c:164:13" }
+node: { title: "port_background" label: "port_background\nfirmware/stm32/app/node.h:34:18" shape : ellipse }
+edge: { sourcename: "main" targetname: "port_background" label: "firmware/stm32/app/node_main.c:169:9" }
+node: { title: "sys_stack_free" label: "sys_stack_free\nfirmware/stm32/sys/sys.h:41:10" shape : ellipse }
+edge: { sourcename: "main" targetname: "sys_stack_free" label: "firmware/stm32/app/node_main.c:172:28" }
+edge: { sourcename: "main" targetname: "nsys_axis" label: "firmware/stm32/app/node_main.c:177:34" }
+node: { title: "__indirect_call" label: "Indirect Call Placeholder" shape : ellipse }
+edge: { sourcename: "main" targetname: "__indirect_call" label: "firmware/stm32/app/node_main.c:179:17" }
+edge: { sourcename: "main" targetname: "__indirect_call" label: "firmware/stm32/app/node_main.c:181:24" }
+}

@@ -125,10 +125,24 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/motor_ctrl.c.s: cma
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/motor_ctrl.c.s"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/tural/motor_driver_sim/firmware/motor_ctrl.c -o CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/motor_ctrl.c.s
 
+CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/mc_ident.c.o: CMakeFiles/node_emu.dir/flags.make
+CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/mc_ident.c.o: /home/tural/motor_driver_sim/firmware/mc_ident.c
+CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/mc_ident.c.o: CMakeFiles/node_emu.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/mc_ident.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/mc_ident.c.o -MF CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/mc_ident.c.o.d -o CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/mc_ident.c.o -c /home/tural/motor_driver_sim/firmware/mc_ident.c
+
+CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/mc_ident.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/mc_ident.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/tural/motor_driver_sim/firmware/mc_ident.c > CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/mc_ident.c.i
+
+CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/mc_ident.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/mc_ident.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/tural/motor_driver_sim/firmware/mc_ident.c -o CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/mc_ident.c.s
+
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/stepper_ctrl.c.o: CMakeFiles/node_emu.dir/flags.make
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/stepper_ctrl.c.o: /home/tural/motor_driver_sim/firmware/stepper_ctrl.c
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/stepper_ctrl.c.o: CMakeFiles/node_emu.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/stepper_ctrl.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/stepper_ctrl.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/stepper_ctrl.c.o -MF CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/stepper_ctrl.c.o.d -o CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/stepper_ctrl.c.o -c /home/tural/motor_driver_sim/firmware/stepper_ctrl.c
 
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/stepper_ctrl.c.i: cmake_force
@@ -142,7 +156,7 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/stepper_ctrl.c.s: c
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/backlash.c.o: CMakeFiles/node_emu.dir/flags.make
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/backlash.c.o: /home/tural/motor_driver_sim/firmware/backlash.c
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/backlash.c.o: CMakeFiles/node_emu.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/backlash.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/backlash.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/backlash.c.o -MF CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/backlash.c.o.d -o CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/backlash.c.o -c /home/tural/motor_driver_sim/firmware/backlash.c
 
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/backlash.c.i: cmake_force
@@ -156,7 +170,7 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/backlash.c.s: cmake
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_dc.c.o: CMakeFiles/node_emu.dir/flags.make
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_dc.c.o: /home/tural/motor_driver_sim/firmware/axis_dc.c
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_dc.c.o: CMakeFiles/node_emu.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_dc.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_dc.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_dc.c.o -MF CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_dc.c.o.d -o CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_dc.c.o -c /home/tural/motor_driver_sim/firmware/axis_dc.c
 
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_dc.c.i: cmake_force
@@ -170,7 +184,7 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_dc.c.s: cmake_
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_stepper.c.o: CMakeFiles/node_emu.dir/flags.make
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_stepper.c.o: /home/tural/motor_driver_sim/firmware/axis_stepper.c
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_stepper.c.o: CMakeFiles/node_emu.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_stepper.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_stepper.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_stepper.c.o -MF CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_stepper.c.o.d -o CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_stepper.c.o -c /home/tural/motor_driver_sim/firmware/axis_stepper.c
 
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_stepper.c.i: cmake_force
@@ -181,10 +195,52 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_stepper.c.s: c
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_stepper.c.s"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/tural/motor_driver_sim/firmware/axis_stepper.c -o CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_stepper.c.s
 
+CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_param.c.o: CMakeFiles/node_emu.dir/flags.make
+CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_param.c.o: /home/tural/motor_driver_sim/firmware/axis_param.c
+CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_param.c.o: CMakeFiles/node_emu.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_param.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_param.c.o -MF CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_param.c.o.d -o CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_param.c.o -c /home/tural/motor_driver_sim/firmware/axis_param.c
+
+CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_param.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_param.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/tural/motor_driver_sim/firmware/axis_param.c > CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_param.c.i
+
+CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_param.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_param.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/tural/motor_driver_sim/firmware/axis_param.c -o CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_param.c.s
+
+CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/node_sys.c.o: CMakeFiles/node_emu.dir/flags.make
+CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/node_sys.c.o: /home/tural/motor_driver_sim/firmware/node_sys.c
+CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/node_sys.c.o: CMakeFiles/node_emu.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/node_sys.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/node_sys.c.o -MF CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/node_sys.c.o.d -o CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/node_sys.c.o -c /home/tural/motor_driver_sim/firmware/node_sys.c
+
+CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/node_sys.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/node_sys.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/tural/motor_driver_sim/firmware/node_sys.c > CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/node_sys.c.i
+
+CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/node_sys.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/node_sys.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/tural/motor_driver_sim/firmware/node_sys.c -o CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/node_sys.c.s
+
+CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/param_store.c.o: CMakeFiles/node_emu.dir/flags.make
+CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/param_store.c.o: /home/tural/motor_driver_sim/firmware/param_store.c
+CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/param_store.c.o: CMakeFiles/node_emu.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/param_store.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/param_store.c.o -MF CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/param_store.c.o.d -o CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/param_store.c.o -c /home/tural/motor_driver_sim/firmware/param_store.c
+
+CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/param_store.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/param_store.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/tural/motor_driver_sim/firmware/param_store.c > CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/param_store.c.i
+
+CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/param_store.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/param_store.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/tural/motor_driver_sim/firmware/param_store.c -o CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/param_store.c.s
+
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.o: CMakeFiles/node_emu.dir/flags.make
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.o: /home/tural/motor_driver_sim/firmware/can/canproto.c
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.o: CMakeFiles/node_emu.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.o -MF CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.o.d -o CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.o -c /home/tural/motor_driver_sim/firmware/can/canproto.c
 
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.i: cmake_force
@@ -198,7 +254,7 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.s: c
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_node.c.o: CMakeFiles/node_emu.dir/flags.make
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_node.c.o: /home/tural/motor_driver_sim/firmware/can/can_node.c
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_node.c.o: CMakeFiles/node_emu.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_node.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_node.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_node.c.o -MF CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_node.c.o.d -o CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_node.c.o -c /home/tural/motor_driver_sim/firmware/can/can_node.c
 
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_node.c.i: cmake_force
@@ -212,7 +268,7 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_node.c.s: c
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_master.c.o: CMakeFiles/node_emu.dir/flags.make
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_master.c.o: /home/tural/motor_driver_sim/firmware/can/can_master.c
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_master.c.o: CMakeFiles/node_emu.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_master.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_master.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_master.c.o -MF CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_master.c.o.d -o CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_master.c.o -c /home/tural/motor_driver_sim/firmware/can/can_master.c
 
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_master.c.i: cmake_force
@@ -226,7 +282,7 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_master.c.s:
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/plant.c.o: CMakeFiles/node_emu.dir/flags.make
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/plant.c.o: /home/tural/motor_driver_sim/sim/plant.c
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/plant.c.o: CMakeFiles/node_emu.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/plant.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/plant.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/plant.c.o -MF CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/plant.c.o.d -o CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/plant.c.o -c /home/tural/motor_driver_sim/sim/plant.c
 
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/plant.c.i: cmake_force
@@ -240,7 +296,7 @@ CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/plant.c.s: cmake_force
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/stepper_plant.c.o: CMakeFiles/node_emu.dir/flags.make
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/stepper_plant.c.o: /home/tural/motor_driver_sim/sim/stepper_plant.c
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/stepper_plant.c.o: CMakeFiles/node_emu.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/stepper_plant.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building C object CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/stepper_plant.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/stepper_plant.c.o -MF CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/stepper_plant.c.o.d -o CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/stepper_plant.c.o -c /home/tural/motor_driver_sim/sim/stepper_plant.c
 
 CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/stepper_plant.c.i: cmake_force
@@ -257,10 +313,14 @@ node_emu_OBJECTS = \
 "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/node_hw.c.o" \
 "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/canif.c.o" \
 "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/motor_ctrl.c.o" \
+"CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/mc_ident.c.o" \
 "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/stepper_ctrl.c.o" \
 "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/backlash.c.o" \
 "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_dc.c.o" \
 "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_stepper.c.o" \
+"CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_param.c.o" \
+"CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/node_sys.c.o" \
+"CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/param_store.c.o" \
 "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.o" \
 "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_node.c.o" \
 "CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_master.c.o" \
@@ -274,10 +334,14 @@ node_emu: CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/node_emu.c.o
 node_emu: CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/node_hw.c.o
 node_emu: CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/host/canif.c.o
 node_emu: CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/motor_ctrl.c.o
+node_emu: CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/mc_ident.c.o
 node_emu: CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/stepper_ctrl.c.o
 node_emu: CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/backlash.c.o
 node_emu: CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_dc.c.o
 node_emu: CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_stepper.c.o
+node_emu: CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/axis_param.c.o
+node_emu: CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/node_sys.c.o
+node_emu: CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/param_store.c.o
 node_emu: CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.o
 node_emu: CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_node.c.o
 node_emu: CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/firmware/can/can_master.c.o
@@ -285,7 +349,7 @@ node_emu: CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/plant.c.o
 node_emu: CMakeFiles/node_emu.dir/home/tural/motor_driver_sim/sim/stepper_plant.c.o
 node_emu: CMakeFiles/node_emu.dir/build.make
 node_emu: CMakeFiles/node_emu.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Linking C executable node_emu"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Linking C executable node_emu"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/node_emu.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

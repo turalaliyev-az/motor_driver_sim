@@ -63,6 +63,16 @@ enum {
     CP_CMD_QUICK_STOP  = 4,
     CP_CMD_CLEAR_FAULT = 5,
     CP_CMD_REQ_INFO    = 6, /* node INFO göndərir (açılışda itibsə) */
+    /* Platforma komandaları (node_sys): yalnız oynaq tam söndürülmüş halda, əks halda CP_ERR_STATE */
+    CP_CMD_SAVE         = 7, /* parametrləri flash-a yaz. ACK yazı bitəndə gəlir (adətən <1 ms, sektor
+                                silinməsi lazım olsa ~0.5 s — node bu müddətdə "kar"dır). İdempotentdir:
+                                dəyişiklik yoxdursa dərhal OK */
+    CP_CMD_REBOOT       = 8, /* ACK-dan ~20 ms sonra proqram reset (yeni NODE_ID bundan sonra qüvvəyə minir) */
+    CP_CMD_RESET_PARAMS = 9, /* boş qeyd yaz: növbəti açılışda bütün parametrlər default olur */
+    CP_CMD_IDENT        = 10, /* DC: motor + reduktor parametrlərinin identifikasiyası (~1.5 s; oynaq
+                                 başlanğıcdan ±ID_TRAVEL hərəkət edir, gərginlik rejimində — qravitasiyanı
+                                 saxlamır). ACK OK = başladı (tormoz açılır); gedişat və nəticə
+                                 CP_PAR_ID_STATE-də. DISABLE / ESTOP dayandırır. Step: UNSUPPORTED */
 };
 #define CP_MODE_POSITION 3u
 
@@ -103,7 +113,110 @@ enum {
     CP_PAR_BACKLASH   = 0x15, /* cdeg: reduktor boşluğu (0 = kompensasiya yoxdur);
                                  yazmaq yalnız söndürülmüş oynaqda, oxumaq öyrənilən b̂-ni verir */
     CP_PAR_BL_LEARN   = 0x16, /* ‰: öyrənmə əmsalı 0..1000 (çıxış encoderi lazımdır) */
+    /* --- oynaq / encoder (yazmaq yalnız söndürülmüş halda) --- */
+    CP_PAR_OUT_ZERO   = 0x17, /* count [0, out_cpr): çıxış encoderinin 0° nöqtəsi; -1 yazmaq = "indiki yer 0°-dir" */
+    CP_PAR_OUT_RAW    = 0x18, /* yalnız oxu: çıxış encoderinin xam dəyəri (etibarsızdırsa -1)    */
+    CP_PAR_MOTOR_DIR  = 0x19, /* ±1: motor encoderinin (DC) / DIR pininin (step) istiqaməti     */
+    CP_PAR_OUT_DIR    = 0x1A, /* ±1: çıxış encoderinin istiqaməti                               */
+    CP_PAR_FOLLOW_ERR = 0x1B, /* cdeg: following error həddi                                    */
+    CP_PAR_CORR_MAX   = 0x1C, /* cdeg: ikili döngü düzəlişinin həddi                            */
+    CP_PAR_ACC_STOP   = 0x1D, /* cdeg/s²: QUICK_STOP / ESTOP HOLD təcili                        */
+    CP_PAR_FEEDBACK   = 0x1E, /* 0 = motor/açıq, 1 = çıxış (yalnız DC), 2 = ikili               */
+    CP_PAR_BL_FRIC    = 0x1F, /* mA: öyrənilmiş sürtünmə f̂ (boşluq qərarları üçün; saxlanır)     */
+    /* --- platforma (node_sys) --- */
+    CP_PAR_NODE_ID     = 0x20, /* 1..126; SAVE + REBOOT-dan sonra qüvvəyə minir                  */
+    CP_PAR_VBUS        = 0x21, /* yalnız oxu, mV                                                 */
+    CP_PAR_TEMP        = 0x22, /* yalnız oxu, 0.1 °C (sensor yoxdursa INT32_MIN)                  */
+    CP_PAR_TEMP_MAX    = 0x23, /* 0.1 °C: OVERTEMP həddi                                         */
+    CP_PAR_RESET_CAUSE = 0x24, /* yalnız oxu: CP_RST_* bitləri                                   */
+    CP_PAR_CRASH_PC    = 0x25, /* yalnız oxu: son HardFault-un PC-si (0 = olmayıb)               */
+    CP_PAR_SYS_FLAGS   = 0x26, /* yalnız oxu: CP_SYS_* bitləri                                   */
+    CP_PAR_FW_VERSION  = 0x27, /* yalnız oxu: (major << 16) | (minor << 8) | patch                */
+    CP_PAR_ISR_LOAD    = 0x28, /* yalnız oxu: ISR-in maks. yükü ‰ | (növbəti triggerə çatmama sayı << 16) */
+    CP_PAR_CAN_ERR     = 0x29, /* yalnız oxu: TEC | REC << 8 | bus-off sayı << 16                 */
+    CP_PAR_RX_DROP     = 0x2A, /* yalnız oxu: itən çərçivələr (RX FIFO + proqram növbəsi + TX)    */
+    CP_PAR_STACK_FREE  = 0x2B, /* yalnız oxu: stekin heç vaxt toxunulmamış hissəsi, bayt          */
+    CP_PAR_ENC_ERR     = 0x2C, /* yalnız oxu: çıxış encoderinin xəta sayı (paritet, EF, SPI)      */
+    CP_PAR_BRAKE_REL   = 0x2D, /* ms: tormoz açılandan sonra "enabled" olmağa qədər (0 = tormoz yoxdur) */
+    CP_PAR_BRAKE_ENG   = 0x2E, /* ms: tormoz bağlanandan sonra motorun söndürülməsinə qədər      */
+    CP_PAR_UPTIME      = 0x2F, /* yalnız oxu, s                                                  */
+    /* --- motor modeli (yazmaq yalnız söndürülmüş halda; gainlər avtomatik yenidən hesablanır) --- */
+    CP_PAR_GEAR       = 0x30, /* ‰: reduksiya × 1000                                            */
+    CP_PAR_MOTOR_CPR  = 0x31, /* DC: motor encoderi count/dövr (4x); step: tam addım/dövr       */
+    CP_PAR_MICROSTEPS = 0x32, /* step: 1..256 (2-nin qüvvəti)                                    */
+    CP_PAR_R          = 0x33, /* mΩ                                                              */
+    CP_PAR_L          = 0x34, /* µH                                                              */
+    CP_PAR_KT         = 0x35, /* µNm/A                                                           */
+    CP_PAR_J_MOTOR    = 0x36, /* g·mm² (1e-9 kg·m²)                                              */
+    CP_PAR_J_LOAD     = 0x37, /* g·mm², çıxış valı üzrə (maks. ~2.1 kg·m²)                       */
+    CP_PAR_I_TRIP     = 0x38, /* mA: ani cərəyan qoruması                                       */
+    CP_PAR_VBUS_MIN   = 0x39, /* mV                                                              */
+    CP_PAR_VBUS_MAX   = 0x3A, /* mV (0 = yoxlama yoxdur)                                         */
+    CP_PAR_BW_CUR     = 0x3B, /* mHz: cərəyan döngüsü                                            */
+    CP_PAR_BW_VEL     = 0x3C, /* mHz: sürət döngüsü                                              */
+    CP_PAR_BW_POS     = 0x3D, /* mHz: mövqe döngüsü                                              */
+    CP_PAR_BW_CORR    = 0x3E, /* mHz: ikili döngü düzəlişi                                       */
+    CP_PAR_BW_OBS     = 0x3F, /* mHz: sürət müşahidəçisi                                         */
+    CP_PAR_DUTY_MAX   = 0x40, /* ‰                                                               */
+    CP_PAR_BL_KEEP    = 0x41, /* mA: öyrənilmiş "saxla" həddi (0 = hələ yoxdur; saxlanır)        */
+
+    /* identifikasiya (CP_CMD_IDENT, yalnız DC). Nəticələr motor valında, son icranın; VOLT və TRAVEL
+     * xaricində yalnız oxu. Yazılmır və saxlanmır: master yoxlayıb adi parametrlərə (R, L, KT ...) yazır. */
+    CP_PAR_ID_STATE     = 0x50, /* CP_ID_* | (CP_IDE_* << 8) | (irəliləyiş % << 16)                   */
+    CP_PAR_ID_VOLT      = 0x51, /* mV: test gərginliyi, 0 = avto: min(Vbus/4, 6 V)                     */
+    CP_PAR_ID_TRAVEL    = 0x52, /* cdeg: çıxışın başlanğıcdan hər tərəfə yolu (default 1500)           */
+    CP_PAR_ID_R         = 0x53, /* mΩ                                                                  */
+    CP_PAR_ID_L         = 0x54, /* µH                                                                  */
+    CP_PAR_ID_KT        = 0x55, /* µNm/A                                                               */
+    CP_PAR_ID_J         = 0x56, /* g·mm²: tam ətalət motor valında, J_motor + J_load/N²                */
+    CP_PAR_ID_TC        = 0x57, /* µNm: Coulomb sürtünməsi                                             */
+    CP_PAR_ID_B         = 0x58, /* nNm·s/rad: özlü sürtünmə                                            */
+    CP_PAR_ID_TG        = 0x59, /* µNm: sabit yük (qravitasiya), işarəli                               */
+    CP_PAR_ID_GEAR      = 0x5A, /* ‰: ölçülmüş reduksiya (0 = çıxış encoderi yoxdur)                   */
+    CP_PAR_ID_BACKLASH  = 0x5B, /* cdeg: itirilmiş hərəkət (boşluq + elastik burulma); -1 = ölçülmədi  */
+    CP_PAR_ID_MOTOR_DIR = 0x5C, /* ±1: MOTOR_DIR-in düzgün dəyəri                                      */
+    CP_PAR_ID_OUT_DIR   = 0x5D, /* ±1: OUT_DIR-in düzgün dəyəri, 0 = ölçülmədi                          */
+    CP_PAR_ID_VD        = 0x5E, /* mV: körpünün ölü vaxtı + fırça düşküsü                              */
+    CP_PAR_ID_IOFF      = 0x5F, /* mA: cərəyan sensorunun qalıq ofseti (0 V-da)                         */
+    CP_PAR_ID_FIT       = 0x60, /* mV: elektrik modelinin rms qalığı                                   */
 };
+
+/* CP_PAR_ID_STATE: vəziyyət (bayt 0) və xəta (bayt 1) — firmware/mc_ident.h ilə eyni */
+enum { CP_ID_IDLE = 0, CP_ID_RUNNING = 1, CP_ID_DONE = 2, CP_ID_FAILED = 3 };
+enum {
+    CP_IDE_OK       = 0,
+    CP_IDE_ABORT    = 1, /* DISABLE / ESTOP / xəta ilə dayandırıldı                               */
+    CP_IDE_CURRENT  = 2, /* cərəyan həddində qaldı, rotor fırlanmır: tormoz bağlı, mexanika ilişib */
+    CP_IDE_NOMOTION = 3, /* motor encoderi hərəkət görmür: encoder kabeli, tormoz                  */
+    CP_IDE_STEADY   = 4, /* sabit sürətə çatmadı: yol həddi kiçikdir / yük çox ağırdır             */
+    CP_IDE_ISENSE   = 5, /* cərəyan gərginliyin əksinə dəyişir: sensorun polaritəsi tərsdir        */
+    CP_IDE_FIT      = 6, /* model uyğun gəlmir: ölçmələr ziddiyyətlidir (səs-küy, sürüşmə)         */
+    CP_IDE_L        = 7, /* L ölçülmədi (cərəyan dalğalanması yoxdur: körpü / motor qoşulmayıb)     */
+    CP_IDE_STATE    = 8, /* başlamaq olmur: oynaq aktivdir və ya xəta var                          */
+    CP_IDE_MOVED    = 9, /* oynaq öz-özünə hərəkət edir (qravitasiya): qravitasiyasız pozada edin   */
+};
+
+/* CP_PAR_RESET_CAUSE bitləri */
+#define CP_RST_POWER    (1u << 0) /* qida açıldı (POR/PDR)                    */
+#define CP_RST_PIN      (1u << 1) /* NRST pini                                */
+#define CP_RST_BROWNOUT (1u << 2) /* BOR: qida gərginliyi düşdü               */
+#define CP_RST_SOFTWARE (1u << 3) /* REBOOT komandası                         */
+#define CP_RST_WATCHDOG (1u << 4) /* IWDG: ISR və ya əsas döngü dondu         */
+#define CP_RST_CRASH    (1u << 5) /* HardFault/NMI: CRASH_PC-yə baxın         */
+#define CP_RST_LOWPOWER (1u << 6)
+#define CP_RST_WWDG     (1u << 7)
+
+/* CP_PAR_SYS_FLAGS bitləri */
+#define CP_SYS_PARAMS_LOADED (1u << 0) /* flash-dan etibarlı qeyd yükləndi                  */
+#define CP_SYS_PARAMS_REJECT (1u << 1) /* qeyddəki bəzi parametrlər qəbul edilmədi          */
+#define CP_SYS_STORE_ERR     (1u << 2) /* flash yazma/silmə xətası                          */
+#define CP_SYS_HSE_FAIL      (1u << 3) /* kvars işə düşmədi: HSI ilə işləyir, ENABLE bloklanır */
+#define CP_SYS_CAN_SELFTEST  (1u << 4) /* CAN loopback özünü yoxlama keçmədi               */
+#define CP_SYS_ISENSE_FAIL   (1u << 5) /* cərəyan sensorunun sıfırı diapazondan kənardır  */
+#define CP_SYS_DRV_COMM      (1u << 6) /* sürücü çipi ilə əlaqə yoxdur (TMC2209 UART)       */
+#define CP_SYS_NOT_READY     (1u << 7) /* aparat hələ hazır deyil (kalibrləmə gedir)        */
+#define CP_SYS_SAVE_BUSY     (1u << 8) /* SAVE / RESET_PARAMS icra olunur                   */
+#define CP_SYS_TEMP_SENSOR   (1u << 9) /* NTC qırıq/qısa qapanıb (OVERTEMP kimi işlənir)   */
 
 /* ---- Mesajlar ---- */
 typedef struct {

@@ -1,0 +1,6 @@
+firmware/stm32/drv/flash_f4.c:40:14:flash_erase_sector	4	static
+firmware/stm32/drv/flash_f4.c:100:13:st_erase	0	static
+firmware/stm32/drv/flash_f4.c:56:14:flash_program	36	static
+firmware/stm32/drv/flash_f4.c:106:13:st_program	8	static
+firmware/stm32/drv/flash_f4.c:78:14:flash_ensure_bor3	0	static
+firmware/stm32/drv/flash_f4.c:113:6:flash_store_init	8	static

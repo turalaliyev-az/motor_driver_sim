@@ -6,12 +6,14 @@
  * sim/stepper_plant.c). Xaricdən baxanda bu proses CAN bus-a qoşulmuş 6 sürücü
  * lövhəsi kimi görünür: master (ROS 2 / ESP32) onu real robotdan ayırd etmir.
  *
- *   node_emu [-i udp|vcan0|can0] [-d DROP] [-g] [-q] [-B]
+ *   node_emu [-i udp|vcan0|can0] [-d DROP] [-g] [-q] [-B] [-s DIR]
  *     -i  CAN interfeysi (default: udp)
  *     -d  hər node-da qəbul edilən çərçivənin atılma ehtimalı (stress testi, default 0)
  *     -g  7-ci node: tutucu (step motor + T8 vint, açıq döngü)
  *     -q  hər saniyə vəziyyət sətrini çap etmə
  *     -B  reduktor boşluğunun kompensasiyasını söndür (firmware/backlash.c; müqayisə üçün)
+ *     -s  hər node-un "flash"-ını DIR/nodeN.flash faylında saxla: SAVE edilmiş parametrlər (NODE_ID daxil)
+ *         prosesin yenidən başlamasından sonra da qalır — real lövhə kimi (node_tool ilə quraşdırma testi)
  *
  * J1..J4: DC + ikili döngü, J5: step açıq döngü, J6: step + çıxış encoderi
  * (sim/bus_sim.c ilə eyni).  Hamısı 0°-dən başlayır. Qravitasiya burada yoxdur: qolun real dinamikası üçün
@@ -44,6 +46,7 @@ static nhw_t    J[NHW_ARM_N];
 static canif_t *CI;
 static double   P_DROP;
 static int      NO_BL; /* -B */
+static const char *STORE_DIR; /* -s */
 static unsigned long n_tx, n_tx_err, n_rx, n_drop;
 static volatile sig_atomic_t g_stop;
 
@@ -80,10 +83,58 @@ static void dispatch(const cp_frame_t *f)
     }
 }
 
+static void flash_path(int j, char *buf, size_t len)
+{
+    snprintf(buf, len, "%s/node%d.flash", STORE_DIR, j + 1);
+}
+
+/* fayl varsa flash-ı ondan yüklə və "lövhəni" yenidən aç */
+static void flash_load(nhw_t *n, int j)
+{
+    char path[512];
+    flash_path(j, path, sizeof path);
+    FILE *fp = fopen(path, "rb");
+    if (fp == NULL) {
+        return;
+    }
+    const size_t got = fread(n->flash, 1, sizeof n->flash, fp);
+    fclose(fp);
+    if (got != sizeof n->flash) {
+        fprintf(stderr, "node_emu: %s ölçüsü uyğun deyil, nəzərə alınmadı\n", path);
+        memset(n->flash, 0xFF, sizeof n->flash);
+        return;
+    }
+    nhw_reboot(n, CP_RST_POWER);
+}
+
+static void flash_store(nhw_t *n, int j)
+{
+    char path[512], tmp[520];
+    flash_path(j, path, sizeof path);
+    snprintf(tmp, sizeof tmp, "%s.tmp", path);
+    FILE *fp = fopen(tmp, "wb");
+    if (fp == NULL) {
+        fprintf(stderr, "node_emu: %s: %s\n", tmp, strerror(errno));
+        return;
+    }
+    const size_t put = fwrite(n->flash, 1, sizeof n->flash, fp);
+    if (fclose(fp) != 0 || put != sizeof n->flash || rename(tmp, path) != 0) {
+        fprintf(stderr, "node_emu: %s yazılmadı\n", path);
+        return;
+    }
+    n->flash_dirty = false;
+}
+
 static void setup(void)
 {
     for (int j = 0; j < NJ; j++) {
         nhw_init(&J[j], j, &NHW_ARM[j], !NO_BL, node_send, NULL);
+        if (STORE_DIR != NULL) {
+            flash_load(&J[j], j);
+            if (nhw_node_id(&J[j]) != (uint8_t)(j + 1)) {
+                printf("node_emu: J%d flash-dakı NODE_ID ilə: %u\n", j + 1, nhw_node_id(&J[j]));
+            }
+        }
     }
 }
 
@@ -144,15 +195,16 @@ int main(int argc, char **argv)
     const char *ifname = "udp";
     int         quiet  = 0;
     int         opt;
-    while ((opt = getopt(argc, argv, "i:d:gqBh")) != -1) {
+    while ((opt = getopt(argc, argv, "i:d:gqBs:h")) != -1) {
         switch (opt) {
         case 'i': ifname = optarg; break;
         case 'd': P_DROP = atof(optarg); break;
         case 'g': NJ = NHW_ARM_N; break;
         case 'q': quiet = 1; break;
         case 'B': NO_BL = 1; break;
+        case 's': STORE_DIR = optarg; break;
         default:
-            fprintf(stderr, "istifadə: %s [-i udp|vcan0|can0] [-d DROP] [-g] [-q] [-B]\n", argv[0]);
+            fprintf(stderr, "istifadə: %s [-i udp|vcan0|can0] [-d DROP] [-g] [-q] [-B] [-s DIR]\n", argv[0]);
             return opt == 'h' ? 0 : 2;
         }
     }
@@ -194,6 +246,13 @@ int main(int argc, char **argv)
             }
         }
         ms++;
+        if (STORE_DIR != NULL) {
+            for (int j = 0; j < NJ; j++) {
+                if (J[j].flash_dirty) {
+                    flash_store(&J[j], j);
+                }
+            }
+        }
         if (!quiet && ms % 1000u == 0u) {
             print_status((double)ms * 1e-3, overruns);
         }

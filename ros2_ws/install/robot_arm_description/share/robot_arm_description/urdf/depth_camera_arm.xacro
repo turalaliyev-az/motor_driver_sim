@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<!--
+  Qol üzərində dərinlik kamerası (eye-in-hand), RealSense D435 ölçüsündə.
+  Sabit kameradan (depth_camera.xacro) fərqi: alət flansına (link_6) bərkidilir və qolla birlikdə
+  hərəkət edir — robot çətin yerə yaxınlaşıb yaxından baxa bilir (fəal qavrayış).
+  NİYƏ link_6? Kamera link_4-də olsaydı, onun alətə nəzərən pozası J5/J6-dan asılı olardı və
+  planlaşdırıcının sabit T_tool_cam modeli yalnız J5=J6=0-da doğru qalardı. link_6-da kamera
+  alətlə birlikdə sərt hərəkət edir: T_cam(q) = fk(q)·T_tool_cam — istənilən q-da dəqiq.
+  camera_arm_link: X irəli, Z yuxarı (ROS qaydası). Optik çərçivə: Z irəli, X sağa, Y aşağı (REP 103).
+  (cx, cy, cz) — link_6 çərçivəsində quraşdırma nöqtəsi, (tx, ty, tz) — baxış nöqtəsi:
+  alət aşağı baxanda kamera tutma sahəsini yandan-öndən görür.
+  Görüntü robot_arm_manipulation/world_sim (şüa izləmə) tərəfindən yaradılır; bu fayl yalnız TF və vizualdır.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="depth_camera_arm" params="cx cy cz tx ty tz">
+    <xacro:property name="dx" value="${tx-cx}"/>
+    <xacro:property name="dy" value="${ty-cy}"/>
+    <xacro:property name="dz" value="${tz-cz}"/>
+    <xacro:property name="cam_yaw" value="${atan2(dy, dx)}"/>
+    <xacro:property name="cam_pitch" value="${atan2(-dz, sqrt(dx*dx + dy*dy))}"/>
+
+    <link name="camera_arm_link">
+      <visual>
+        <origin xyz="-0.0125 0 0"/>
+        <geometry><box size="0.025 0.09 0.025"/></geometry>
+        <material name="cam_black"><color rgba="0.08 0.08 0.09 1"/></material>
+      </visual>
+    </link>
+    <joint name="camera_arm_joint" type="fixed">
+      <parent link="link_6"/>
+      <child link="camera_arm_link"/>
+      <origin xyz="${cx} ${cy} ${cz}" rpy="0 ${cam_pitch} ${cam_yaw}"/>
+    </joint>
+
+    <link name="camera_arm_depth_optical_frame"/>
+    <joint name="camera_arm_optical_joint" type="fixed">
+      <parent link="camera_arm_link"/>
+      <child link="camera_arm_depth_optical_frame"/>
+      <origin xyz="0 0 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+    </joint>
+
+    <!-- mötərizə: flansdan kameraya qədər -->
+    <link name="camera_arm_bracket">
+      <visual>
+        <origin xyz="0 0 ${cz/2}"/>
+        <geometry><cylinder radius="0.008" length="${cz}"/></geometry>
+        <material name="cam_black"/>
+      </visual>
+    </link>
+    <joint name="camera_arm_bracket_joint" type="fixed">
+      <parent link="link_6"/>
+      <child link="camera_arm_bracket"/>
+      <origin xyz="${cx} 0 0"/>
+    </joint>
+  </xacro:macro>
+</robot>

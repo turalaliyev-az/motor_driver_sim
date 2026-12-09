@@ -1,0 +1,11 @@
+graph: { title: "firmware/axis_param.c"
+node: { title: "ap_find" label: "ap_find\nfirmware/axis_param.c:10:19\n4 bytes (static)" }
+node: { title: "ap_round" label: "ap_round\nfirmware/axis_param.c:20:9\n0 bytes (static)" }
+node: { title: "lroundf" label: "lroundf\n/usr/include/newlib/math.h:408:17" shape : ellipse }
+edge: { sourcename: "ap_round" targetname: "lroundf" label: "firmware/axis_param.c:29:12" }
+node: { title: "ap_get" label: "ap_get\nfirmware/axis_param.c:37:9\n0 bytes (static)" }
+edge: { sourcename: "ap_get" targetname: "lroundf" label: "firmware/axis_param.c:29:12" }
+node: { title: "ap_put" label: "ap_put\nfirmware/axis_param.c:44:6\n16 bytes (static)" }
+node: { title: "cp_cdeg_to_rad" label: "cp_cdeg_to_rad\nfirmware/can/canproto.h:303:9" shape : ellipse }
+edge: { sourcename: "ap_put" targetname: "cp_cdeg_to_rad" label: "firmware/axis_param.c:49:54" }
+}

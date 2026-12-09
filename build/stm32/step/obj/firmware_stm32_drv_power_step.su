@@ -1,0 +1,11 @@
+firmware/stm32/drv/power_step.c:11:6:power_step_init	24	static
+firmware/stm32/drv/power_step.c:65:6:step_busy	0	static
+firmware/stm32/drv/power_step.c:70:6:step_launch	0	static
+firmware/stm32/drv/power_step.c:79:6:step_dir	0	static
+firmware/stm32/drv/power_step.c:88:6:step_driver_enable	0	static
+firmware/stm32/drv/power_step.c:97:6:step_diag	0	static
+firmware/stm32/drv/power_step.c:102:6:adc_step_start	0	static
+firmware/stm32/drv/power_step.c:107:10:adc_step_vbus	0	static
+firmware/stm32/drv/power_step.c:108:10:adc_step_ntc	0	static
+firmware/stm32/drv/power_step.c:152:6:tmc_uart_write	24	static
+firmware/stm32/drv/power_step.c:169:6:tmc_uart_read	40	static

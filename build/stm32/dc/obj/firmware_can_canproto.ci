@@ -1,0 +1,22 @@
+graph: { title: "firmware/can/canproto.c"
+node: { title: "cp_enc_estop" label: "cp_enc_estop\nfirmware/can/canproto.c:48:6\n0 bytes (static)" }
+node: { title: "cp_enc_stream" label: "cp_enc_stream\nfirmware/can/canproto.c:54:6\n0 bytes (static)" }
+node: { title: "cp_enc_status" label: "cp_enc_status\nfirmware/can/canproto.c:64:6\n0 bytes (static)" }
+node: { title: "cp_enc_cmd" label: "cp_enc_cmd\nfirmware/can/canproto.c:74:6\n0 bytes (static)" }
+node: { title: "cp_enc_ack" label: "cp_enc_ack\nfirmware/can/canproto.c:92:6\n0 bytes (static)" }
+node: { title: "cp_enc_preq" label: "cp_enc_preq\nfirmware/can/canproto.c:99:6\n4 bytes (static)" }
+node: { title: "cp_enc_presp" label: "cp_enc_presp\nfirmware/can/canproto.c:109:6\n0 bytes (static)" }
+node: { title: "cp_enc_info" label: "cp_enc_info\nfirmware/can/canproto.c:117:6\n0 bytes (static)" }
+node: { title: "cp_dec_estop" label: "cp_dec_estop\nfirmware/can/canproto.c:129:6\n0 bytes (static)" }
+node: { title: "cp_dec_stream" label: "cp_dec_stream\nfirmware/can/canproto.c:138:6\n4 bytes (static)" }
+node: { title: "cp_dec_status" label: "cp_dec_status\nfirmware/can/canproto.c:151:6\n0 bytes (static)" }
+node: { title: "cp_dec_cmd" label: "cp_dec_cmd\nfirmware/can/canproto.c:164:6\n0 bytes (static)" }
+node: { title: "cp_dec_ack" label: "cp_dec_ack\nfirmware/can/canproto.c:189:6\n0 bytes (static)" }
+node: { title: "cp_dec_preq" label: "cp_dec_preq\nfirmware/can/canproto.c:199:6\n0 bytes (static)" }
+node: { title: "cp_dec_presp" label: "cp_dec_presp\nfirmware/can/canproto.c:220:6\n0 bytes (static)" }
+node: { title: "cp_dec_info" label: "cp_dec_info\nfirmware/can/canproto.c:231:6\n0 bytes (static)" }
+node: { title: "cp_rad_to_cdeg" label: "cp_rad_to_cdeg\nfirmware/can/canproto.c:246:9\n0 bytes (static)" }
+node: { title: "lroundf" label: "lroundf\n/usr/include/newlib/math.h:408:17" shape : ellipse }
+edge: { sourcename: "cp_rad_to_cdeg" targetname: "lroundf" label: "firmware/can/canproto.c:248:12" }
+node: { title: "cp_cdeg_to_rad" label: "cp_cdeg_to_rad\nfirmware/can/canproto.c:251:7\n0 bytes (static)" }
+}

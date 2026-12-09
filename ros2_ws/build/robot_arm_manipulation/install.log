@@ -1,4 +1,5 @@
 /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/lib/python3.12/site-packages/robot_arm_manipulation/lie.py
+/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/lib/python3.12/site-packages/robot_arm_manipulation/collision.py
 /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/lib/python3.12/site-packages/robot_arm_manipulation/kinematics.py
 /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/lib/python3.12/site-packages/robot_arm_manipulation/scene.py
 /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/lib/python3.12/site-packages/robot_arm_manipulation/motion.py
@@ -8,6 +9,7 @@
 /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/lib/python3.12/site-packages/robot_arm_manipulation/perception.py
 /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/lib/python3.12/site-packages/robot_arm_manipulation/pick_place.py
 /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/lib/python3.12/site-packages/robot_arm_manipulation/__pycache__/lie.cpython-312.pyc
+/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/lib/python3.12/site-packages/robot_arm_manipulation/__pycache__/collision.cpython-312.pyc
 /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/lib/python3.12/site-packages/robot_arm_manipulation/__pycache__/kinematics.cpython-312.pyc
 /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/lib/python3.12/site-packages/robot_arm_manipulation/__pycache__/scene.cpython-312.pyc
 /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/lib/python3.12/site-packages/robot_arm_manipulation/__pycache__/motion.cpython-312.pyc
@@ -19,6 +21,7 @@
 /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/share/ament_index/resource_index/packages/robot_arm_manipulation
 /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/share/robot_arm_manipulation/package.xml
 /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/share/robot_arm_manipulation/config/scene.yaml
+/home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/share/robot_arm_manipulation/config/scene_hard.yaml
 /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/share/robot_arm_manipulation/launch/pick_place.launch.py
 /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/share/robot_arm_manipulation/rviz/pick_place.rviz
 /home/tural/motor_driver_sim/ros2_ws/install/robot_arm_manipulation/lib/python3.12/site-packages/robot_arm_manipulation-0.1.0-py3.12.egg-info/entry_points.txt

@@ -1,0 +1,16 @@
+# Çətin səhnə: maneəli küncdəki qutu + bazaya yaxın silindr + adi qutu.
+#   * qutu_cetin U-şəkilli divarların (0.14–0.28 m hündür) arasındadır: qoyma yerinə keçid
+#     divarların ÜSTÜNDƏN (yüksək dolanma) getməlidir, birbaşa vint keçidi maneəyə düşür.
+#   * arxa divar (0.28 m) qutu_cetin-i sabit kameradan demək olar ki, GİZLƏDİR: kamera yalnız
+#     kiçik bir parçasını görür (ölçüləri səhv olur). Qol kamerası (eye-in-hand) yaxınlaşıb
+#     U-nun açıq tərəfindən baxır və dəqiq ölçü verir (fəal qavrayış).
+#     (Tam gizlətmə həndəsi mümkün deyil: bilək 53 mm radiusla eyni görüş dəhlizini tutur.)
+#   * silindr_yaxin iş zonasının daxili kənarındadır (bazadan ~0.55 m): IK toxumlarını sıxışdırır.
+# Maneələr (divarlar) uzunluğu > 0.08 olduğu üçün seçim filtrindən keçmir — yalnız maneədir.
+objects:
+  - {name: divar_arxa,    shape: box,      size: [0.04, 0.24, 0.28], x: 0.87, y: -0.33, yaw_deg: 0,  color: [0.45, 0.42, 0.38]}
+  - {name: divar_sağ,     shape: box,      size: [0.20, 0.04, 0.14], x: 0.75, y: -0.23, yaw_deg: 0,  color: [0.45, 0.42, 0.38]}
+  - {name: divar_sol,     shape: box,      size: [0.20, 0.04, 0.14], x: 0.75, y: -0.43, yaw_deg: 0,  color: [0.45, 0.42, 0.38]}
+  - {name: qutu_cetin,    shape: box,      size: [0.060, 0.040, 0.030], x: 0.75, y: -0.33, yaw_deg: 0,  color: [0.90, 0.30, 0.15]}
+  - {name: silindr_yaxin, shape: cylinder, size: [0.050, 0.050, 0.060], x: 0.55, y: -0.05, yaw_deg: 0, color: [0.20, 0.70, 0.30]}
+  - {name: qutu_adi,      shape: box,      size: [0.060, 0.035, 0.050], x: 0.60, y: 0.20,  yaw_deg: 25, color: [0.16, 0.42, 0.90]}

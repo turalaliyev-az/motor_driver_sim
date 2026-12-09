@@ -113,16 +113,25 @@ class UrdfModel:
 
     def visuals(self, skip_prefix=("camera",)):
         """[(link, local_T, ('box', size) | ('cylinder', r, l) | ('sphere', r))]"""
+        return self._primitives("visual", skip_prefix)
+
+    def collisions(self, skip_prefix=("camera",)):
+        """Toqquşma həndəsələri: visuals ilə eyni format, <collision> elementlərindən."""
+        return self._primitives("collision", skip_prefix)
+
+    def _primitives(self, tag, skip_prefix):
         out = []
         for name, el in self.links.items():
             if name.startswith(skip_prefix):
                 continue
-            for v in el.findall("visual"):
+            for v in el.findall(tag):
                 o = v.find("origin")
                 xyz = [float(x) for x in (o.get("xyz", "0 0 0") if o is not None else "0 0 0").split()]
                 rpy = [float(x) for x in (o.get("rpy", "0 0 0") if o is not None else "0 0 0").split()]
                 T = make_T(rpy_to_rot(*rpy), np.array(xyz))
                 g = v.find("geometry")
+                if g is None:
+                    continue
                 if g.find("box") is not None:
                     shape = ("box", np.array([float(x) for x in g.find("box").get("size").split()]))
                 elif g.find("cylinder") is not None:

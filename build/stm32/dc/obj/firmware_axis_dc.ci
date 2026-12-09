@@ -1,0 +1,71 @@
+graph: { title: "firmware/axis_dc.c"
+node: { title: "firmware/axis_dc.c:dc_is_enabled" label: "dc_is_enabled\nfirmware/axis_dc.c:23:13\n0 bytes (static)" }
+node: { title: "firmware/axis_dc.c:dc_is_moving" label: "dc_is_moving\nfirmware/axis_dc.c:24:13\n0 bytes (static)" }
+node: { title: "firmware/axis_dc.c:dc_current" label: "dc_current\nfirmware/axis_dc.c:31:16\n0 bytes (static)" }
+node: { title: "firmware/axis_dc.c:dc_fault" label: "dc_fault\nfirmware/axis_dc.c:32:16\n0 bytes (static)" }
+node: { title: "firmware/axis_dc.c:dc_ident_start" label: "dc_ident_start\nfirmware/axis_dc.c:33:16\n0 bytes (static)" }
+node: { title: "mc_ident_start" label: "mc_ident_start\nfirmware/motor_ctrl.h:189:6" shape : ellipse }
+edge: { sourcename: "firmware/axis_dc.c:dc_ident_start" targetname: "mc_ident_start" label: "firmware/axis_dc.c:36:12" }
+node: { title: "firmware/axis_dc.c:dc_get_param" label: "dc_get_param\nfirmware/axis_dc.c:116:13\n16 bytes (static)" }
+node: { title: "ap_find" label: "ap_find\nfirmware/axis_param.h:27:19" shape : ellipse }
+edge: { sourcename: "firmware/axis_dc.c:dc_get_param" targetname: "ap_find" label: "firmware/axis_dc.c:120:30" }
+node: { title: "ap_get" label: "ap_get\nfirmware/axis_param.h:28:19" shape : ellipse }
+edge: { sourcename: "firmware/axis_dc.c:dc_get_param" targetname: "ap_get" label: "firmware/axis_dc.c:122:14" }
+node: { title: "cp_rad_to_cdeg" label: "cp_rad_to_cdeg\nfirmware/can/canproto.h:302:9" shape : ellipse }
+edge: { sourcename: "firmware/axis_dc.c:dc_get_param" targetname: "cp_rad_to_cdeg" label: "firmware/axis_dc.c:126:33" }
+node: { title: "ap_round" label: "ap_round\nfirmware/axis_param.h:32:19" shape : ellipse }
+edge: { sourcename: "firmware/axis_dc.c:dc_get_param" targetname: "ap_round" label: "firmware/axis_dc.c:127:33" }
+edge: { sourcename: "firmware/axis_dc.c:dc_get_param" targetname: "ap_round" label: "firmware/axis_dc.c:132:14" }
+edge: { sourcename: "firmware/axis_dc.c:dc_get_param" targetname: "ap_round" label: "firmware/axis_dc.c:138:14" }
+edge: { sourcename: "firmware/axis_dc.c:dc_get_param" targetname: "ap_round" label: "firmware/axis_dc.c:59:36" }
+edge: { sourcename: "firmware/axis_dc.c:dc_get_param" targetname: "cp_rad_to_cdeg" label: "firmware/axis_dc.c:60:36" }
+edge: { sourcename: "firmware/axis_dc.c:dc_get_param" targetname: "ap_round" label: "firmware/axis_dc.c:61:36" }
+edge: { sourcename: "firmware/axis_dc.c:dc_get_param" targetname: "ap_round" label: "firmware/axis_dc.c:62:36" }
+edge: { sourcename: "firmware/axis_dc.c:dc_get_param" targetname: "ap_round" label: "firmware/axis_dc.c:63:36" }
+edge: { sourcename: "firmware/axis_dc.c:dc_get_param" targetname: "ap_round" label: "firmware/axis_dc.c:64:36" }
+edge: { sourcename: "firmware/axis_dc.c:dc_get_param" targetname: "ap_round" label: "firmware/axis_dc.c:65:36" }
+edge: { sourcename: "firmware/axis_dc.c:dc_get_param" targetname: "ap_round" label: "firmware/axis_dc.c:66:36" }
+edge: { sourcename: "firmware/axis_dc.c:dc_get_param" targetname: "ap_round" label: "firmware/axis_dc.c:67:36" }
+edge: { sourcename: "firmware/axis_dc.c:dc_get_param" targetname: "ap_round" label: "firmware/axis_dc.c:68:36" }
+edge: { sourcename: "firmware/axis_dc.c:dc_get_param" targetname: "cp_rad_to_cdeg" label: "firmware/axis_dc.c:69:64" }
+edge: { sourcename: "firmware/axis_dc.c:dc_get_param" targetname: "ap_round" label: "firmware/axis_dc.c:72:36" }
+edge: { sourcename: "firmware/axis_dc.c:dc_get_param" targetname: "ap_round" label: "firmware/axis_dc.c:73:36" }
+edge: { sourcename: "firmware/axis_dc.c:dc_get_param" targetname: "ap_round" label: "firmware/axis_dc.c:74:36" }
+node: { title: "firmware/axis_dc.c:dc_set_param" label: "dc_set_param\nfirmware/axis_dc.c:150:13\n160 bytes (static)" }
+edge: { sourcename: "firmware/axis_dc.c:dc_set_param" targetname: "ap_find" label: "firmware/axis_dc.c:154:34" }
+node: { title: "memcpy" label: "__builtin_memcpy\n<built-in>" shape : ellipse }
+edge: { sourcename: "firmware/axis_dc.c:dc_set_param" targetname: "memcpy" }
+node: { title: "ap_put" label: "ap_put\nfirmware/axis_param.h:30:19" shape : ellipse }
+edge: { sourcename: "firmware/axis_dc.c:dc_set_param" targetname: "ap_put" label: "firmware/axis_dc.c:161:14" }
+edge: { sourcename: "firmware/axis_dc.c:dc_set_param" targetname: "memcpy" }
+node: { title: "mc_reconfigure" label: "mc_reconfigure\nfirmware/motor_ctrl.h:176:6" shape : ellipse }
+edge: { sourcename: "firmware/axis_dc.c:dc_set_param" targetname: "mc_reconfigure" label: "firmware/axis_dc.c:166:19" }
+node: { title: "cp_cdeg_to_rad" label: "cp_cdeg_to_rad\nfirmware/can/canproto.h:303:9" shape : ellipse }
+edge: { sourcename: "firmware/axis_dc.c:dc_set_param" targetname: "cp_cdeg_to_rad" label: "firmware/axis_dc.c:182:29" }
+node: { title: "mc_backlash_setup" label: "mc_backlash_setup\nfirmware/motor_ctrl.h:172:6" shape : ellipse }
+edge: { sourcename: "firmware/axis_dc.c:dc_set_param" targetname: "mc_backlash_setup" label: "firmware/axis_dc.c:186:9" }
+edge: { sourcename: "firmware/axis_dc.c:dc_set_param" targetname: "mc_reconfigure" label: "firmware/axis_dc.c:237:15" }
+edge: { sourcename: "firmware/axis_dc.c:dc_set_param" targetname: "cp_cdeg_to_rad" label: "firmware/axis_dc.c:249:28" }
+node: { title: "firmware/axis_dc.c:dc_position" label: "dc_position\nfirmware/axis_dc.c:30:16\n0 bytes (static)" }
+node: { title: "mc_get_position" label: "mc_get_position\nfirmware/motor_ctrl.h:215:7" shape : ellipse }
+edge: { sourcename: "firmware/axis_dc.c:dc_position" targetname: "mc_get_position" label: "firmware/axis_dc.c:30:46" }
+node: { title: "firmware/axis_dc.c:dc_clear_fault" label: "dc_clear_fault\nfirmware/axis_dc.c:22:13\n0 bytes (static)" }
+node: { title: "mc_clear_faults" label: "mc_clear_faults\nfirmware/motor_ctrl.h:181:6" shape : ellipse }
+edge: { sourcename: "firmware/axis_dc.c:dc_clear_fault" targetname: "mc_clear_faults" label: "firmware/axis_dc.c:22:39" }
+node: { title: "firmware/axis_dc.c:dc_quick_stop" label: "dc_quick_stop\nfirmware/axis_dc.c:21:13\n0 bytes (static)" }
+node: { title: "mc_quick_stop" label: "mc_quick_stop\nfirmware/motor_ctrl.h:201:6" shape : ellipse }
+edge: { sourcename: "firmware/axis_dc.c:dc_quick_stop" targetname: "mc_quick_stop" label: "firmware/axis_dc.c:21:38" }
+node: { title: "firmware/axis_dc.c:dc_move_to" label: "dc_move_to\nfirmware/axis_dc.c:16:13\n8 bytes (static)" }
+node: { title: "mc_set_position" label: "mc_set_position\nfirmware/motor_ctrl.h:192:6" shape : ellipse }
+edge: { sourcename: "firmware/axis_dc.c:dc_move_to" targetname: "mc_set_position" label: "firmware/axis_dc.c:18:5" }
+node: { title: "firmware/axis_dc.c:dc_stream" label: "dc_stream\nfirmware/axis_dc.c:15:13\n0 bytes (static)" }
+node: { title: "mc_set_stream" label: "mc_set_stream\nfirmware/motor_ctrl.h:199:6" shape : ellipse }
+edge: { sourcename: "firmware/axis_dc.c:dc_stream" targetname: "mc_set_stream" label: "firmware/axis_dc.c:15:56" }
+node: { title: "firmware/axis_dc.c:dc_disable" label: "dc_disable\nfirmware/axis_dc.c:14:13\n0 bytes (static)" }
+node: { title: "mc_disable" label: "mc_disable\nfirmware/motor_ctrl.h:180:6" shape : ellipse }
+edge: { sourcename: "firmware/axis_dc.c:dc_disable" targetname: "mc_disable" label: "firmware/axis_dc.c:14:35" }
+node: { title: "firmware/axis_dc.c:dc_enable" label: "dc_enable\nfirmware/axis_dc.c:8:13\n8 bytes (static)" }
+node: { title: "mc_enable" label: "mc_enable\nfirmware/motor_ctrl.h:179:6" shape : ellipse }
+edge: { sourcename: "firmware/axis_dc.c:dc_enable" targetname: "mc_enable" label: "firmware/axis_dc.c:11:5" }
+node: { title: "axis_dc_bind" label: "axis_dc_bind\nfirmware/axis_dc.c:256:6\n4 bytes (static)" }
+}

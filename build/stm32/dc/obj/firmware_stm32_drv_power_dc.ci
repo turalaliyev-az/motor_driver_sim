@@ -1,0 +1,11 @@
+graph: { title: "firmware/stm32/drv/power_dc.c"
+node: { title: "power_dc_init" label: "power_dc_init\nfirmware/stm32/drv/power_dc.c:11:6\n24 bytes (static)" }
+node: { title: "adc_jsqr" label: "adc_jsqr\nfirmware/stm32/lib/periph_calc.h:39:10" shape : ellipse }
+edge: { sourcename: "power_dc_init" targetname: "adc_jsqr" label: "firmware/stm32/drv/power_dc.c:66:19" }
+node: { title: "bridge_set" label: "bridge_set\nfirmware/stm32/drv/power_dc.c:77:6\n0 bytes (static)" }
+node: { title: "bridge_off" label: "bridge_off\nfirmware/stm32/drv/power_dc.c:92:6\n0 bytes (static)" }
+node: { title: "TIM1_BRK_TIM9_IRQHandler" label: "TIM1_BRK_TIM9_IRQHandler\nfirmware/stm32/drv/power_dc.c:99:6\n0 bytes (static)" }
+node: { title: "bridge_brk_latched" label: "bridge_brk_latched\nfirmware/stm32/drv/power_dc.c:107:6\n0 bytes (static)" }
+node: { title: "bridge_brk_active" label: "bridge_brk_active\nfirmware/stm32/drv/power_dc.c:108:6\n0 bytes (static)" }
+node: { title: "bridge_brk_clear" label: "bridge_brk_clear\nfirmware/stm32/drv/power_dc.c:110:6\n0 bytes (static)" }
+}

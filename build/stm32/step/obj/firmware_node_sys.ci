@@ -1,0 +1,84 @@
+graph: { title: "firmware/node_sys.c"
+node: { title: "firmware/node_sys.c:o_enable" label: "o_enable\nfirmware/node_sys.c:63:13\n16 bytes (static)" }
+node: { title: "__indirect_call" label: "Indirect Call Placeholder" shape : ellipse }
+edge: { sourcename: "firmware/node_sys.c:o_enable" targetname: "__indirect_call" label: "firmware/node_sys.c:43:12" }
+edge: { sourcename: "firmware/node_sys.c:o_enable" targetname: "__indirect_call" label: "firmware/node_sys.c:78:14" }
+node: { title: "firmware/node_sys.c:o_move_to" label: "o_move_to\nfirmware/node_sys.c:124:13\n0 bytes (static)" }
+edge: { sourcename: "firmware/node_sys.c:o_move_to" targetname: "__indirect_call" label: "firmware/node_sys.c:127:30" }
+node: { title: "firmware/node_sys.c:o_clear_fault" label: "o_clear_fault\nfirmware/node_sys.c:140:13\n8 bytes (static)" }
+edge: { sourcename: "firmware/node_sys.c:o_clear_fault" targetname: "__indirect_call" label: "firmware/node_sys.c:144:9" }
+edge: { sourcename: "firmware/node_sys.c:o_clear_fault" targetname: "__indirect_call" label: "firmware/node_sys.c:148:5" }
+node: { title: "firmware/node_sys.c:o_is_enabled" label: "o_is_enabled\nfirmware/node_sys.c:151:16\n0 bytes (static)" }
+node: { title: "firmware/node_sys.c:o_is_moving" label: "o_is_moving\nfirmware/node_sys.c:152:16\n0 bytes (static)" }
+edge: { sourcename: "firmware/node_sys.c:o_is_moving" targetname: "__indirect_call" label: "firmware/node_sys.c:152:47" }
+node: { title: "firmware/node_sys.c:o_position" label: "o_position\nfirmware/node_sys.c:153:16\n0 bytes (static)" }
+edge: { sourcename: "firmware/node_sys.c:o_position" targetname: "__indirect_call" label: "firmware/node_sys.c:153:46" }
+node: { title: "firmware/node_sys.c:o_current" label: "o_current\nfirmware/node_sys.c:154:16\n0 bytes (static)" }
+edge: { sourcename: "firmware/node_sys.c:o_current" targetname: "__indirect_call" label: "firmware/node_sys.c:154:45" }
+node: { title: "firmware/node_sys.c:o_fault" label: "o_fault\nfirmware/node_sys.c:155:16\n0 bytes (static)" }
+edge: { sourcename: "firmware/node_sys.c:o_fault" targetname: "__indirect_call" label: "firmware/node_sys.c:43:12" }
+node: { title: "firmware/node_sys.c:o_set_param" label: "o_set_param\nfirmware/node_sys.c:208:13\n32 bytes (static)" }
+edge: { sourcename: "firmware/node_sys.c:o_set_param" targetname: "__indirect_call" label: "firmware/node_sys.c:248:16" }
+edge: { sourcename: "firmware/node_sys.c:o_set_param" targetname: "__indirect_call" label: "firmware/node_sys.c:245:43" }
+node: { title: "firmware/node_sys.c:o_get_param" label: "o_get_param\nfirmware/node_sys.c:172:13\n24 bytes (static)" }
+node: { title: "ap_round" label: "ap_round\nfirmware/axis_param.h:32:19" shape : ellipse }
+edge: { sourcename: "firmware/node_sys.c:o_get_param" targetname: "ap_round" label: "firmware/node_sys.c:177:35" }
+edge: { sourcename: "firmware/node_sys.c:o_get_param" targetname: "ap_round" label: "firmware/node_sys.c:179:58" }
+edge: { sourcename: "firmware/node_sys.c:o_get_param" targetname: "ap_round" label: "firmware/node_sys.c:181:35" }
+edge: { sourcename: "firmware/node_sys.c:o_get_param" targetname: "__indirect_call" label: "firmware/node_sys.c:199:16" }
+edge: { sourcename: "firmware/node_sys.c:o_get_param" targetname: "__indirect_call" label: "firmware/node_sys.c:204:16" }
+edge: { sourcename: "firmware/node_sys.c:o_get_param" targetname: "__indirect_call" label: "firmware/node_sys.c:201:43" }
+node: { title: "firmware/node_sys.c:go_off" label: "go_off\nfirmware/node_sys.c:46:13\n8 bytes (static)" }
+edge: { sourcename: "firmware/node_sys.c:go_off" targetname: "__indirect_call" label: "firmware/node_sys.c:38:12" }
+edge: { sourcename: "firmware/node_sys.c:go_off" targetname: "__indirect_call" label: "firmware/node_sys.c:52:9" }
+node: { title: "firmware/node_sys.c:o_disable" label: "o_disable\nfirmware/node_sys.c:94:13\n8 bytes (static)" }
+edge: { sourcename: "firmware/node_sys.c:o_disable" targetname: "firmware/node_sys.c:go_off" label: "firmware/node_sys.c:101:9" }
+edge: { sourcename: "firmware/node_sys.c:o_disable" targetname: "__indirect_call" label: "firmware/node_sys.c:38:12" }
+edge: { sourcename: "firmware/node_sys.c:o_disable" targetname: "__indirect_call" label: "firmware/node_sys.c:108:9" }
+node: { title: "firmware/node_sys.c:o_stream" label: "o_stream\nfirmware/node_sys.c:116:13\n0 bytes (static)" }
+edge: { sourcename: "firmware/node_sys.c:o_stream" targetname: "__indirect_call" label: "firmware/node_sys.c:120:9" }
+node: { title: "firmware/node_sys.c:o_quick_stop" label: "o_quick_stop\nfirmware/node_sys.c:130:13\n8 bytes (static)" }
+edge: { sourcename: "firmware/node_sys.c:o_quick_stop" targetname: "firmware/node_sys.c:go_off" label: "firmware/node_sys.c:134:9" }
+edge: { sourcename: "firmware/node_sys.c:o_quick_stop" targetname: "__indirect_call" label: "firmware/node_sys.c:38:12" }
+edge: { sourcename: "firmware/node_sys.c:o_quick_stop" targetname: "__indirect_call" label: "firmware/node_sys.c:136:9" }
+node: { title: "firmware/node_sys.c:nsys_snapshot.part.0" label: "nsys_snapshot.part.0\nfirmware/node_sys.c:254:10\n32 bytes (static)" }
+edge: { sourcename: "firmware/node_sys.c:nsys_snapshot.part.0" targetname: "firmware/node_sys.c:o_get_param" label: "firmware/node_sys.c:262:13" }
+node: { title: "firmware/node_sys.c:on_cmd" label: "on_cmd\nfirmware/node_sys.c:274:16\n16 bytes (static)" }
+edge: { sourcename: "firmware/node_sys.c:on_cmd" targetname: "__indirect_call" label: "firmware/node_sys.c:38:12" }
+edge: { sourcename: "firmware/node_sys.c:on_cmd" targetname: "firmware/node_sys.c:nsys_snapshot.part.0" }
+node: { title: "ps_crc32" label: "ps_crc32\nfirmware/param_store.h:62:10" shape : ellipse }
+edge: { sourcename: "firmware/node_sys.c:on_cmd" targetname: "ps_crc32" label: "firmware/node_sys.c:296:13" }
+edge: { sourcename: "firmware/node_sys.c:on_cmd" targetname: "__indirect_call" label: "firmware/node_sys.c:43:12" }
+edge: { sourcename: "firmware/node_sys.c:on_cmd" targetname: "__indirect_call" label: "firmware/node_sys.c:38:12" }
+edge: { sourcename: "firmware/node_sys.c:on_cmd" targetname: "__indirect_call" label: "firmware/node_sys.c:319:14" }
+edge: { sourcename: "firmware/node_sys.c:on_cmd" targetname: "__indirect_call" label: "firmware/node_sys.c:38:12" }
+node: { title: "nsys_snapshot" label: "nsys_snapshot\nfirmware/node_sys.c:254:10\n0 bytes (static)" }
+edge: { sourcename: "nsys_snapshot" targetname: "firmware/node_sys.c:nsys_snapshot.part.0" }
+node: { title: "nsys_init" label: "nsys_init\nfirmware/node_sys.c:339:6\n32 bytes (static)" }
+node: { title: "memset" label: "__builtin_memset\n<built-in>" shape : ellipse }
+edge: { sourcename: "nsys_init" targetname: "memset" }
+node: { title: "nsys_axis" label: "nsys_axis\nfirmware/node_sys.c:369:18\n0 bytes (static)" }
+node: { title: "nsys_attach" label: "nsys_attach\nfirmware/node_sys.c:374:6\n0 bytes (static)" }
+node: { title: "cn_set_ext_cmd" label: "cn_set_ext_cmd\nfirmware/can/can_node.h:98:9" shape : ellipse }
+edge: { sourcename: "nsys_attach" targetname: "cn_set_ext_cmd" label: "firmware/node_sys.c:377:5" }
+node: { title: "nsys_load" label: "nsys_load\nfirmware/node_sys.c:380:6\n32 bytes (static)" }
+edge: { sourcename: "nsys_load" targetname: "firmware/node_sys.c:o_set_param" label: "firmware/node_sys.c:397:32" }
+edge: { sourcename: "nsys_load" targetname: "ps_crc32" label: "firmware/node_sys.c:410:21" }
+node: { title: "nsys_node_id" label: "nsys_node_id\nfirmware/node_sys.c:414:9\n0 bytes (static)" }
+node: { title: "nsys_set_boot_info" label: "nsys_set_boot_info\nfirmware/node_sys.c:419:6\n0 bytes (static)" }
+node: { title: "nsys_set_flag" label: "nsys_set_flag\nfirmware/node_sys.c:425:6\n0 bytes (static)" }
+node: { title: "nsys_tick_1ms" label: "nsys_tick_1ms\nfirmware/node_sys.c:434:6\n8 bytes (static)" }
+edge: { sourcename: "nsys_tick_1ms" targetname: "__indirect_call" label: "firmware/node_sys.c:469:9" }
+edge: { sourcename: "nsys_tick_1ms" targetname: "__indirect_call" label: "firmware/node_sys.c:43:12" }
+edge: { sourcename: "nsys_tick_1ms" targetname: "firmware/node_sys.c:go_off" label: "firmware/node_sys.c:478:13" }
+edge: { sourcename: "nsys_tick_1ms" targetname: "__indirect_call" label: "firmware/node_sys.c:480:17" }
+edge: { sourcename: "nsys_tick_1ms" targetname: "__indirect_call" label: "firmware/node_sys.c:38:12" }
+edge: { sourcename: "nsys_tick_1ms" targetname: "__indirect_call" label: "firmware/node_sys.c:43:12" }
+node: { title: "cn_ack" label: "cn_ack\nfirmware/can/can_node.h:99:9" shape : ellipse }
+edge: { sourcename: "nsys_tick_1ms" targetname: "cn_ack" label: "firmware/node_sys.c:507:13" }
+node: { title: "nsys_brake_release" label: "nsys_brake_release\nfirmware/node_sys.c:513:6\n0 bytes (static)" }
+node: { title: "nsys_save_take" label: "nsys_save_take\nfirmware/node_sys.c:518:6\n8 bytes (static)" }
+node: { title: "nsys_save_done" label: "nsys_save_done\nfirmware/node_sys.c:529:6\n8 bytes (static)" }
+edge: { sourcename: "nsys_save_done" targetname: "ps_crc32" label: "firmware/node_sys.c:538:25" }
+node: { title: "nsys_reboot_due" label: "nsys_reboot_due\nfirmware/node_sys.c:545:6\n0 bytes (static)" }
+}

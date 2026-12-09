@@ -1,0 +1,54 @@
+graph: { title: "firmware/axis_stepper.c"
+node: { title: "firmware/axis_stepper.c:st_is_enabled" label: "st_is_enabled\nfirmware/axis_stepper.c:23:16\n0 bytes (static)" }
+node: { title: "firmware/axis_stepper.c:st_current" label: "st_current\nfirmware/axis_stepper.c:26:16\n0 bytes (static)" }
+node: { title: "firmware/axis_stepper.c:st_fault" label: "st_fault\nfirmware/axis_stepper.c:27:16\n0 bytes (static)" }
+node: { title: "firmware/axis_stepper.c:st_get_param" label: "st_get_param\nfirmware/axis_stepper.c:46:13\n16 bytes (static)" }
+node: { title: "ap_find" label: "ap_find\nfirmware/axis_param.h:27:19" shape : ellipse }
+edge: { sourcename: "firmware/axis_stepper.c:st_get_param" targetname: "ap_find" label: "firmware/axis_stepper.c:50:30" }
+node: { title: "ap_get" label: "ap_get\nfirmware/axis_param.h:28:19" shape : ellipse }
+edge: { sourcename: "firmware/axis_stepper.c:st_get_param" targetname: "ap_get" label: "firmware/axis_stepper.c:52:14" }
+node: { title: "cp_rad_to_cdeg" label: "cp_rad_to_cdeg\nfirmware/can/canproto.h:302:9" shape : ellipse }
+edge: { sourcename: "firmware/axis_stepper.c:st_get_param" targetname: "cp_rad_to_cdeg" label: "firmware/axis_stepper.c:56:34" }
+node: { title: "ap_round" label: "ap_round\nfirmware/axis_param.h:32:19" shape : ellipse }
+edge: { sourcename: "firmware/axis_stepper.c:st_get_param" targetname: "ap_round" label: "firmware/axis_stepper.c:57:34" }
+node: { title: "firmware/axis_stepper.c:st_set_param" label: "st_set_param\nfirmware/axis_stepper.c:69:13\n112 bytes (static)" }
+edge: { sourcename: "firmware/axis_stepper.c:st_set_param" targetname: "ap_find" label: "firmware/axis_stepper.c:72:27" }
+node: { title: "memcpy" label: "__builtin_memcpy\n<built-in>" shape : ellipse }
+edge: { sourcename: "firmware/axis_stepper.c:st_set_param" targetname: "memcpy" }
+node: { title: "ap_put" label: "ap_put\nfirmware/axis_param.h:30:19" shape : ellipse }
+edge: { sourcename: "firmware/axis_stepper.c:st_set_param" targetname: "ap_put" label: "firmware/axis_stepper.c:79:14" }
+edge: { sourcename: "firmware/axis_stepper.c:st_set_param" targetname: "memcpy" }
+node: { title: "sc_reconfigure" label: "sc_reconfigure\nfirmware/stepper_ctrl.h:108:6" shape : ellipse }
+edge: { sourcename: "firmware/axis_stepper.c:st_set_param" targetname: "sc_reconfigure" label: "firmware/axis_stepper.c:84:19" }
+node: { title: "cp_cdeg_to_rad" label: "cp_cdeg_to_rad\nfirmware/can/canproto.h:303:9" shape : ellipse }
+edge: { sourcename: "firmware/axis_stepper.c:st_set_param" targetname: "cp_cdeg_to_rad" label: "firmware/axis_stepper.c:100:29" }
+node: { title: "sc_backlash_setup" label: "sc_backlash_setup\nfirmware/stepper_ctrl.h:104:6" shape : ellipse }
+edge: { sourcename: "firmware/axis_stepper.c:st_set_param" targetname: "sc_backlash_setup" label: "firmware/axis_stepper.c:104:9" }
+edge: { sourcename: "firmware/axis_stepper.c:st_set_param" targetname: "sc_reconfigure" label: "firmware/axis_stepper.c:142:15" }
+edge: { sourcename: "firmware/axis_stepper.c:st_set_param" targetname: "sc_reconfigure" label: "firmware/axis_stepper.c:149:15" }
+node: { title: "firmware/axis_stepper.c:st_position" label: "st_position\nfirmware/axis_stepper.c:25:16\n0 bytes (static)" }
+node: { title: "sc_get_position" label: "sc_get_position\nfirmware/stepper_ctrl.h:125:7" shape : ellipse }
+edge: { sourcename: "firmware/axis_stepper.c:st_position" targetname: "sc_get_position" label: "firmware/axis_stepper.c:25:46" }
+node: { title: "firmware/axis_stepper.c:st_is_moving" label: "st_is_moving\nfirmware/axis_stepper.c:24:16\n0 bytes (static)" }
+node: { title: "sc_is_moving" label: "sc_is_moving\nfirmware/stepper_ctrl.h:126:7" shape : ellipse }
+edge: { sourcename: "firmware/axis_stepper.c:st_is_moving" targetname: "sc_is_moving" label: "firmware/axis_stepper.c:24:47" }
+node: { title: "firmware/axis_stepper.c:st_clear_fault" label: "st_clear_fault\nfirmware/axis_stepper.c:22:16\n0 bytes (static)" }
+node: { title: "sc_clear_faults" label: "sc_clear_faults\nfirmware/stepper_ctrl.h:112:6" shape : ellipse }
+edge: { sourcename: "firmware/axis_stepper.c:st_clear_fault" targetname: "sc_clear_faults" label: "firmware/axis_stepper.c:22:42" }
+node: { title: "firmware/axis_stepper.c:st_quick_stop" label: "st_quick_stop\nfirmware/axis_stepper.c:21:16\n0 bytes (static)" }
+node: { title: "sc_quick_stop" label: "sc_quick_stop\nfirmware/stepper_ctrl.h:118:6" shape : ellipse }
+edge: { sourcename: "firmware/axis_stepper.c:st_quick_stop" targetname: "sc_quick_stop" label: "firmware/axis_stepper.c:21:41" }
+node: { title: "firmware/axis_stepper.c:st_move_to" label: "st_move_to\nfirmware/axis_stepper.c:16:13\n8 bytes (static)" }
+node: { title: "sc_set_position" label: "sc_set_position\nfirmware/stepper_ctrl.h:116:6" shape : ellipse }
+edge: { sourcename: "firmware/axis_stepper.c:st_move_to" targetname: "sc_set_position" label: "firmware/axis_stepper.c:18:5" }
+node: { title: "firmware/axis_stepper.c:st_stream" label: "st_stream\nfirmware/axis_stepper.c:15:13\n0 bytes (static)" }
+node: { title: "sc_set_stream" label: "sc_set_stream\nfirmware/stepper_ctrl.h:117:6" shape : ellipse }
+edge: { sourcename: "firmware/axis_stepper.c:st_stream" targetname: "sc_set_stream" label: "firmware/axis_stepper.c:15:56" }
+node: { title: "firmware/axis_stepper.c:st_disable" label: "st_disable\nfirmware/axis_stepper.c:14:13\n0 bytes (static)" }
+node: { title: "sc_disable" label: "sc_disable\nfirmware/stepper_ctrl.h:111:6" shape : ellipse }
+edge: { sourcename: "firmware/axis_stepper.c:st_disable" targetname: "sc_disable" label: "firmware/axis_stepper.c:14:35" }
+node: { title: "firmware/axis_stepper.c:st_enable" label: "st_enable\nfirmware/axis_stepper.c:8:13\n8 bytes (static)" }
+node: { title: "sc_enable" label: "sc_enable\nfirmware/stepper_ctrl.h:110:6" shape : ellipse }
+edge: { sourcename: "firmware/axis_stepper.c:st_enable" targetname: "sc_enable" label: "firmware/axis_stepper.c:11:5" }
+node: { title: "axis_stepper_bind" label: "axis_stepper_bind\nfirmware/axis_stepper.c:156:6\n4 bytes (static)" }
+}

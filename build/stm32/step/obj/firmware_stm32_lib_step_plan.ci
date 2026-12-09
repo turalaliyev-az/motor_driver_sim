@@ -1,0 +1,3 @@
+graph: { title: "firmware/stm32/lib/step_plan.c"
+node: { title: "step_plan" label: "step_plan\nfirmware/stm32/lib/step_plan.c:3:10\n8 bytes (static)" }
+}

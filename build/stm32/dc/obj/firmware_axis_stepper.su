@@ -1,0 +1,14 @@
+firmware/axis_stepper.c:23:16:st_is_enabled	0	static
+firmware/axis_stepper.c:26:16:st_current	0	static
+firmware/axis_stepper.c:27:16:st_fault	0	static
+firmware/axis_stepper.c:46:13:st_get_param	16	static
+firmware/axis_stepper.c:69:13:st_set_param	112	static
+firmware/axis_stepper.c:25:16:st_position	0	static
+firmware/axis_stepper.c:24:16:st_is_moving	0	static
+firmware/axis_stepper.c:22:16:st_clear_fault	0	static
+firmware/axis_stepper.c:21:16:st_quick_stop	0	static
+firmware/axis_stepper.c:16:13:st_move_to	8	static
+firmware/axis_stepper.c:15:13:st_stream	0	static
+firmware/axis_stepper.c:14:13:st_disable	0	static
+firmware/axis_stepper.c:8:13:st_enable	8	static
+firmware/axis_stepper.c:156:6:axis_stepper_bind	4	static

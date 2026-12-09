@@ -1,0 +1,23 @@
+graph: { title: "firmware/param_store.c"
+node: { title: "firmware/param_store.c:rec_crc" label: "rec_crc\nfirmware/param_store.c:25:17\n24 bytes (static)" }
+node: { title: "firmware/param_store.c:write_at" label: "write_at\nfirmware/param_store.c:114:13\n80 bytes (static)" }
+edge: { sourcename: "firmware/param_store.c:write_at" targetname: "firmware/param_store.c:rec_crc" label: "firmware/param_store.c:118:54" }
+node: { title: "__indirect_call" label: "Indirect Call Placeholder" shape : ellipse }
+edge: { sourcename: "firmware/param_store.c:write_at" targetname: "__indirect_call" label: "firmware/param_store.c:123:10" }
+edge: { sourcename: "firmware/param_store.c:write_at" targetname: "__indirect_call" label: "firmware/param_store.c:125:10" }
+edge: { sourcename: "firmware/param_store.c:write_at" targetname: "__indirect_call" label: "firmware/param_store.c:124:21" }
+edge: { sourcename: "firmware/param_store.c:write_at" targetname: "firmware/param_store.c:rec_crc" label: "firmware/param_store.c:131:9" }
+node: { title: "firmware/param_store.c:scan" label: "scan\nfirmware/param_store.c:51:17\n64 bytes (static)" }
+node: { title: "ps_crc32" label: "ps_crc32\nfirmware/param_store.c:13:10\n4 bytes (static)" }
+node: { title: "ps_open" label: "ps_open\nfirmware/param_store.c:88:6\n8 bytes (static)" }
+edge: { sourcename: "ps_open" targetname: "firmware/param_store.c:scan" label: "firmware/param_store.c:99:19" }
+edge: { sourcename: "ps_open" targetname: "firmware/param_store.c:scan" label: "firmware/param_store.c:100:19" }
+node: { title: "ps_data" label: "ps_data\nfirmware/param_store.c:104:17\n4 bytes (static)" }
+node: { title: "ps_save" label: "ps_save\nfirmware/param_store.c:143:6\n48 bytes (static)" }
+edge: { sourcename: "ps_save" targetname: "firmware/param_store.c:write_at" label: "firmware/param_store.c:171:12" }
+edge: { sourcename: "ps_save" targetname: "__indirect_call" label: "firmware/param_store.c:166:14" }
+edge: { sourcename: "ps_save" targetname: "firmware/param_store.c:write_at" label: "firmware/param_store.c:159:16" }
+node: { title: "ps_prepare_spare" label: "ps_prepare_spare\nfirmware/param_store.c:174:6\n32 bytes (static)" }
+edge: { sourcename: "ps_prepare_spare" targetname: "__indirect_call" label: "firmware/param_store.c:183:22" }
+edge: { sourcename: "ps_prepare_spare" targetname: "__indirect_call" label: "firmware/param_store.c:196:10" }
+}

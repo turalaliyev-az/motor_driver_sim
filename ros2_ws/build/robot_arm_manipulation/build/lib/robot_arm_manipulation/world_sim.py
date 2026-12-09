@@ -38,12 +38,23 @@ from std_msgs.msg import Header, String
 from std_srvs.srv import Trigger
 from visualization_msgs.msg import Marker, MarkerArray
 
+from .collision import Box, Capsule, aabb_overlap, arm_geoms, geom_aabb, geom_dist
 from .kinematics import UrdfModel, missing_links
 from .lie import rot_to_quat
 from .raycast import CameraIntrinsics, DepthRenderer, backproject
 from .scene import Scene, make_object
 
-OPT_FRAME = "camera_depth_optical_frame"
+OPT_FRAME = "camera_depth_optical_frame"          # sabit kamera (eye-to-hand)
+OPT_FRAME_ARM = "camera_arm_depth_optical_frame"  # qol üzərində kamera (eye-in-hand)
+
+
+def scene_object_geom(o):
+    """SceneObject -> toqquşma həndəsəsi (qutu / şaquli silindr)."""
+    if o.shape == "cylinder":
+        h = o.size[2]
+        p = o.T[:3, 3]
+        return Capsule(p - [0, 0, h / 2], p + [0, 0, h / 2], o.size[0] / 2)
+    return Box(o.T, 0.5 * o.size)
 
 
 def pose_msg(T):
@@ -70,15 +81,27 @@ class WorldSim(Node):
         self.declare_parameter("height", 480)
         self.declare_parameter("hfov_deg", 69.4)
         self.declare_parameter("noise", True)
+        self.declare_parameter("camera_arm", True)          # qol üzərində kamera
+        self.declare_parameter("camera_arm_rate", 3.0)      # Hz (aşağı ayırdetmə, CPU üçün)
+        self.declare_parameter("camera_arm_width", 320)
+        self.declare_parameter("camera_arm_height", 240)
+        self.declare_parameter("camera_arm_hfov_deg", 69.4)
         gp = self.get_parameter
         self.scene_file = gp("scene_file").value
         self.intr = CameraIntrinsics(gp("width").value, gp("height").value, gp("hfov_deg").value)
         self.noise = bool(gp("noise").value)
         self.renderer = DepthRenderer(self.intr, seed=42)
+        self.camera_arm = bool(gp("camera_arm").value)
+        self.intr_arm = CameraIntrinsics(gp("camera_arm_width").value, gp("camera_arm_height").value,
+                                         gp("camera_arm_hfov_deg").value)
+        self.renderer_arm = DepthRenderer(self.intr_arm, seed=43)
+        self.arm_cam_rate = float(gp("camera_arm_rate").value)
 
         self.lock = threading.Lock()
         self.scene = Scene(load_scene(self.scene_file))
         self.n_events = 0
+        self.arm_coll = set()        # hazırda qolla təmasda olan əşyalar (hadisə təkrarlanmasın)
+        self.n_arm_collisions = 0    # qol–əşya toqquşmalarının ümumi sayı (həqiqət)
         self.n_frames, self.render_s, self.t_stat = 0, 0.0, None
         self.model = None
         self.visuals = None
@@ -91,14 +114,18 @@ class WorldSim(Node):
         self.pub_depth = self.create_publisher(Image, "/camera/depth/image_raw", 5)
         self.pub_info = self.create_publisher(CameraInfo, "/camera/depth/camera_info", 5)
         self.pub_cloud = self.create_publisher(PointCloud2, "/camera/depth/points", 2)
+        self.pub_depth_arm = self.create_publisher(Image, "/camera_arm/depth/image_raw", 5)
+        self.pub_info_arm = self.create_publisher(CameraInfo, "/camera_arm/depth/camera_info", 5)
         self.pub_markers = self.create_publisher(MarkerArray, "/scene/markers", 5)
         self.pub_truth = self.create_publisher(String, "/scene/objects_truth", 5)
         self.create_service(Trigger, "/scene/reset", self.on_reset)
 
+        render_group = MutuallyExclusiveCallbackGroup()
         self.create_timer(0.02, self.physics_step)  # 50 Hz (tutucu ≤ 40 mm/s: addımda ≤ 0.8 mm)
         self.create_timer(0.1, self.publish_scene)
-        self.create_timer(1.0 / gp("camera_rate").value, self.render_step,
-                          callback_group=MutuallyExclusiveCallbackGroup())
+        self.create_timer(1.0 / gp("camera_rate").value, self.render_step, callback_group=render_group)
+        if self.camera_arm:
+            self.create_timer(1.0 / self.arm_cam_rate, self.render_arm_step, callback_group=render_group)
         self.get_logger().info(f"Səhnə: {len(self.scene.objects)} əşya ({self.scene_file}); kamera "
                                f"{self.intr.width}×{self.intr.height}, HFOV {self.intr.hfov_deg}°")
 
@@ -139,13 +166,34 @@ class WorldSim(Node):
             poses = self.model.link_poses(self.q)
             t = self.get_clock().now().nanoseconds * 1e-9
             self.scene.step(t, poses["tool0"], float(self.q.get("gripper_finger", 0.0)))
+            # qol–əşya toqquşması (barmaqlardan başqa bütün qol): həqiqət ölçüsü, planlaşdırıcıya görünmür.
+            # AABB ön-süzgəci: 50 Hz-də 30×N dəqiq məsafə hesabı render-i kiliddə saxlayırdı.
+            arm = [(name, g, geom_aabb(g)) for name, g in arm_geoms(self.model, poses)]
+            for o in self.scene.objects:
+                if o.attached:
+                    continue
+                og = scene_object_geom(o)
+                ob = geom_aabb(og)
+                d = np.inf
+                for name, g, ab in arm:
+                    if aabb_overlap(ab, ob):
+                        d = min(d, geom_dist(g, og))
+                if d < -0.002 and o.name not in self.arm_coll:
+                    self.arm_coll.add(o.name)
+                    self.n_arm_collisions += 1
+                    self.scene.events.append(
+                        (t, f"TOQQUŞMA: qol {o.name} ilə (girinti {-d * 1e3:.0f} mm)"))
+                elif d >= -0.002:
+                    self.arm_coll.discard(o.name)
             new = self.scene.events[self.n_events:]
             self.n_events = len(self.scene.events)
         for _, text in new:
-            (self.get_logger().warn if "TOQQUŞMA" in text else self.get_logger().info)(text)
+            # rclpy xətası: eyni logger-də warn() ilə info() qarışdırmaq olmur
+            # ("Logger severity cannot be changed between calls") — hamısı info ilə gedir.
+            self.get_logger().info(text)
 
     # ---- kamera ----
-    def render_step(self):
+    def _render_camera(self, intr, renderer, T_opt, pub_depth, pub_info, name, frame_id):
         with self.lock:
             if self.model is None or self.q is None:
                 return
@@ -153,31 +201,48 @@ class WorldSim(Node):
             prims = [(poses[link] @ T, shape) for link, T, shape in self.visuals]
             prims += [(o.T.copy(), o.primitive()) for o in self.scene.objects]
             stamp = self.q_stamp
-        T_opt = poses[OPT_FRAME]
         t0 = time.monotonic()
-        depth, _ = self.renderer.render(T_opt, prims, noise=self.noise)
+        depth, _ = renderer.render(T_opt, prims, noise=self.noise)
         self.render_s += time.monotonic() - t0
         self.n_frames += 1
         if self.t_stat is None:
             self.t_stat = t0
         elif t0 - self.t_stat > 30.0:
-            self.get_logger().info(f"kamera: {self.n_frames / (t0 - self.t_stat):.1f} kadr/s, "
+            self.get_logger().info(f"{name} kamera: {self.n_frames / (t0 - self.t_stat):.1f} kadr/s, "
                                    f"şüa izləmə {1e3 * self.render_s / self.n_frames:.0f} ms/kadr")
             self.n_frames, self.render_s, self.t_stat = 0, 0.0, t0
-        hdr = Header(stamp=stamp, frame_id=OPT_FRAME)
+        hdr = Header(stamp=stamp, frame_id=frame_id)
 
-        img = Image(header=hdr, height=self.intr.height, width=self.intr.width, encoding="16UC1",
-                    is_bigendian=0, step=self.intr.width * 2)
+        img = Image(header=hdr, height=intr.height, width=intr.width, encoding="16UC1",
+                    is_bigendian=0, step=intr.width * 2)
         img.data = np.round(depth * 1000.0).astype(np.uint16).tobytes()
-        self.pub_depth.publish(img)
+        pub_depth.publish(img)
 
-        info = CameraInfo(header=hdr, height=self.intr.height, width=self.intr.width,
+        info = CameraInfo(header=hdr, height=intr.height, width=intr.width,
                           distortion_model="plumb_bob")
         info.d = [0.0] * 5
-        info.k = [float(v) for v in self.intr.K().ravel()]
+        info.k = [float(v) for v in intr.K().ravel()]
         info.r = [1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0]
-        info.p = [self.intr.fx, 0.0, self.intr.cx, 0.0, 0.0, self.intr.fy, self.intr.cy, 0.0, 0.0, 0.0, 1.0, 0.0]
-        self.pub_info.publish(info)
+        info.p = [intr.fx, 0.0, intr.cx, 0.0, 0.0, intr.fy, intr.cy, 0.0, 0.0, 0.0, 1.0, 0.0]
+        pub_info.publish(info)
+
+    def render_step(self):
+        with self.lock:
+            if self.model is None or self.q is None:
+                return
+            T_opt = self.model.link_poses(self.q)[OPT_FRAME]
+        self._render_camera(self.intr, self.renderer, T_opt, self.pub_depth, self.pub_info,
+                            "sabit", OPT_FRAME)
+
+    def render_arm_step(self):
+        if not self.camera_arm:
+            return
+        with self.lock:
+            if self.model is None or self.q is None:
+                return
+            T_opt = self.model.link_poses(self.q)[OPT_FRAME_ARM]
+        self._render_camera(self.intr_arm, self.renderer_arm, T_opt, self.pub_depth_arm,
+                            self.pub_info_arm, "qol", OPT_FRAME_ARM)
 
         if self.pub_cloud.get_subscription_count() > 0:
             P = backproject(depth, self.intr, stride=2).astype(np.float32)
@@ -193,9 +258,10 @@ class WorldSim(Node):
         with self.lock:
             objs = [(o.name, o.shape, o.size.copy(), o.T.copy(), o.color, o.attached) for o in self.scene.objects]
             n_coll = self.scene.n_collisions
+            n_arm_coll = self.n_arm_collisions
         arr = MarkerArray()
         now = self.get_clock().now().to_msg()
-        truth = {"collisions": n_coll, "objects": []}
+        truth = {"collisions": n_coll, "arm_collisions": n_arm_coll, "objects": []}
         for i, (name, shape, size, T, color, attached) in enumerate(objs):
             m = Marker(header=Header(stamp=now, frame_id="world"), ns="objects", id=i, action=Marker.ADD)
             m.type = Marker.CUBE if shape == "box" else Marker.CYLINDER

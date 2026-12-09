@@ -1,0 +1,7 @@
+firmware/can/can_node.c:8:6:cn_init	24	static
+firmware/can/can_node.c:20:6:cn_set_ext_cmd	0	static
+firmware/can/can_node.c:26:9:cn_state	16	static
+firmware/can/can_node.c:66:13:send_info	40	static
+firmware/can/can_node.c:89:6:cn_ack	24	static
+firmware/can/can_node.c:328:6:cn_rx	72	static
+firmware/can/can_node.c:355:6:cn_tick_1ms	32	static

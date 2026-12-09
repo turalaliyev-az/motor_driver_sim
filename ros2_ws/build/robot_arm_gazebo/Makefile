@@ -234,6 +234,30 @@ home/tural/motor_driver_sim/firmware/axis_dc.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_arm_gz_nodes.dir/build.make CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/axis_dc.c.s
 .PHONY : home/tural/motor_driver_sim/firmware/axis_dc.c.s
 
+home/tural/motor_driver_sim/firmware/axis_param.o: home/tural/motor_driver_sim/firmware/axis_param.c.o
+.PHONY : home/tural/motor_driver_sim/firmware/axis_param.o
+
+# target to build an object file
+home/tural/motor_driver_sim/firmware/axis_param.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_arm_gz_nodes.dir/build.make CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/axis_param.c.o
+.PHONY : home/tural/motor_driver_sim/firmware/axis_param.c.o
+
+home/tural/motor_driver_sim/firmware/axis_param.i: home/tural/motor_driver_sim/firmware/axis_param.c.i
+.PHONY : home/tural/motor_driver_sim/firmware/axis_param.i
+
+# target to preprocess a source file
+home/tural/motor_driver_sim/firmware/axis_param.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_arm_gz_nodes.dir/build.make CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/axis_param.c.i
+.PHONY : home/tural/motor_driver_sim/firmware/axis_param.c.i
+
+home/tural/motor_driver_sim/firmware/axis_param.s: home/tural/motor_driver_sim/firmware/axis_param.c.s
+.PHONY : home/tural/motor_driver_sim/firmware/axis_param.s
+
+# target to generate assembly for a file
+home/tural/motor_driver_sim/firmware/axis_param.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_arm_gz_nodes.dir/build.make CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/axis_param.c.s
+.PHONY : home/tural/motor_driver_sim/firmware/axis_param.c.s
+
 home/tural/motor_driver_sim/firmware/axis_stepper.o: home/tural/motor_driver_sim/firmware/axis_stepper.c.o
 .PHONY : home/tural/motor_driver_sim/firmware/axis_stepper.o
 
@@ -330,6 +354,30 @@ home/tural/motor_driver_sim/firmware/can/canproto.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_arm_gz_nodes.dir/build.make CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/can/canproto.c.s
 .PHONY : home/tural/motor_driver_sim/firmware/can/canproto.c.s
 
+home/tural/motor_driver_sim/firmware/mc_ident.o: home/tural/motor_driver_sim/firmware/mc_ident.c.o
+.PHONY : home/tural/motor_driver_sim/firmware/mc_ident.o
+
+# target to build an object file
+home/tural/motor_driver_sim/firmware/mc_ident.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_arm_gz_nodes.dir/build.make CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/mc_ident.c.o
+.PHONY : home/tural/motor_driver_sim/firmware/mc_ident.c.o
+
+home/tural/motor_driver_sim/firmware/mc_ident.i: home/tural/motor_driver_sim/firmware/mc_ident.c.i
+.PHONY : home/tural/motor_driver_sim/firmware/mc_ident.i
+
+# target to preprocess a source file
+home/tural/motor_driver_sim/firmware/mc_ident.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_arm_gz_nodes.dir/build.make CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/mc_ident.c.i
+.PHONY : home/tural/motor_driver_sim/firmware/mc_ident.c.i
+
+home/tural/motor_driver_sim/firmware/mc_ident.s: home/tural/motor_driver_sim/firmware/mc_ident.c.s
+.PHONY : home/tural/motor_driver_sim/firmware/mc_ident.s
+
+# target to generate assembly for a file
+home/tural/motor_driver_sim/firmware/mc_ident.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_arm_gz_nodes.dir/build.make CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/mc_ident.c.s
+.PHONY : home/tural/motor_driver_sim/firmware/mc_ident.c.s
+
 home/tural/motor_driver_sim/firmware/motor_ctrl.o: home/tural/motor_driver_sim/firmware/motor_ctrl.c.o
 .PHONY : home/tural/motor_driver_sim/firmware/motor_ctrl.o
 
@@ -353,6 +401,54 @@ home/tural/motor_driver_sim/firmware/motor_ctrl.s: home/tural/motor_driver_sim/f
 home/tural/motor_driver_sim/firmware/motor_ctrl.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_arm_gz_nodes.dir/build.make CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/motor_ctrl.c.s
 .PHONY : home/tural/motor_driver_sim/firmware/motor_ctrl.c.s
+
+home/tural/motor_driver_sim/firmware/node_sys.o: home/tural/motor_driver_sim/firmware/node_sys.c.o
+.PHONY : home/tural/motor_driver_sim/firmware/node_sys.o
+
+# target to build an object file
+home/tural/motor_driver_sim/firmware/node_sys.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_arm_gz_nodes.dir/build.make CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/node_sys.c.o
+.PHONY : home/tural/motor_driver_sim/firmware/node_sys.c.o
+
+home/tural/motor_driver_sim/firmware/node_sys.i: home/tural/motor_driver_sim/firmware/node_sys.c.i
+.PHONY : home/tural/motor_driver_sim/firmware/node_sys.i
+
+# target to preprocess a source file
+home/tural/motor_driver_sim/firmware/node_sys.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_arm_gz_nodes.dir/build.make CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/node_sys.c.i
+.PHONY : home/tural/motor_driver_sim/firmware/node_sys.c.i
+
+home/tural/motor_driver_sim/firmware/node_sys.s: home/tural/motor_driver_sim/firmware/node_sys.c.s
+.PHONY : home/tural/motor_driver_sim/firmware/node_sys.s
+
+# target to generate assembly for a file
+home/tural/motor_driver_sim/firmware/node_sys.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_arm_gz_nodes.dir/build.make CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/node_sys.c.s
+.PHONY : home/tural/motor_driver_sim/firmware/node_sys.c.s
+
+home/tural/motor_driver_sim/firmware/param_store.o: home/tural/motor_driver_sim/firmware/param_store.c.o
+.PHONY : home/tural/motor_driver_sim/firmware/param_store.o
+
+# target to build an object file
+home/tural/motor_driver_sim/firmware/param_store.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_arm_gz_nodes.dir/build.make CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/param_store.c.o
+.PHONY : home/tural/motor_driver_sim/firmware/param_store.c.o
+
+home/tural/motor_driver_sim/firmware/param_store.i: home/tural/motor_driver_sim/firmware/param_store.c.i
+.PHONY : home/tural/motor_driver_sim/firmware/param_store.i
+
+# target to preprocess a source file
+home/tural/motor_driver_sim/firmware/param_store.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_arm_gz_nodes.dir/build.make CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/param_store.c.i
+.PHONY : home/tural/motor_driver_sim/firmware/param_store.c.i
+
+home/tural/motor_driver_sim/firmware/param_store.s: home/tural/motor_driver_sim/firmware/param_store.c.s
+.PHONY : home/tural/motor_driver_sim/firmware/param_store.s
+
+# target to generate assembly for a file
+home/tural/motor_driver_sim/firmware/param_store.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_arm_gz_nodes.dir/build.make CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/firmware/param_store.c.s
+.PHONY : home/tural/motor_driver_sim/firmware/param_store.c.s
 
 home/tural/motor_driver_sim/firmware/stepper_ctrl.o: home/tural/motor_driver_sim/firmware/stepper_ctrl.c.o
 .PHONY : home/tural/motor_driver_sim/firmware/stepper_ctrl.o
@@ -517,6 +613,9 @@ help:
 	@echo "... home/tural/motor_driver_sim/firmware/axis_dc.o"
 	@echo "... home/tural/motor_driver_sim/firmware/axis_dc.i"
 	@echo "... home/tural/motor_driver_sim/firmware/axis_dc.s"
+	@echo "... home/tural/motor_driver_sim/firmware/axis_param.o"
+	@echo "... home/tural/motor_driver_sim/firmware/axis_param.i"
+	@echo "... home/tural/motor_driver_sim/firmware/axis_param.s"
 	@echo "... home/tural/motor_driver_sim/firmware/axis_stepper.o"
 	@echo "... home/tural/motor_driver_sim/firmware/axis_stepper.i"
 	@echo "... home/tural/motor_driver_sim/firmware/axis_stepper.s"
@@ -529,9 +628,18 @@ help:
 	@echo "... home/tural/motor_driver_sim/firmware/can/canproto.o"
 	@echo "... home/tural/motor_driver_sim/firmware/can/canproto.i"
 	@echo "... home/tural/motor_driver_sim/firmware/can/canproto.s"
+	@echo "... home/tural/motor_driver_sim/firmware/mc_ident.o"
+	@echo "... home/tural/motor_driver_sim/firmware/mc_ident.i"
+	@echo "... home/tural/motor_driver_sim/firmware/mc_ident.s"
 	@echo "... home/tural/motor_driver_sim/firmware/motor_ctrl.o"
 	@echo "... home/tural/motor_driver_sim/firmware/motor_ctrl.i"
 	@echo "... home/tural/motor_driver_sim/firmware/motor_ctrl.s"
+	@echo "... home/tural/motor_driver_sim/firmware/node_sys.o"
+	@echo "... home/tural/motor_driver_sim/firmware/node_sys.i"
+	@echo "... home/tural/motor_driver_sim/firmware/node_sys.s"
+	@echo "... home/tural/motor_driver_sim/firmware/param_store.o"
+	@echo "... home/tural/motor_driver_sim/firmware/param_store.i"
+	@echo "... home/tural/motor_driver_sim/firmware/param_store.s"
 	@echo "... home/tural/motor_driver_sim/firmware/stepper_ctrl.o"
 	@echo "... home/tural/motor_driver_sim/firmware/stepper_ctrl.i"
 	@echo "... home/tural/motor_driver_sim/firmware/stepper_ctrl.s"

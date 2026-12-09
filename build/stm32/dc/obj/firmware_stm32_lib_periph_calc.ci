@@ -1,0 +1,8 @@
+graph: { title: "firmware/stm32/lib/periph_calc.c"
+node: { title: "bxcan_timing" label: "bxcan_timing\nfirmware/stm32/lib/periph_calc.c:3:6\n64 bytes (static)" }
+node: { title: "__aeabi_uldivmod" label: "__aeabi_uldivmod\n<built-in>" shape : ellipse }
+edge: { sourcename: "bxcan_timing" targetname: "__aeabi_uldivmod" }
+node: { title: "bxcan_btr" label: "bxcan_btr\nfirmware/stm32/lib/periph_calc.c:48:10\n0 bytes (static)" }
+node: { title: "usart_brr" label: "usart_brr\nfirmware/stm32/lib/periph_calc.c:54:10\n0 bytes (static)" }
+node: { title: "adc_jsqr" label: "adc_jsqr\nfirmware/stm32/lib/periph_calc.c:59:10\n0 bytes (static)" }
+}

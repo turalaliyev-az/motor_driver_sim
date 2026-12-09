@@ -23,6 +23,11 @@ CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/host/node_hw.c.o: 
  /home/tural/motor_driver_sim/firmware/can/canproto.h \
  /home/tural/motor_driver_sim/firmware/motor_ctrl.h \
  /home/tural/motor_driver_sim/firmware/backlash.h \
+ /home/tural/motor_driver_sim/firmware/mc_ident.h \
+ /home/tural/motor_driver_sim/firmware/node_sys.h \
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
+ /home/tural/motor_driver_sim/firmware/param_store.h \
+ /home/tural/motor_driver_sim/firmware/param_store.h \
  /home/tural/motor_driver_sim/sim/plant.h \
  /home/tural/motor_driver_sim/firmware/stepper_ctrl.h \
  /home/tural/motor_driver_sim/sim/stepper_plant.h /usr/include/math.h \
@@ -35,7 +40,6 @@ CMakeFiles/robot_arm_gz_nodes.dir/home/tural/motor_driver_sim/host/node_hw.c.o: 
  /usr/include/x86_64-linux-gnu/bits/fp-fast.h \
  /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h \
  /usr/include/x86_64-linux-gnu/bits/mathcalls.h /usr/include/string.h \
- /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
  /usr/include/strings.h \

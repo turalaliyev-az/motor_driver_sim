@@ -1,0 +1,5 @@
+firmware/stm32/lib/as5047.c:13:10:as5047_cmd_read	0	static
+firmware/stm32/lib/as5047.c:22:6:as5047_parity_ok	0	static
+firmware/stm32/lib/as5047.c:27:6:as5047_init	16	static
+firmware/stm32/lib/as5047.c:34:10:as5047_frames	8	static
+firmware/stm32/lib/as5047.c:56:6:as5047_result	12	static

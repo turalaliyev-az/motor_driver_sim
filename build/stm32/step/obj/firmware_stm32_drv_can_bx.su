@@ -1,0 +1,12 @@
+firmware/stm32/drv/can_bx.c:52:13:filters	4	static
+firmware/stm32/drv/can_bx.c:35:13:enter_init	24	static
+firmware/stm32/drv/can_bx.c:24:13:pins_and_clock	0	static
+firmware/stm32/drv/can_bx.c:65:6:can_selftest	24	static
+firmware/stm32/drv/can_bx.c:91:6:can_init	16	static
+firmware/stm32/drv/can_bx.c:111:6:can_send	8	static
+firmware/stm32/drv/can_bx.c:126:6:can_recv	4	static
+firmware/stm32/drv/can_bx.c:138:6:CAN1_TX_IRQHandler	36	static
+firmware/stm32/drv/can_bx.c:160:6:CAN1_RX0_IRQHandler	36	static
+firmware/stm32/drv/can_bx.c:197:6:CAN1_SCE_IRQHandler	0	static
+firmware/stm32/drv/can_bx.c:205:6:can_get_stats	4	static
+firmware/stm32/drv/can_bx.c:215:10:can_err_word	0	static

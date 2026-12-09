@@ -29,6 +29,7 @@ static inline int32_t wrap_half(int32_t d, int32_t cpr)
 
 static void mc_fault(mc_t *m, uint32_t f)
 {
+    mci_stop(m, (f & MC_FAULT_OVERCURRENT) != 0u ? (uint8_t)MCI_E_CURRENT : (uint8_t)MCI_E_ABORT);
     m->fault |= f;
     m->mode   = MC_MODE_DISABLED;
     m->duty   = 0.0f;
@@ -63,6 +64,7 @@ void mc_default_config(mc_config_t *c)
     c->i_trip            = 6.0f;
     c->duty_max          = 0.95f;
     c->vbus_min          = 8.0f;
+    c->vbus_max          = 0.0f; /* söndürülüb: lövhə konfiqurasiyası verir */
     c->vel_max           = 90.0f * MC_DEG;
     c->acc_max           = 360.0f * MC_DEG;
     c->acc_stop          = 720.0f * MC_DEG;
@@ -108,6 +110,33 @@ void mc_init(mc_t *m, const mc_config_t *cfg)
 
     mc_compute_gains(m);
     mc_backlash_setup(m);
+}
+
+bool mc_reconfigure(mc_t *m)
+{
+    if (m->mode != MC_MODE_DISABLED) {
+        return false;
+    }
+    mc_config_t    c     = m->cfg;
+    const uint32_t fault = m->fault;
+    /* identifikasiyanın ayarları və nəticəsi itməsin (tətbiq etmək parametr yazısıdır). Bütöv mci_t ~1 KB-dır
+     * (işçi buferlər): onu stekə kopyalamaq ən pis stek yolunu ikiqat artırırdı */
+    const mci_config_t icfg  = m->id.cfg;
+    const mci_result_t ires  = m->id.res;
+    const uint8_t      ist   = m->id.state;
+    const uint8_t      ierr  = m->id.err;
+    const uint8_t      iprog = m->id.progress;
+    if (m->bl.b0 > 0.0f) {
+        c.backlash = m->bl.b_est; /* öyrənilmiş təxmin itməsin */
+    }
+    mc_init(m, &c);
+    m->fault       = fault;
+    m->id.cfg      = icfg;
+    m->id.res      = ires;
+    m->id.state    = ist;
+    m->id.err      = ierr;
+    m->id.progress = iprog;
+    return true;
 }
 
 void mc_backlash_setup(mc_t *m)
@@ -163,7 +192,7 @@ float mc_get_position(const mc_t *m)
 
 void mc_enable(mc_t *m, mc_mode_t mode)
 {
-    if (m->fault != 0u || mode == MC_MODE_DISABLED) {
+    if (m->fault != 0u || mode == MC_MODE_DISABLED || mode == MC_MODE_IDENT || m->mode == MC_MODE_IDENT) {
         return;
     }
     if (m->cfg.feedback != MC_FB_MOTOR && !m->out_valid) {
@@ -194,6 +223,7 @@ void mc_enable(mc_t *m, mc_mode_t mode)
 
 void mc_disable(mc_t *m)
 {
+    mci_stop(m, MCI_E_ABORT);
     m->streaming = false;
     m->stopping  = false;
     m->mode  = MC_MODE_DISABLED;
@@ -202,6 +232,13 @@ void mc_disable(mc_t *m)
     m->i_ref = 0.0f;
     m->ci    = 0.0f;
     m->vi    = 0.0f;
+}
+
+void mc_external_fault(mc_t *m, uint32_t bits)
+{
+    if (bits != 0u) {
+        mc_fault(m, bits);
+    }
 }
 
 void mc_clear_faults(mc_t *m)
@@ -432,6 +469,13 @@ float mc_isr(mc_t *m, uint16_t motor_enc_raw, float i_meas, float vbus)
     }
     if (vbus < c->vbus_min) {
         mc_fault(m, MC_FAULT_UNDERVOLTAGE);
+    }
+    if (c->vbus_max > 0.0f && vbus > c->vbus_max) {
+        mc_fault(m, MC_FAULT_OVERVOLTAGE);
+    }
+
+    if (m->mode == MC_MODE_IDENT) {
+        return mci_isr(m, pos_tick); /* döngülər yoxdur: gərginlik birbaşa */
     }
 
     /* 4. Döngülər: əvvəl xarici, sonra daxili (yeni istinad dərhal istifadə olunsun) */

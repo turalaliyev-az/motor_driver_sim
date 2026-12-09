@@ -39,8 +39,11 @@ static uint16_t out_encoder_raw(double th, int32_t cpr)
     return (uint16_t)(r < 0 ? r + cpr : r);
 }
 
-static void config_firmware(nhw_t *n, float i_max, bool bl_comp, int fb)
+static void config_firmware(nhw_t *n)
 {
+    const float i_max   = n->i_max;
+    const bool  bl_comp = n->bl_comp;
+    const int   fb      = n->fb;
     if (n->kind == NHW_DC) {
         mc_config_t cfg;
         mc_default_config(&cfg);
@@ -79,6 +82,95 @@ static void config_firmware(nhw_t *n, float i_max, bool bl_comp, int fb)
     }
 }
 
+/* ---- "flash": iki sektor RAM-da, STM32 flash-ı kimi davranır (silinmiş = 0xFF, proqram yalnız 1 → 0) ---- */
+static bool fl_erase(void *u, unsigned sec)
+{
+    nhw_t *n = u;
+    memset(n->flash[sec], 0xFF, sizeof n->flash[sec]);
+    n->flash_dirty = true;
+    return true;
+}
+
+static bool fl_program(void *u, unsigned sec, uint32_t off, const uint32_t *src, uint32_t cnt)
+{
+    nhw_t *n = u;
+    if (off + cnt > NHW_FLASH_W) {
+        return false;
+    }
+    for (uint32_t k = 0u; k < cnt; k++) {
+        n->flash[sec][off + k] &= src[k];
+        if (n->flash[sec][off + k] != src[k]) {
+            return false; /* silinməmiş sözün üstünə yazı: real flash-da da alınmır */
+        }
+    }
+    n->flash_dirty = true;
+    return true;
+}
+
+/* ---- node_sys portu ---- */
+static void port_ext_fault(void *u, uint32_t bits)
+{
+    nhw_t *n = u;
+    if (n->kind == NHW_DC) {
+        mc_external_fault(&n->mc, bits);
+    } else {
+        sc_external_fault(&n->sc, bits);
+    }
+}
+
+static bool port_read_param(void *u, uint8_t id, int32_t *v)
+{
+    const nhw_t *n = u;
+    switch (id) {
+    case CP_PAR_RX_DROP: *v = (int32_t)n->n_rx_ovf; return true;
+    case CP_PAR_CAN_ERR: *v = 0; return true; /* virtual bus: xəta sayğacları yoxdur */
+    case CP_PAR_ENC_ERR: *v = 0; return true;
+    default:             return false;        /* ISR_LOAD, STACK_FREE: yalnız real MCU-da mənalıdır */
+    }
+}
+
+static void boot(nhw_t *n, uint32_t cause)
+{
+    config_firmware(n);
+    const bool          dc = (n->kind == NHW_DC);
+    const nsys_config_t nc = {
+        .dev_type         = dc ? CP_DEV_DC : CP_DEV_STEPPER,
+        .node_id_default  = (uint8_t)(n->idx + 1),
+        .has_brake        = dc && n->brake,
+        .brake_release_ms = 30u,
+        .brake_engage_ms  = 50u,
+        .temp_max         = 80.0f,
+        .temp_hyst        = 10.0f,
+        .vbus_min         = dc ? 0.0f : 10.0f, /* DC: nüvə özü 20 kHz-də yoxlayır */
+        .vbus_max         = dc ? 0.0f : 32.0f,
+        .persist          = dc ? NSYS_PERSIST_DC : NSYS_PERSIST_STEP,
+        .n_persist        = dc ? NSYS_N_PERSIST_DC : NSYS_N_PERSIST_STEP,
+        .fw_version       = 0x00010000u,
+    };
+    const nsys_port_t np = {n, port_ext_fault, NULL, port_read_param};
+    nsys_init(&n->ns, &nc, &np, &n->axis);
+
+    n->fl.user    = n;
+    n->fl.base[0] = n->flash[0];
+    n->fl.base[1] = n->flash[1];
+    n->fl.words   = NHW_FLASH_W;
+    n->fl.erase   = fl_erase;
+    n->fl.program = fl_program;
+    (void)ps_open(&n->ps, &n->fl);
+    uint32_t        nw  = 0u;
+    const uint32_t *rec = ps_data(&n->ps, &nw);
+    (void)nsys_load(&n->ns, rec, nw);
+    if (!ps_prepare_spare(&n->ps)) {
+        nsys_set_flag(&n->ns, CP_SYS_STORE_ERR, true);
+    }
+    nsys_set_boot_info(&n->ns, cause, 0u);
+
+    cn_init(&n->node, nsys_node_id(&n->ns), nsys_axis(&n->ns), n->send, n->user);
+    nsys_attach(&n->ns, &n->node);
+    n->rx_h = n->rx_t = 0u; /* MCU reset: FIFO-dakı çərçivələr itir */
+    n->n_boot++;
+}
+
 void nhw_init(nhw_t *n, int idx, const nhw_def_t *d, bool bl_comp, nhw_send_fn send, void *user)
 {
     memset(n, 0, sizeof *n);
@@ -99,14 +191,32 @@ void nhw_init(nhw_t *n, int idx, const nhw_def_t *d, bool bl_comp, nhw_send_fn s
             n->sp.b_L      = 1e-4;
         }
     }
-    config_firmware(n, 0.0f, bl_comp, d->fb);
-    cn_init(&n->node, (uint8_t)(idx + 1), &n->axis, send, user);
+    n->idx       = idx;
+    n->fb        = d->fb;
+    n->bl_comp   = bl_comp;
+    n->send      = send;
+    n->user      = user;
+    n->temp_c    = 25.0;
+    n->vbus_step = NHW_VBUS_STEP;
+    memset(n->flash, 0xFF, sizeof n->flash); /* yeni lövhə: flash boşdur */
+    boot(n, CP_RST_POWER);
 }
 
 void nhw_reconfigure(nhw_t *n, float i_max, bool bl_comp)
 {
-    const int fb = (n->kind == NHW_DC) ? (int)n->mc.cfg.feedback : (int)n->sc.cfg.feedback;
-    config_firmware(n, i_max, bl_comp, fb);
+    n->i_max   = i_max;
+    n->bl_comp = bl_comp;
+    boot(n, n->ns.reset_cause);
+}
+
+void nhw_reboot(nhw_t *n, uint32_t cause)
+{
+    boot(n, cause);
+}
+
+uint8_t nhw_node_id(const nhw_t *n)
+{
+    return nsys_node_id(&n->ns);
 }
 
 bool nhw_rx_push(nhw_t *n, const cp_frame_t *f)
@@ -129,13 +239,42 @@ static void rx_drain(nhw_t *n)
     }
 }
 
+/* 1 kHz: STM32-dəki node_tick_1ms() ilə eyni ardıcıllıq (CAN → can_node → node_sys) */
+static void tick_1ms(nhw_t *n)
+{
+    rx_drain(n);
+    cn_tick_1ms(&n->node);
+    const nsys_meas_t m = {
+        .vbus         = (float)(n->kind == NHW_DC ? n->pl.Vbus : n->vbus_step),
+        .temp_c       = (float)n->temp_c,
+        .temp_present = true,
+        .temp_ok      = true,
+        .driver_fault = n->drv_fault,
+        .hw_ready     = true,
+    };
+    nsys_tick_1ms(&n->ns, &m);
+}
+
+/* STM32-nin əsas döngüsü (node_main.c): flash yazısı və REBOOT. Burada hər 1 ms-lik tikdən sonra. */
+static void main_loop(nhw_t *n)
+{
+    const uint32_t *pl;
+    uint32_t        pn;
+    if (nsys_save_take(&n->ns, &pl, &pn)) {
+        nsys_save_done(&n->ns, ps_save(&n->ps, pl, pn));
+    }
+    if (nsys_reboot_due(&n->ns)) {
+        boot(n, CP_RST_SOFTWARE);
+    }
+}
+
 static void node_isr(nhw_t *n)
 {
     if (n->kind == NHW_DC) {
         if (mc_pos_tick_next(&n->mc)) {
             mc_output_encoder_update(&n->mc, out_encoder_raw(n->pl.th_L, n->mc.cfg.out_cpr), true);
-            rx_drain(n);
-            cn_tick_1ms(&n->node);
+            tick_1ms(n);
+            main_loop(n);
         }
         const uint16_t enc  = (uint16_t)plant_motor_count(&n->pl, n->mc.cfg.motor_cpr);
         const float    duty = mc_isr(&n->mc, enc, (float)(n->pl.i + gauss(I_NOISE)), (float)n->pl.Vbus);
@@ -145,8 +284,8 @@ static void node_isr(nhw_t *n)
             if (n->sc.cfg.feedback == SC_FB_DUAL) {
                 sc_output_encoder_update(&n->sc, out_encoder_raw(n->sp.th_L, n->sc.cfg.out_cpr), true);
             }
-            rx_drain(n);
-            cn_tick_1ms(&n->node);
+            tick_1ms(n);
+            main_loop(n);
         }
         n->sp.ustep   = sc_isr(&n->sc);
         n->sp.enabled = n->sc.enabled;
@@ -175,7 +314,7 @@ double nhw_phys_step_ext(nhw_t *n, double th_L, double w_L)
 {
     maybe_isr(n);
     if (n->kind == NHW_DC) {
-        if (n->brake && n->mc.mode == MC_MODE_DISABLED) {
+        if (n->brake && !nsys_brake_release(&n->ns)) {
             const double th = n->pl.th_m;
             const double Tg = plant_step_motor(&n->pl, 0.0, th_L, w_L, NHW_DT);
             n->pl.th_m      = th; /* tormoz: motor valı tərpənmir */

@@ -2,6 +2,7 @@
 /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles/robot_arm_can_uninstall.dir
 /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles/robot_arm_can.dir
 /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles/node_emu.dir
+/home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles/node_tool.dir
 /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles/master_demo.dir
 /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles/can_monitor.dir
 /home/tural/motor_driver_sim/ros2_ws/build/robot_arm_can/CMakeFiles/test.dir

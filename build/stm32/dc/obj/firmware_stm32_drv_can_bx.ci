@@ -1,0 +1,24 @@
+graph: { title: "firmware/stm32/drv/can_bx.c"
+node: { title: "firmware/stm32/drv/can_bx.c:filters" label: "filters\nfirmware/stm32/drv/can_bx.c:52:13\n4 bytes (static)" }
+node: { title: "firmware/stm32/drv/can_bx.c:enter_init" label: "enter_init\nfirmware/stm32/drv/can_bx.c:35:13\n24 bytes (static)" }
+node: { title: "bxcan_timing" label: "bxcan_timing\nfirmware/stm32/lib/periph_calc.h:26:10" shape : ellipse }
+edge: { sourcename: "firmware/stm32/drv/can_bx.c:enter_init" targetname: "bxcan_timing" label: "firmware/stm32/drv/can_bx.c:38:10" }
+node: { title: "bxcan_btr" label: "bxcan_btr\nfirmware/stm32/lib/periph_calc.h:27:10" shape : ellipse }
+edge: { sourcename: "firmware/stm32/drv/can_bx.c:enter_init" targetname: "bxcan_btr" label: "firmware/stm32/drv/can_bx.c:48:17" }
+node: { title: "firmware/stm32/drv/can_bx.c:pins_and_clock" label: "pins_and_clock\nfirmware/stm32/drv/can_bx.c:24:13\n0 bytes (static)" }
+node: { title: "can_selftest" label: "can_selftest\nfirmware/stm32/drv/can_bx.c:65:6\n24 bytes (static)" }
+edge: { sourcename: "can_selftest" targetname: "firmware/stm32/drv/can_bx.c:pins_and_clock" label: "firmware/stm32/drv/can_bx.c:67:5" }
+edge: { sourcename: "can_selftest" targetname: "firmware/stm32/drv/can_bx.c:enter_init" label: "firmware/stm32/drv/can_bx.c:68:10" }
+edge: { sourcename: "can_selftest" targetname: "firmware/stm32/drv/can_bx.c:filters" label: "firmware/stm32/drv/can_bx.c:72:5" }
+node: { title: "can_init" label: "can_init\nfirmware/stm32/drv/can_bx.c:91:6\n16 bytes (static)" }
+edge: { sourcename: "can_init" targetname: "firmware/stm32/drv/can_bx.c:pins_and_clock" label: "firmware/stm32/drv/can_bx.c:93:5" }
+edge: { sourcename: "can_init" targetname: "firmware/stm32/drv/can_bx.c:enter_init" label: "firmware/stm32/drv/can_bx.c:95:10" }
+edge: { sourcename: "can_init" targetname: "firmware/stm32/drv/can_bx.c:filters" label: "firmware/stm32/drv/can_bx.c:98:5" }
+node: { title: "can_send" label: "can_send\nfirmware/stm32/drv/can_bx.c:111:6\n8 bytes (static)" }
+node: { title: "can_recv" label: "can_recv\nfirmware/stm32/drv/can_bx.c:126:6\n4 bytes (static)" }
+node: { title: "CAN1_TX_IRQHandler" label: "CAN1_TX_IRQHandler\nfirmware/stm32/drv/can_bx.c:138:6\n36 bytes (static)" }
+node: { title: "CAN1_RX0_IRQHandler" label: "CAN1_RX0_IRQHandler\nfirmware/stm32/drv/can_bx.c:160:6\n36 bytes (static)" }
+node: { title: "CAN1_SCE_IRQHandler" label: "CAN1_SCE_IRQHandler\nfirmware/stm32/drv/can_bx.c:197:6\n0 bytes (static)" }
+node: { title: "can_get_stats" label: "can_get_stats\nfirmware/stm32/drv/can_bx.c:205:6\n4 bytes (static)" }
+node: { title: "can_err_word" label: "can_err_word\nfirmware/stm32/drv/can_bx.c:215:10\n0 bytes (static)" }
+}

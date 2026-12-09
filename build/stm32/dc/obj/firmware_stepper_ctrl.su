@@ -1,0 +1,16 @@
+firmware/stepper_ctrl.c:39:6:sc_default_config	16	static
+firmware/stepper_ctrl.c:65:6:sc_init	16	static
+firmware/stepper_ctrl.c:80:6:sc_reconfigure	104	static
+firmware/stepper_ctrl.c:98:6:sc_backlash_setup	8	static
+firmware/stepper_ctrl.c:105:7:sc_get_position	0	static
+firmware/stepper_ctrl.c:113:6:sc_is_moving	0	static
+firmware/stepper_ctrl.c:118:6:sc_enable	8	static
+firmware/stepper_ctrl.c:141:6:sc_disable	0	static
+firmware/stepper_ctrl.c:148:6:sc_external_fault	0	static
+firmware/stepper_ctrl.c:155:6:sc_clear_faults	0	static
+firmware/stepper_ctrl.c:162:6:sc_set_position	0	static
+firmware/stepper_ctrl.c:169:6:sc_set_stream	0	static
+firmware/stepper_ctrl.c:178:6:sc_quick_stop	0	static
+firmware/stepper_ctrl.c:185:6:sc_pos_tick_next	0	static
+firmware/stepper_ctrl.c:190:6:sc_output_encoder_update	12	static
+firmware/stepper_ctrl.c:252:9:sc_isr	24	static

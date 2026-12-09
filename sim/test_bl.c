@@ -239,14 +239,17 @@ static void report(const char *name, const res_t *a, const res_t *b)
 }
 
 /* ---- CAN parametrləri: node_hw (eyni virtual lövhə) üzərindən ---- */
-static cp_frame_t last_tx;
-static int        n_tx;
+static cp_frame_t last_tx, last_ack;
+static int        n_tx, n_ack;
 static void       cap_send(void *u, const cp_frame_t *f)
 {
     (void)u;
     if (CP_ID_FUNC(f->id) == CP_FUNC_PRESP) { /* açılışdakı INFO və s. deyil */
         last_tx = *f;
         n_tx++;
+    } else if (CP_ID_FUNC(f->id) == CP_FUNC_ACK) {
+        last_ack = *f;
+        n_ack++;
     }
 }
 
@@ -254,7 +257,7 @@ static bool param(nhw_t *n, bool write, uint8_t id, int32_t v, cp_presp_t *out)
 {
     cp_frame_t f;
     cp_preq_t  p = {write, id, v};
-    cp_enc_preq(&f, 1, &p);
+    cp_enc_preq(&f, nhw_node_id(n), &p);
     n_tx = 0;
     (void)nhw_rx_push(n, &f);
     for (int s = 0; s < 300 && n_tx == 0; s++) {
@@ -287,6 +290,188 @@ static void test_params(void)
     check(param(&n, true, CP_PAR_BACKLASH, 120, &r) && r.result != CP_OK && r.value == 80,
           "işləyərkən yazı rədd edilir (motorun hədəfi sıçrayardı), dəyər dəyişmir");
     printf("    parametrlər: yoxlandı\n");
+}
+
+static void run_ms(nhw_t *n, int ms)
+{
+    for (int s = 0; s < ms * 100; s++) {
+        nhw_phys_step(n);
+    }
+}
+
+/* komanda göndər, ACK-a qədər keçən ms-i qaytar (-1 = ACK yoxdur); nəticə *res-də */
+static int cmd_ms(nhw_t *n, uint8_t op, int limit_ms, uint8_t *res)
+{
+    cp_frame_t     f;
+    const cp_cmd_t c = {op, CP_MODE_POSITION, 0};
+    cp_enc_cmd(&f, nhw_node_id(n), &c);
+    n_ack = 0;
+    (void)nhw_rx_push(n, &f);
+    for (int ms = 1; ms <= limit_ms; ms++) {
+        run_ms(n, 1);
+        cp_ack_t a;
+        if (n_ack > 0 && cp_dec_ack(&last_ack, &a) && a.op == op) {
+            *res = a.result;
+            return ms;
+        }
+    }
+    return -1;
+}
+
+static void test_board(void)
+{
+    printf("\n[10] virtual lövhə = STM32-nin firmware qatları (node_hw + node_sys): tormoz, qorumalar, SAVE/REBOOT\n");
+    static nhw_t n;
+    uint8_t      res = 0xFF;
+    cp_presp_t   r;
+    nhw_init(&n, 1, &NHW_ARM[1], true, cap_send, NULL); /* J2, node 2 */
+    n.brake = true;
+    nhw_reconfigure(&n, 0.0f, true); /* tormoz açılışda oxunur */
+    run_ms(&n, 5);
+
+    int t = cmd_ms(&n, CP_CMD_ENABLE, 100, &res);
+    check(t >= 30 && t <= 33 && res == CP_OK, "ENABLE: ACK tormoz açılandan sonra (30 ms), əvvəl yox");
+    check(nhw_powered(&n) && nsys_brake_release(&n.ns), "aktiv, tormoz açıq");
+
+    t = cmd_ms(&n, CP_CMD_DISABLE, 10, &res);
+    run_ms(&n, 10);
+    check(t >= 0 && res == CP_OK && nhw_powered(&n) && !nsys_brake_release(&n.ns),
+          "DISABLE: tormoz bağlanır, motor hələ yükü saxlayır");
+    run_ms(&n, 45);
+    check(!nhw_powered(&n), "50 ms sonra motor söndürülür");
+
+    (void)cmd_ms(&n, CP_CMD_ENABLE, 100, &res);
+    n.temp_c = 85.0;
+    run_ms(&n, 3);
+    check(!nhw_powered(&n) && !nsys_brake_release(&n.ns) && (nhw_state(&n) & CP_ST_FAULT) &&
+              (n.mc.fault & MC_FAULT_OVERTEMP),
+          "temperatur 85 °C > 80: OVERTEMP, dərhal söndür və tormozla");
+    n.temp_c = 75.0;
+    (void)cmd_ms(&n, CP_CMD_CLEAR_FAULT, 10, &res);
+    run_ms(&n, 2);
+    check((n.mc.fault & MC_FAULT_OVERTEMP) != 0u, "75 °C: histerezis (70 °C-dən aşağı düşməyib), xəta qalır");
+    n.temp_c = 65.0;
+    (void)cmd_ms(&n, CP_CMD_CLEAR_FAULT, 10, &res);
+    run_ms(&n, 2);
+    check(n.mc.fault == 0u, "65 °C: CLEAR_FAULT qəbul olunur");
+
+    n.drv_fault = true;
+    run_ms(&n, 2);
+    check((n.mc.fault & MC_FAULT_DRIVER) != 0u, "gate driver nFAULT: DRIVER xətası");
+    n.drv_fault = false;
+    (void)cmd_ms(&n, CP_CMD_CLEAR_FAULT, 10, &res);
+    run_ms(&n, 2);
+
+    check(param(&n, true, CP_PAR_I_MAX, 2500, &r) && r.result == CP_OK, "I_MAX = 2.5 A");
+    check(cmd_ms(&n, CP_CMD_SAVE, 50, &res) >= 0 && res == CP_OK && n.ps.n_write == 1u, "SAVE: flash-a bir qeyd");
+    const unsigned boots = n.n_boot;
+    check(cmd_ms(&n, CP_CMD_REBOOT, 10, &res) >= 0 && res == CP_OK, "REBOOT: ACK");
+    run_ms(&n, 25);
+    check(n.n_boot == boots + 1u, "20 ms sonra firmware yenidən qalxdı");
+    check(param(&n, false, CP_PAR_I_MAX, 0, &r) && r.value == 2500, "I_MAX flash-dan bərpa olundu");
+    check(param(&n, false, CP_PAR_RESET_CAUSE, 0, &r) && r.value == (int32_t)CP_RST_SOFTWARE, "RESET_CAUSE = SOFTWARE");
+    check(param(&n, true, CP_PAR_NODE_ID, 12, &r) && r.result == CP_OK && nhw_node_id(&n) == 2u,
+          "NODE_ID = 12 yazıldı, amma SAVE + REBOOT-a qədər köhnə ID");
+    (void)cmd_ms(&n, CP_CMD_SAVE, 50, &res);
+    (void)cmd_ms(&n, CP_CMD_REBOOT, 10, &res);
+    run_ms(&n, 25);
+    check(nhw_node_id(&n) == 12u, "REBOOT-dan sonra node 12");
+    printf("    virtual lövhə: yoxlandı\n");
+}
+
+/* ID_STATE-i oxu: vəziyyət, xəta, irəliləyiş */
+static uint32_t id_state(nhw_t *n)
+{
+    cp_presp_t r;
+    return param(n, false, CP_PAR_ID_STATE, 0, &r) && r.result == CP_OK ? (uint32_t)r.value : 0xFFFFFFFFu;
+}
+
+static int32_t pval(nhw_t *n, uint8_t id)
+{
+    cp_presp_t r;
+    return param(n, false, id, 0, &r) && r.result == CP_OK ? r.value : INT32_MIN;
+}
+
+static bool near_rel(double got, double want, double tol)
+{
+    return fabs(got - want) <= tol * fabs(want);
+}
+
+static void test_ident_bus(void)
+{
+    printf("\n[11] CP_CMD_IDENT: identifikasiya CAN üzərindən (node_hw + node_sys, tormozlu J1)\n");
+    static nhw_t n;
+    uint8_t      res = 0xFF;
+    cp_presp_t   r;
+    nhw_init(&n, 0, &NHW_ARM[0], true, cap_send, NULL);
+    n.brake = true;
+    nhw_reconfigure(&n, 0.0f, true);
+    run_ms(&n, 5);
+
+    check((id_state(&n) & 0xFFu) == CP_ID_IDLE, "açılışda ID_STATE = IDLE");
+    int t = cmd_ms(&n, CP_CMD_IDENT, 5, &res);
+    check(t >= 0 && res == CP_OK, "IDENT: ACK OK dərhal (tormoz açılır)");
+    check(nsys_brake_release(&n.ns) && n.ns.st == NS_ID_PREP && (id_state(&n) & 0xFFu) == CP_ID_RUNNING,
+          "tormoz açılır; nüvə hələ başlamayıb, amma ID_STATE artıq RUNNING (köhnə nəticə görünmür)");
+    run_ms(&n, 35);
+    check(n.ns.st == NS_IDENT && n.mc.mode == MC_MODE_IDENT, "30 ms sonra nüvədə identifikasiya başladı");
+    check(cmd_ms(&n, CP_CMD_ENABLE, 5, &res) >= 0 && res == CP_ERR_STATE, "identifikasiya gedərkən ENABLE rədd edilir");
+    check(cmd_ms(&n, CP_CMD_SAVE, 5, &res) >= 0 && res == CP_ERR_STATE, "… SAVE də");
+    check(param(&n, true, CP_PAR_ID_VOLT, 3000, &r) && r.result != CP_OK, "… ID_VOLT yazısı da");
+    check(param(&n, true, CP_PAR_R, 2500, &r) && r.result != CP_OK, "… motor modelinin parametrləri də");
+
+    int ms = 0;
+    while ((id_state(&n) & 0xFFu) == CP_ID_RUNNING && ms < 8000) {
+        run_ms(&n, 20);
+        ms += 20;
+    }
+    const uint32_t st = id_state(&n);
+    printf("    %.2f s, ID_STATE 0x%06X\n", ms * 1e-3, (unsigned)st);
+    check((st & 0xFFu) == CP_ID_DONE && ((st >> 16) & 0xFFu) == 100u, "bitdi: DONE, 100%");
+    check(!nhw_powered(&n) && !nsys_brake_release(&n.ns) && n.ns.st == NS_OFF, "bitəndə: söndürülüb, tormoz bağlı");
+
+    const plant_t *p  = &n.pl;
+    const double   R  = pval(&n, CP_PAR_ID_R) * 1e-3, L = pval(&n, CP_PAR_ID_L) * 1e-6;
+    const double   Kt = pval(&n, CP_PAR_ID_KT) * 1e-6, J = pval(&n, CP_PAR_ID_J) * 1e-9;
+    const double   Tc = pval(&n, CP_PAR_ID_TC) * 1e-6, N = pval(&n, CP_PAR_ID_GEAR) * 1e-3;
+    const double   bl = pval(&n, CP_PAR_ID_BACKLASH) * 0.01;
+    printf("    R %.3f Ω  L %.3f mH  Kt %.4f  J %.3e  Tc %.4f  N %.2f  boşluq %.2f°  dir %d/%d\n", R, L * 1e3, Kt, J,
+           Tc, N, bl, pval(&n, CP_PAR_ID_MOTOR_DIR), pval(&n, CP_PAR_ID_OUT_DIR));
+    check(near_rel(R, p->R, 0.05) && near_rel(L, p->L, 0.10) && near_rel(Kt, p->Kt, 0.03),
+          "R, L, Kt modelə uyğundur (5%, 10%, 3%)");
+    check(near_rel(J, p->Jm + p->JL / (p->N * p->N), 0.10) && near_rel(Tc, p->Tc_m + p->Tc_L / p->N, 0.15),
+          "J, Tc (motor valında) modelə uyğundur (10%, 15%)");
+    check(near_rel(N, p->N, 0.01) && near_rel(bl, (p->backlash + 2.0 * p->Tc_L / p->k_gear) / DEG, 0.10),
+          "reduksiya və boşluq çıxış encoderindən (1%, 10%)");
+    check(pval(&n, CP_PAR_ID_MOTOR_DIR) == 1 && pval(&n, CP_PAR_ID_OUT_DIR) == 1, "istiqamətlər +1/+1");
+
+    /* ESTOP ortada: dayanır, tormoz bağlanır */
+    (void)cmd_ms(&n, CP_CMD_IDENT, 5, &res);
+    run_ms(&n, 300);
+    cp_frame_t f;
+    cp_enc_estop(&f, CP_ESTOP_HOLD);
+    (void)nhw_rx_push(&n, &f);
+    run_ms(&n, 3);
+    const uint32_t se = id_state(&n);
+    check((se & 0xFFu) == CP_ID_FAILED && ((se >> 8) & 0xFFu) == CP_IDE_ABORT && !nhw_powered(&n) &&
+              !nsys_brake_release(&n.ns),
+          "ESTOP (HOLD) identifikasiyanı dayandırır: FAILED/ABORT, söndürülüb, tormoz bağlı");
+    (void)cmd_ms(&n, CP_CMD_IDENT, 5, &res);
+    run_ms(&n, 100);
+    check(cmd_ms(&n, CP_CMD_DISABLE, 5, &res) >= 0 && res == CP_OK && !nhw_powered(&n) &&
+              ((id_state(&n) >> 8) & 0xFFu) == CP_IDE_ABORT,
+          "DISABLE də dayandırır");
+    n.drv_fault = true;
+    run_ms(&n, 2);
+    check(cmd_ms(&n, CP_CMD_IDENT, 5, &res) >= 0 && res == CP_ERR_FAULT, "xəta varkən IDENT → ERR_FAULT");
+    n.drv_fault = false;
+    (void)cmd_ms(&n, CP_CMD_CLEAR_FAULT, 5, &res);
+
+    static nhw_t sn;
+    nhw_init(&sn, 4, &NHW_ARM[4], true, cap_send, NULL); /* J5: step */
+    run_ms(&sn, 5);
+    check(cmd_ms(&sn, CP_CMD_IDENT, 5, &res) >= 0 && res == CP_ERR_UNSUPPORTED, "step node: IDENT → UNSUPPORTED");
+    printf("    identifikasiya CAN üzərindən: yoxlandı\n");
 }
 
 int main(void)
@@ -393,6 +578,8 @@ int main(void)
     check((double)a.bl.b_est / DEG > 0.9, "b̂ 0-a getmir");
 
     test_params();
+    test_board();
+    test_ident_bus();
 
     printf("\n%d keçdi, %d uğursuz\n", n_pass, n_fail);
     return n_fail ? 1 : 0;

@@ -1,0 +1,7 @@
+graph: { title: "firmware/stm32/sys/startup.c"
+node: { title: "Default_Handler" label: "Default_Handler\nfirmware/stm32/sys/startup.c:113:29\n0 bytes (static)" }
+node: { title: "Reset_Handler" label: "Reset_Handler\nfirmware/stm32/sys/startup.c:250:39\n0 bytes (static)" }
+node: { title: "firmware/stm32/sys/startup.c:reset_c" label: "reset_c\nfirmware/stm32/sys/startup.c:228:45\n8 bytes (static)" }
+node: { title: "main" label: "main\nfirmware/stm32/sys/startup.c:15:17" shape : ellipse }
+edge: { sourcename: "firmware/stm32/sys/startup.c:reset_c" targetname: "main" label: "firmware/stm32/sys/startup.c:244:11" }
+}

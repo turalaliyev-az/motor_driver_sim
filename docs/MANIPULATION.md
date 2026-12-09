@@ -4,11 +4,13 @@ Paket: `ros2_ws/src/robot_arm_manipulation`. Robot hərəkəti əvvəlki kimi bi
 (ros2_control → `CanArmSystem` → node-lar). Bu paket onun üstünə "göz" və "beyin" əlavə edir.
 
 ```
-world_sim  (səhnə + kamera)                     pick_place  (planlaşdırıcı)
+world_sim  (səhnə + iki kamera)                 pick_place  (planlaşdırıcı)
   /joint_states ─► URDF FK ─► şüa izləmə ─►  /camera/depth/image_raw ─► RANSAC masa ─► klaster ─► qutu/silindr
+  /camera_arm/depth/image_raw (qol kamerası, eye-in-hand — çətin yerə yaxınlaşıb baxır)
   əşyalar, tutucu ilə təmas                                              │
                                                     Lie IK (SE(3)) ◄─────┘   tutma pozası
-                                                    SE(3) geodeziki  ─► FollowJointTrajectory ─► arm_controller
+                                                    yanaşma variantları + toqquşma yoxlaması (collision.py)
+                                                    SE(3) geodeziki / via-point ─► FollowJointTrajectory ─► arm_controller
                                                     tutucu           ─► FollowJointTrajectory ─► gripper_controller
                                                                                      │
                                                          CanArmSystem ─► CAN ─► node 1..6 (qol), node 7 (tutucu)
@@ -184,7 +186,9 @@ cd ros2_ws && colcon build && source install/setup.bash
 ros2 launch robot_arm_manipulation pick_place.launch.py                       # RViz ilə, bir dəfə
 ros2 launch robot_arm_manipulation pick_place.launch.py loop:=true            # dayanmadan təkrar (baxmaq üçün)
 ros2 launch robot_arm_manipulation pick_place.launch.py interp:=decoupled     # başqa keçid növü
-ros2 launch robot_arm_manipulation pick_place.launch.py auto_start:=false     # yalnız səhnə və kamera
+ros2 launch robot_arm_manipulation pick_place.launch.py auto_start:=false     # yalnız səhnə və kameralar
+ros2 launch robot_arm_manipulation pick_place.launch.py scene:=hard           # çətin səhnə (divarlar + kənar)
+ros2 launch robot_arm_manipulation pick_place.launch.py camera:=fixed         # qol kamerasını söndür
 ```
 
 **ROS domain.** Launch bütün node-ları (RViz daxil) `ROS_DOMAIN_ID=77`-də işə salır. Səbəb: eyni maşındakı
@@ -240,11 +244,84 @@ Yol boyu tapılan və düzəldilən iki problem:
    Tutucu 1–1.7 mm itirirdi. Həll (`can_node.c`): tez gələn çərçivədə seqment əvvəlkinin qalan vaxtı qədər uzanır.
    Müntəzəm axında davranış dəyişmir: `make bus` nəticələri eynidir, yeni unit test əlavə olunub.
 
+## Çətin yerlərdə götürmə: qol kamerası (eye-in-hand) + maneələrdən qaçan planlaşdırma
+
+Paketə ikinci kamera əlavə olunub: **qol üzərində dərinlik kamerası** (eye-in-hand), alət flansına
+(link_6) bərkidilir (`robot_arm_description/urdf/depth_camera_arm.xacro`). Sabit kamera (dayaqda)
+bütün masanı görür; qol kamerası isə robotla birlikdə hərəkət edir və çətin yerə **yaxınlaşıb baxır**.
+
+Niyə link_6: kamera alətlə sərt bağlıdır, ona görə `T_cam(q) = fk(q)·T_tool_cam` istənilən oynaq
+vəziyyətində dəqiqdir (link_4-də olsaydı, J5/J6 kameranın pozasını dəyişərdi və model yalnız
+J5=J6=0-da doğru qalardı).
+
+### Fəal qavrayış dövrü (hər əşya üçün)
+
+```
+sabit kamera: geniş müşahidə -> aşkarlama (RANSAC masaya yaxın üfüqi müstəvilərlə məhdudlaşır:
+             hündür divarların şaquli üzləri RANSAC-ı aldatmasın)
+     ↓
+BAXIŞ pozaları: qol kamerası hədəfə 0.30 m-dən yönəlir (kamera alətlə birlikdə hərəkət etdiyi
+     üçün "tutucuya baxmaq" yox, "əşyaya yaxınlaşıb baxmaq"dır). Namizədlər: IK + masa/maneə
+     klirensi + kamera-maneə klirensi + baxış xəttinin qolun ÖZÜ ilə bağlanmaması;
+     MÜXTƏLİF azimutlardan (açıq tərəfə üstünlük: baza tərəfdən baxış adətən maneəsizdir).
+     ↓
+yaxın kadrlar (median) -> ROI aşkarlama -> dəqiq poza/ölçü (ölçü xətası ≤ 3 mm)
+     ↓
+plan yenidən qurulur: yanaşma variantları (üst / yan / əyili) × IK ailələri, hamısı
+     toqquşma yoxlamasından keçir (collision.py, ehtiyat: link 10 mm, barmaq 4 mm)
+     ↓
+tut -> qaldır -> YOXLAMA (sabit kamera): tutma nöqtəsində əşya qalıbmı?
+     (qalıbsa: burax, başqa variantla təkrar, 2 cəhd)
+     ↓
+keçid -> qoyma -> geri çəkilmə; sonda kamera ilə yerləşmə ölçülür
+```
+
+### Toqquşma modeli (`collision.py`)
+
+- Qolun hər linki URDF `<collision>` primitivlərindən **kapsula** (silindr) və ya **OBB** (qutu)
+  kimi qurulur; əşyalar (Detection) qutu/silindr; masa z ≥ 0 yarım-fəzası.
+- Məsafələr analitik: kapsul–kapsul (Ericson seqment–seqment), kapsul–OBB (növbəli proyeksiya),
+  qutu–qutu (künc/üz nümunələri), kapsul–müstəvi. Səthdən səthə: müsbət = boşluq, mənfi = girinti.
+- `world_sim` həqiqəti: qol–əşya girintisi > 2 mm → TOQQUŞMA hadisəsi (AABB ön-süzgəci ilə 50 Hz-də
+  hesablama render-i kilidləmir). Tutma anında hədəf əşyaya toxunma gözləniləndir — ən yaxın əşya
+  yoxlamadan keçmir.
+
+### Keçidlərin planlaşdırılması
+
+Birbaşa SE(3) vint keçidi maneəyə dəyirsə, ardıcıl namizədlər sınanır (hamısı yol boyu
+toqquşmasız olmalıdır, daşınan əşya da yoxlanır):
+
+1. **vint keçid** (adi yol); 2. **oynaq fəzası** (IK həlləri arasında); 3. **yüksək dolanma** —
+   hündürlük maneələrin ən hündüründən 12 sm yuxarı seçilir (qalxma oynaq fəzasında: iş zonasının
+   kənarında düz Kartezian qalxma J3 limitinə dirənir); 4. **müşahidə pozası üzərindən**.
+Yanaşma namizədləri cari pozadan tapılmırsa, **müşahidə pozası lövbər kimi** sınanır (refine-dən
+sonra qol maneələrin yanında qala bilər).
+
+### İş zonasının kənarı
+
+- IK toxumları genişləndirilib: 5 həll ailəsi (dirsək yuxarı/aşağı, bilək çevrilmiş, uzanmış)
+  × J1 azimutları × J6 bucaqları + deterministik təsadüfi toxumlar.
+- Yanaşma variantları: **üstdən** (klassik), **yandan** (hündür əşyalar üçün; alçaq əşyada qolu
+  masaya sıxır — klirens yoxlaması özü rədd edir), **əyili** (30°/45°, bazaya yaxın nöqtələr).
+- Limit ehtiyatı < 3° həllər cərimələnir, < 1° qəbul olunmur.
+
+### Çətin səhnə (`scene:=hard`)
+
+`config/scene_hard.yaml`: qutu_cetin U-şəkilli divarların (0.14–0.28 m) arasında; arxa divar onu
+sabit kameradan **demək olar ki, gizlədir** (yalnız 40×21 mm-lik parça görünür — ölçülər səhvdir);
+qol kamerası açıq tərəfdən yaxınlaşıb 60×39×30 mm dəqiq ölçür və qoyma yerinə **yüksək dolanma** ilə
+daşınır. silindr_yaxin (bazadan 0.55 m) daxili kənarı sınaqdan keçirir. Əlavə olaraq
+`search_sweep:=true` sabit kamera heç nə görməsə masanı qol kamerası ilə süpürür.
+
+Nəticə (UDP, RViz-siz, bu maşında, simulyator həqiqəti): qutu_cetin yerinə **0.5 mm**, silindr
+**1.0 mm**, qutu_adi **0.5 mm** xəta ilə qoyulur; qol toqquşmaları 1, barmaq toqquşmaları 2.
+
 ## Məhdudiyyətlər
 
 - **İş zonası:** robotun bazasından 0.55–0.80 m. Yaxında və hündürdə J3 limiti (−45°) "dirsək yuxarı" həllini sıxır.
   Planlaşdırıcı hər iki IK ailəsini sınayır və limitə 3°-dən yaxın həlləri atır.
-- **Toqquşma:** yoxlanan yalnız masa ilə məsafə, barmaq–əşya toqquşması və bütün yolda IK-dır. Qolun digər
-  əşyalara dəyməsi yoxlanmır (MoveIt planning scene ilə əlavə oluna bilər).
+- **Toqquşma:** qol linkləri kapsul/OBB kimi modellənir (`collision.py`) və bütün yol boyu maneələrə
+  (digər əşyalar + masa) qarşı yoxlanır; barmaq–əşya toqquşması da var. Qolun ÖZ-özünə toqquşması
+  yoxlanmır; maneə həndəsəsi aşkarlamanın verdiyi qədərdir (kamera görmədiyini bilmir).
 - **Kamera:** ideal pinhole. Əks etdirən və şəffaf səthlər, kənar "uçan piksellər" və kalibrasiya xətası modelləşdirilməyib.
 - **Fizika:** təmas kinematikdir: qüvvə, sürüşmə və devrilmə yoxdur.

@@ -1,0 +1,9 @@
+graph: { title: "firmware/stm32/lib/as5047.c"
+node: { title: "as5047_cmd_read" label: "as5047_cmd_read\nfirmware/stm32/lib/as5047.c:13:10\n0 bytes (static)" }
+node: { title: "as5047_parity_ok" label: "as5047_parity_ok\nfirmware/stm32/lib/as5047.c:22:6\n0 bytes (static)" }
+node: { title: "as5047_init" label: "as5047_init\nfirmware/stm32/lib/as5047.c:27:6\n16 bytes (static)" }
+node: { title: "memset" label: "__builtin_memset\n<built-in>" shape : ellipse }
+edge: { sourcename: "as5047_init" targetname: "memset" }
+node: { title: "as5047_frames" label: "as5047_frames\nfirmware/stm32/lib/as5047.c:34:10\n8 bytes (static)" }
+node: { title: "as5047_result" label: "as5047_result\nfirmware/stm32/lib/as5047.c:56:6\n12 bytes (static)" }
+}
